@@ -1,0 +1,15 @@
+name: Custom.Velolab.Linux.WebShellExec
+description: Cảnh báo khi user của web server chạy shell hoặc công cụ database.
+type: CLIENT_EVENT
+precondition: SELECT OS FROM info() WHERE OS = 'linux'
+parameters:
+  - name: WebUser
+    default: www-data
+  - name: SuspiciousExe
+    type: regex
+    default: /(sh|bash|dash|nc|ncat|python3?|perl|mysql|mysqldump|mariadb-dump|curl|wget)$
+sources:
+  - query: |
+      SELECT Time, Pid, Ppid, User, Parent, Exe, CmdLine, now() AS Tc
+      FROM Artifact.Linux.Events.ProcessExecutions()
+      WHERE User = WebUser AND Exe =~ SuspiciousExe

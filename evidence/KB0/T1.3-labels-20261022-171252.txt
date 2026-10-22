@@ -1,0 +1,3 @@
+{"client_id":"C.ab49c6d41ffde63d","Host":"DC01","labels":["Windows-DC"],"LastSeen":"2026-10-22T10:13:13.918523Z"}
+{"client_id":"C.a972c721368ade36","Host":"WIN-01","labels":["Windows-User"],"LastSeen":"2026-10-22T10:13:13.918476Z"}
+{"client_id":"C.42bd927de557bb23","Host":"WIN-02","labels":["Windows-User"],"LastSeen":"2026-10-22T10:13:13.825756Z"}

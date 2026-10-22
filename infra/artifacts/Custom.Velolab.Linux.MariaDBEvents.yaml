@@ -1,0 +1,22 @@
+name: Custom.Velolab.Linux.MariaDBEvents
+description: Theo dõi general log của MariaDB, gắn nhãn đăng nhập sai và truy vấn dạng dump.
+type: CLIENT_EVENT
+precondition: SELECT OS FROM info() WHERE OS = 'linux'
+parameters:
+  - name: GeneralLog
+    default: /var/log/mysql/mysql.log
+  - name: Rules
+    type: csv
+    default: |
+      Tag,Regex
+      AuthFail,Access denied for user
+      DumpTool,SQL_NO_CACHE
+      SchemaEnum,(?i)information_schema
+      FileWrite,(?i)into\s+(out|dump)file
+sources:
+  - query: |
+      SELECT * FROM foreach(
+        row={ SELECT Line FROM watch_syslog(filename=GeneralLog) },
+        query={
+          SELECT Tag, Line, now() AS Tc FROM Rules WHERE Line =~ Regex
+        })

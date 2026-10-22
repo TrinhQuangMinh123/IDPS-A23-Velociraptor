@@ -1,0 +1,8 @@
+# lần 1
+{"client_id":"C.ab49c6d41ffde63d","Host":"DC01","labels":[],"LastSeen":"2026-10-22T10:12:52.988601Z"}
+{"client_id":"C.a972c721368ade36","Host":"WIN-01","labels":[],"LastSeen":"2026-10-22T10:12:52.988571Z"}
+{"client_id":"C.42bd927de557bb23","Host":"WIN-02","labels":[],"LastSeen":"2026-10-22T10:12:52.988561Z"}
+# lần 2 (sau 20 giây)
+{"client_id":"C.ab49c6d41ffde63d","Host":"DC01","labels":[],"LastSeen":"2026-10-22T10:13:13.185188Z"}
+{"client_id":"C.a972c721368ade36","Host":"WIN-01","labels":[],"LastSeen":"2026-10-22T10:13:13.185134Z"}
+{"client_id":"C.42bd927de557bb23","Host":"WIN-02","labels":[],"LastSeen":"2026-10-22T10:12:52.988561Z"}

@@ -1,0 +1,8 @@
+== Card mạng của FW01
+ethernet0  VMnet8  00:50:56:2a:30:01
+ethernet1  VMnet8  -
+ethernet2  VMnet8  -
+ethernet3  VMnet8  -
+ethernet4  VMnet8  -
+== Máy ảo khác có card ở LAN segment của lab
+[x] T0.1 chưa xong, sửa các dòng [x] ở trên rồi chạy lại

@@ -1,0 +1,13 @@
+# truoc khi dung
+{"Host":"WIN-02","LastSeen":"2026-10-22T10:20:29.62245Z"}
+Name          Status
+----          ------
+Velociraptor Stopped
+10:20:35
+# sau khi dung 90s
+{"Host":"WIN-02","LastSeen":"2026-10-22T10:20:29.62245Z"}
+Name          Status
+----          ------
+Velociraptor Running
+# sau khi bat lai 90s
+{"Host":"WIN-02","LastSeen":"2026-10-22T10:23:40.946925Z"}

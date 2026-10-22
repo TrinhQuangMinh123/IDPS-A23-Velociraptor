@@ -1,0 +1,58 @@
+name: Custom.Velolab.Alert.Discord
+description: Gửi cảnh báo Discord cho mỗi hàng phát hiện, ghi mốc T2 (server thấy) và T3 (Discord nhận).
+type: SERVER_EVENT
+parameters:
+  - name: WebhookURL
+    description: Để trống thì lấy từ server metadata khoá DiscordWebhook.
+sources:
+  - query: |
+      LET Url <= if(condition=WebhookURL, then=WebhookURL,
+                    else=server_metadata().DiscordWebhook) + '?wait=true'
+
+      LET Hits = SELECT * FROM combine(
+        hayabusa={
+          SELECT 'Hayabusa' AS Src, ClientId, Level, Title AS What,
+                 NULL AS T0, Timestamp.Unix AS T1, NULL AS Tc, now(ns=TRUE) / 1000000000 AS T2
+          FROM watch_monitoring(artifact='Windows.Hayabusa.Monitoring')
+        },
+        probe={
+          SELECT 'Probe-' + Mode AS Src, ClientId, 'info' AS Level,
+                 TargetObject AS What, T0, T1, Tc, now(ns=TRUE) / 1000000000 AS T2
+          FROM watch_monitoring(artifact='Custom.Velolab.Windows.ProbeEvents')
+        },
+        web={
+          SELECT 'Apache' AS Src, ClientId, Tag AS Level,
+                 format(format='%v %v %v -> %v', args=[SrcIP, Method, Request, Status]) AS What,
+                 NULL AS T0, NULL AS T1, Tc, now(ns=TRUE) / 1000000000 AS T2
+          FROM watch_monitoring(artifact='Custom.Velolab.Linux.ApacheEvents')
+        },
+        exec={
+          SELECT 'WebShellExec' AS Src, ClientId, 'high' AS Level,
+                 format(format='%v chạy %v', args=[User, CmdLine]) AS What,
+                 NULL AS T0, NULL AS T1, Tc, now(ns=TRUE) / 1000000000 AS T2
+          FROM watch_monitoring(artifact='Custom.Velolab.Linux.WebShellExec')
+        },
+        db={
+          SELECT 'MariaDB' AS Src, ClientId, Tag AS Level, Line AS What,
+                 NULL AS T0, NULL AS T1, Tc, now(ns=TRUE) / 1000000000 AS T2
+          FROM watch_monitoring(artifact='Custom.Velolab.Linux.MariaDBEvents')
+        },
+        ssh={
+          SELECT 'SSHBruteforce' AS Src, ClientId, 'high' AS Level,
+                 format(format='%v từ %v sau %v lần sai',
+                        args=[Event.user, Event.ip, len(list=Failures)]) AS What,
+                 NULL AS T0, NULL AS T1, NULL AS Tc, now(ns=TRUE) / 1000000000 AS T2
+          FROM watch_monitoring(artifact='Linux.Events.SSHBruteforce')
+        })
+
+      SELECT Src, ClientId, Level, What, T0, T1, Tc, T2,
+             timestamp(string=parse_json(data=Content).timestamp).UnixNano / 1000000000 AS T3,
+             Response AS HttpStatus
+      FROM foreach(row=Hits, query={
+        SELECT Src, ClientId, Level, What, T0, T1, Tc, T2, Content, Response
+        FROM http_client(url=Url, method='POST',
+               headers=dict(`Content-Type`='application/json'),
+               data=serialize(format='json', item=dict(
+                 content=format(format='[%v][%v] %v | client %v',
+                                args=[Level, Src, What, ClientId]))))
+      })

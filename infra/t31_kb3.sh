@@ -1,0 +1,259 @@
+#!/usr/bin/env bash
+# Phase 3 (KB3 phần 3a, 3b): đo độ trễ từng chặng T0 -> T3 của Custom.Velolab.Windows.ProbeEvents trên
+# WIN-01 dưới bốn cấu hình, rồi dồn 500 sự kiện. Kết quả ghi vào evidence/KB3/.
+#   ./t31_kb3.sh check            T3.1: lưu lại artifact 4.2, 4.6, 4.7, kiểm event table, xuất mức nghỉ
+#   ./t31_kb3.sh utc              T3.2: một probe, so T1 với System.TimeCreated của cùng sự kiện
+#   ./t31_kb3.sh run A|B|C|D      T3.3-T3.6: đặt cấu hình lượt, 10 probe cách 30 giây, chờ đủ 10 hàng
+#   ./t31_kb3.sh summary A|B|C|D  tính lại ô tổng hợp của lượt đã chạy
+#   ./t31_kb3.sh burst EVTX|ETW   T3.7: 500 sự kiện liền nhau, chỉ ghi T2 (LatencyLog), không gửi Discord
+#   ./t31_kb3.sh restore          T3.8: dọn khoá Run, trả defaults: của server và monitoring như lượt A
+# Mỗi lần đổi event table thì khởi động lại client WIN-01 (client chỉ chắc nhận bảng mới khi nối lại).
+# Custom.Velolab.LatencyLog chạy song song với Alert.Discord suốt phần 3a: T2 của nó không phụ thuộc
+# thời gian gọi webhook, dùng để kiểm V3.3.
+set -euo pipefail
+. "$(dirname "$0")/lib.sh"
+
+OUT="$PROJECT_DIR/evidence/KB3"; mkdir -p "$OUT"
+STAMP=$(date +%Y%m%d-%H%M%S)
+PROBE=Custom.Velolab.Windows.ProbeEvents
+DISCORD=Custom.Velolab.Alert.Discord
+LATLOG=Custom.Velolab.LatencyLog
+CONF=/etc/velociraptor/server.config.yaml
+UNIT=velociraptor_server
+SYSMON_EVTX='C:/Windows/System32/winevt/Logs/Microsoft-Windows-Sysmon%4Operational.evtx'
+WIN01=$(client_of WIN-01); [ -n "$WIN01" ] || die "Chưa thấy client WIN-01"
+
+srv_now() { vql "SELECT now() AS N FROM scope()" | tr -dc 0-9; }
+winps() { "$INFRA_DIR/win_build.sh" ps win01 "$INFRA_DIR/remote/win/$1" "${@:2}"; }
+
+# ---- event table ----
+# get_client_monitoring(), get_server_monitoring() là function ở 0.77.3
+probe_specs() {
+    vql "SELECT _value.label AS Label, _value.artifacts.specs AS Specs
+         FROM foreach(row=get_client_monitoring().label_events) WHERE Label = 'Windows-User'"
+}
+# $1 Mode, $2 EVTX_FREQUENCY, $3 NameRegex. add_client_monitoring() thêm mục mới chứ không thay,
+# nên xoá mục cũ trước; kiểm Windows-User còn đúng một mục ProbeEvents mang tham số mới.
+set_probe() {
+    vql "SELECT rm_client_monitoring(artifact='$PROBE', label='Windows-User') FROM scope()" >/dev/null 2>&1 || true
+    vql "SELECT add_client_monitoring(artifact='$PROBE', label='Windows-User',
+           parameters=dict(Mode='$1', EVTX_FREQUENCY='$2', NameRegex='$3')) FROM scope()" >/dev/null
+    local s; s=$(probe_specs); echo "$s"
+    [ "$(grep -o "\"artifact\":\"$PROBE\"" <<<"$s" | wc -l)" = 1 ] || die "Windows-User không có đúng một mục $PROBE"
+    grep -q Hayabusa <<<"$s" && die "Windows-User đang có Windows.Hayabusa.Monitoring (KB3 phải chạy khi chưa bật)"
+    grep -q "\"key\":\"Mode\",\"value\":\"$1\"" <<<"$s" && grep -q "\"key\":\"EVTX_FREQUENCY\",\"value\":\"$2\"" <<<"$s" || die "Tham số Mode=$1 EVTX_FREQUENCY=$2 chưa vào event table"
+}
+srv_mon() { vql "SELECT get_server_monitoring().artifacts AS Artifacts FROM scope()"; }
+srv_add() { srv_mon | grep -q "\"$1\"" || vql "SELECT add_server_monitoring(artifact='$1') FROM scope()" >/dev/null; }
+srv_rm()  { if srv_mon | grep -q "\"$1\""; then vql "SELECT rm_server_monitoring(artifact='$1') FROM scope()" >/dev/null; fi; }
+
+# ---- defaults: của server (lượt C, D) ----
+server_defaults() { ssh_lab vr-srv "sudo grep -A5 '^defaults:' $CONF"; }
+# $1 = orig (không có event_max_wait, như lượt A) | fast (event_max_wait 5, jitter 1). Đổi thì restart
+# server và chờ API trả lời lại; bản gốc giữ ở $CONF.kb3-orig.
+set_server() {
+    local cur=orig
+    server_defaults | grep -q 'event_max_wait' && cur=fast
+    if [ "$cur" != "$1" ]; then
+        ssh_lab vr-srv "sudo bash -s" <<EOF
+set -euo pipefail
+cp -n $CONF $CONF.kb3-orig
+sed -i '/^  event_max_wait\(_jitter\)\?: /d' $CONF
+[ "$1" = fast ] && sed -i 's/^defaults:\$/defaults:\n  event_max_wait: 5\n  event_max_wait_jitter: 1/' $CONF
+systemctl restart $UNIT
+EOF
+        local i; for i in $(seq 24); do vql "SELECT 1 AS One FROM scope()" 2>/dev/null | grep -q One && break; sleep 5; done
+    fi
+    ssh_lab vr-srv "systemctl is-active $UNIT"
+    server_defaults
+}
+
+restart_client() {
+    winps vr_restart.ps1
+    # chờ client nối lại, tải event table và watch_evtx/watch_etw bắt đầu theo dõi
+    sleep 45
+}
+
+# ---- đọc kết quả ----
+# $1 artifact server, $2 điều kiện WHERE, $3 từ giây (đồng hồ server): số hàng
+count_rows() {
+    vql "SELECT _ts FROM source(artifact='$1', start_time=$3, end_time=now() + 60) WHERE $2" | grep -c . || true
+}
+# như count_rows, chờ tới khi đủ $4 hàng hoặc hết $5 giây; in số hàng cuối
+wait_rows() {
+    local n=0 i
+    for i in $(seq $(( $5 / 10 ))); do
+        n=$(count_rows "$1" "$2" "$3"); [ "$n" -ge "$4" ] && break
+        sleep 10
+    done
+    echo "$n"
+}
+# chạy VQL trên WIN-01 bằng Generic.Client.VQL, in hàng kết quả
+win_vql() {
+    local f st
+    f=$(vql "SELECT collect_client(client_id='$WIN01', artifacts='Generic.Client.VQL',
+               env=dict(Command='''$1''')).flow_id AS F FROM scope()" | flow_of)
+    st=$(wait_flow "$WIN01" "$f" 300)
+    [ "$st" = FINISHED ] || warn "Flow $f trên WIN-01: $st"
+    vql "SELECT * FROM source(client_id='$WIN01', flow_id='$f', artifact='Generic.Client.VQL')"
+}
+# $1 từ, $2 tới (giây): Generic.Client.Stats của WIN-01, CSV
+stats_csv() {
+    VQL_FORMAT=csv vql "SELECT Timestamp, CPU, CPUPercent, RSS FROM source(client_id='$WIN01',
+        artifact='Generic.Client.Stats', start_time=$1, end_time=$2)"
+}
+
+# ---- các bước ----
+check() {
+    say "Lưu lại 4.2, 4.6, 4.7 (mốc thời gian tới mili giây, tham số NameRegex)"
+    "$INFRA_DIR/t15_artifacts.sh" "$PROBE" "$DISCORD" "$LATLOG" >/dev/null
+    # server monitoring biên dịch artifact lúc thêm vào bảng: thêm lại để dùng định nghĩa vừa lưu
+    srv_rm "$DISCORD"; srv_add "$DISCORD"; srv_rm "$LATLOG"; srv_add "$LATLOG"
+    say "Mức nghỉ của WIN-01 trong 30 phút trước khi đo (Generic.Client.Stats)"
+    local now; now=$(srv_now)
+    stats_csv $((now - 1800)) "$now" > "$OUT/stats-idle-$STAMP.csv"
+    ok "$(($(wc -l < "$OUT/stats-idle-$STAMP.csv") - 1)) hàng -> $OUT/stats-idle-$STAMP.csv"
+    say "T3.1: event table trước khi đo"
+    {
+        echo "# Windows-User"; set_probe EVTX 15 VelolabProbe_
+        echo "# server"; srv_mon
+    } | tee "$OUT/T3.1-event-table-$STAMP.txt"
+    grep -q "\"$DISCORD\"" "$OUT/T3.1-event-table-$STAMP.txt" || die "get_server_monitoring() thiếu $DISCORD"
+    restart_client
+    ok "T3.1 đạt: Windows-User có đúng một mục ProbeEvents, không có Hayabusa; server có $DISCORD"
+}
+
+utc() {
+    say "T3.2: một probe ở cấu hình hiện tại, so T1 (UtcTime) với System.TimeCreated"
+    winps probe_kb3.ps1 clean
+    local start; start=$(srv_now)
+    winps probe_kb3.ps1 Probe 1 0 | tee "$OUT/T3.2-probe-$STAMP.txt"
+    say "Chờ hàng tới server (tối đa 5 phút)"
+    [ "$(wait_rows "$LATLOG" "TargetObject =~ 'VelolabProbe_1$'" "$start" 1 300)" -ge 1 ] || die "Chưa có hàng trong $LATLOG"
+    {
+        echo "# hàng server nhận ($LATLOG)"
+        vql "SELECT Mode, TargetObject, T0, T1, Tc, T2 FROM source(artifact='$LATLOG', start_time=$start, end_time=now() + 60)
+             WHERE TargetObject =~ 'VelolabProbe_1$'"
+        echo "# cùng sự kiện đọc thẳng từ file EVTX trên WIN-01"
+        win_vql "SELECT System.TimeCreated.SystemTime AS TimeCreated, EventData.UtcTime AS UtcTime,
+                        timestamp(string=EventData.UtcTime).UnixNano / 1000000000 AS T1,
+                        EventData.TargetObject AS TargetObject
+                 FROM parse_evtx(filename='$SYSMON_EVTX')
+                 WHERE System.EventID.Value = 13 AND EventData.TargetObject =~ 'VelolabProbe_1$'
+                   AND System.TimeCreated.SystemTime > $start - 5"
+    } | tee "$OUT/T3.2-utc-$STAMP.txt"
+}
+
+run() {
+    local mode freq srv
+    case "${1:-}" in
+        A) mode=EVTX; freq=15; srv=orig ;;
+        B) mode=EVTX; freq=1;  srv=orig ;;
+        C) mode=EVTX; freq=1;  srv=fast ;;
+        D) mode=ETW;  freq=1;  srv=fast ;;
+        *) die "Lượt '${1:-}' không có (A | B | C | D)" ;;
+    esac
+    say "Lượt $1: Mode=$mode, EVTX_FREQUENCY=$freq, defaults: $srv"
+    set_server "$srv" | tee "$OUT/defaults-$1.txt"
+    srv_add "$DISCORD"; srv_add "$LATLOG"
+    # set_probe sau set_server: server gán event_max_wait cho query lúc biên dịch event table
+    set_probe "$mode" "$freq" VelolabProbe_ | tee "$OUT/event-table-$1.txt"
+    winps probe_kb3.ps1 clean
+    restart_client
+    local start end n
+    start=$(srv_now)
+    say "10 probe cách nhau 30 giây (khoảng 5 phút)"
+    winps probe_kb3.ps1 Probe 10 30 | tee "$OUT/probe-$1.txt"
+    say "Chờ đủ 10 hàng ở $DISCORD (tối đa 6 phút)"
+    n=$(wait_rows "$DISCORD" "Src =~ 'Probe'" "$start" 10 360)
+    [ "$n" -ge 10 ] && ok "$n hàng" || warn "Chỉ có $n/10 hàng sau 6 phút"
+    end=$(( $(srv_now) + 1 ))
+    echo "start=$start end=$end" > "$OUT/window-$1.txt"
+    # T2L: T2 của cùng hàng do LatencyLog ghi (không chờ webhook), để kiểm V3.3
+    # cột của L đặt tên khác tham số của t2l(), không thì O = O luôn đúng (tasks.md điểm 19)
+    VQL_FORMAT=csv vql "LET L = SELECT TargetObject AS LO, T0 AS LZ, T2 AS T2L FROM source(artifact='$LATLOG',
+                          start_time=$start, end_time=$end) WHERE TargetObject =~ 'VelolabProbe_'
+        LET t2l(O, Z) = SELECT T2L FROM L WHERE LO = O AND LZ = Z
+        SELECT Src, What, T0, T1, Tc, T2, t2l(O=What, Z=T0)[0].T2L AS T2L, T3, HttpStatus
+        FROM source(artifact='$DISCORD', start_time=$start, end_time=$end) WHERE Src =~ 'Probe' ORDER BY T0" \
+        > "$OUT/$1.csv"
+    ok "Hàng thô -> $OUT/$1.csv"
+    summary "$start" "$end" | tee "$OUT/summary-$1.txt"
+}
+
+# watch_evtx() có lúc gửi lại cùng một bản ghi EVTX ở lần đọc sau (lượt A: 15 hàng cho 10 bản ghi),
+# nên tổng hợp theo T0 (mỗi sự kiện một T0), lấy lần thấy đầu; Rows - N là số hàng lặp.
+# sum() của VQL cộng theo số nguyên (sum của 0.4 ba lần ra 0): trung bình cộng mili giây nguyên.
+# Không gói vào hàm LET: sum() trong hàm không gom theo nhóm của truy vấn ngoài, ra số sai.
+summary() {
+    vql "LET R = SELECT Src, T0, T1, min(item=Tc) AS Tc, min(item=T2) AS T2, min(item=T3) AS T3, count() AS Seen
+                 FROM source(artifact='$DISCORD', start_time=$1, end_time=$2) WHERE Src =~ 'Probe' GROUP BY T0
+         SELECT Src, count() AS N, sum(item=Seen) AS Rows,
+           min(item=T1 - T0) AS MinLog, max(item=T1 - T0) AS MaxLog,
+           min(item=Tc - T1) AS MinRead, max(item=Tc - T1) AS MaxRead, sum(item=int(int=(Tc - T1) * 1000)) / count() / 1000 AS AvgRead,
+           min(item=T2 - Tc) AS MinBatch, max(item=T2 - Tc) AS MaxBatch, sum(item=int(int=(T2 - Tc) * 1000)) / count() / 1000 AS AvgBatch,
+           sum(item=int(int=(T3 - T2) * 1000)) / count() / 1000 AS AvgWebhook, sum(item=int(int=(T3 - T0) * 1000)) / count() / 1000 AS AvgTotal
+         FROM R GROUP BY Src"
+}
+
+burst() {
+    case "${1:-}" in EVTX|ETW) ;; *) die "Chế độ '${1:-}' không có (EVTX | ETW)" ;; esac
+    say "Phần 3b, Mode=$1: cấu hình C, 500 giá trị VelolabBurst_ liền nhau, không gửi Discord"
+    set_server fast > "$OUT/burst-defaults-$1.txt"
+    srv_rm "$DISCORD"; srv_add "$LATLOG"
+    srv_mon | tee "$OUT/burst-server-monitoring-$1.txt" | grep -q "\"$DISCORD\"" && die "$DISCORD vẫn đang bật"
+    set_probe "$1" 1 'Velolab(Probe|Burst)_' | tee "$OUT/burst-event-table-$1.txt"
+    winps probe_kb3.ps1 clean
+    restart_client
+    local start end n
+    start=$(srv_now)
+    winps probe_kb3.ps1 Burst 500 0 | tee "$OUT/burst-probe-$1.txt"
+    say "Chờ đủ 500 hàng ở $LATLOG (tối đa 4 phút)"
+    n=$(wait_rows "$LATLOG" "TargetObject =~ 'VelolabBurst_'" "$start" 500 240)
+    # thêm một chu kỳ Generic.Client.Stats (10 giây) sau hàng cuối để thấy CPU về mức nghỉ
+    sleep 60
+    end=$(srv_now)
+    echo "start=$start end=$end" > "$OUT/burst-window-$1.txt"
+    {
+        echo "# server nhận: $n hàng"
+        vql "SELECT count() AS N, min(item=T2) AS FirstT2, max(item=T2) AS LastT2, max(item=T2) - min(item=T2) AS SpanT2,
+                    sum(item=int(int=(Tc - T1) * 1000)) / count() / 1000 AS AvgRead, max(item=Tc - T1) AS MaxRead,
+                    sum(item=int(int=(T2 - Tc) * 1000)) / count() / 1000 AS AvgBatch, max(item=T2 - Tc) AS MaxBatch
+             FROM source(artifact='$LATLOG', start_time=$start, end_time=$end)
+             WHERE TargetObject =~ 'VelolabBurst_' GROUP BY 1"
+        echo "# Sysmon EID 13 VelolabBurst_ trong file EVTX của WIN-01, cùng khung giờ"
+        win_vql "SELECT count() AS EID13 FROM parse_evtx(filename='$SYSMON_EVTX')
+                 WHERE System.EventID.Value = 13 AND EventData.TargetObject =~ 'VelolabBurst_'
+                   AND System.TimeCreated.SystemTime > $start AND System.TimeCreated.SystemTime < $end GROUP BY 1"
+    } | tee "$OUT/burst-count-$1.txt"
+    VQL_FORMAT=csv vql "SELECT Mode, TargetObject, T0, T1, Tc, T2 FROM source(artifact='$LATLOG',
+        start_time=$start, end_time=$end) WHERE TargetObject =~ 'VelolabBurst_' ORDER BY T0" > "$OUT/burst-$1.csv"
+    stats_csv $((start - 120)) "$end" > "$OUT/burst-stats-$1.csv"
+    ok "Hàng thô -> $OUT/burst-$1.csv; Generic.Client.Stats -> $OUT/burst-stats-$1.csv"
+}
+
+restore() {
+    say "T3.8: dọn khoá Run, defaults: như lượt A, monitoring như trước KB3"
+    winps probe_kb3.ps1 clean | tee "$OUT/T3.8-clean-$STAMP.txt"
+    set_server orig | tee "$OUT/T3.8-defaults-$STAMP.txt"
+    srv_add "$DISCORD"; srv_rm "$LATLOG"
+    set_probe EVTX 15 VelolabProbe_ >/dev/null
+    restart_client
+    { echo "# server"; srv_mon; echo "# Windows-User"; probe_specs; } | tee "$OUT/T3.8-monitoring-$STAMP.txt"
+    grep -q 'left: 0' "$OUT/T3.8-clean-$STAMP.txt" && ok "Khoá Run không còn Velolab*" || warn "Khoá Run còn Velolab*"
+    diff <(grep -v '^active' "$OUT/defaults-A.txt") <(grep -v '^active' "$OUT/T3.8-defaults-$STAMP.txt") \
+        && ok "defaults: giống lượt A" || warn "defaults: khác lượt A"
+    grep -q "\"$DISCORD\"" "$OUT/T3.8-monitoring-$STAMP.txt" && ! grep -q "\"$LATLOG\"" "$OUT/T3.8-monitoring-$STAMP.txt" \
+        && ok "Server có $DISCORD, không còn $LATLOG" || warn "Server monitoring chưa đúng"
+}
+
+case "${1:-}" in
+    check)   check ;;
+    utc)     utc ;;
+    run)     run "${2:-}" ;;
+    summary) . "$OUT/window-${2:-}.txt" 2>/dev/null || die "Chưa có $OUT/window-${2:-}.txt"
+             summary "$start" "$end" | tee "$OUT/summary-$2.txt" ;;
+    burst)   burst "${2:-}" ;;
+    restore) restore ;;
+    *) sed -n '2,12p' "$0"; exit 2 ;;
+esac

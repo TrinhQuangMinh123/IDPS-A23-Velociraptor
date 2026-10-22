@@ -1,0 +1,6 @@
+  session-1.scope                                                                                  loaded active running   Session 1 of User velo
+  velociraptor_server.service                                                                      loaded active running   Velociraptor server
+LISTEN 0      4096       127.0.0.1:8001      0.0.0.0:*          
+LISTEN 0      4096               *:8000            *:*          
+LISTEN 0      4096               *:8889            *:*          
+HTTP/2 307 

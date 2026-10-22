@@ -1,0 +1,7 @@
+== Card mạng của FW01
+ethernet0  VMnet8                  00:50:56:2a:30:01
+ethernet1  segment:velolab-user    00:0c:29:fb:94:58
+ethernet2  segment:velolab-server  00:0c:29:fb:94:62
+ethernet3  segment:velolab-soc     00:0c:29:fb:94:6c
+ethernet4  segment:velolab-dmz     00:0c:29:fb:94:76
+== Máy ảo khác có card ở LAN segment của lab

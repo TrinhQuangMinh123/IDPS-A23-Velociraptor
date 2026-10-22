@@ -1,0 +1,29 @@
+#cloud-config
+# Autoinstall cho máy gốc Ubuntu 24.04 server (velolab-ubuntu-base). VR-SRV, WEB01, DB01, WAZUH là
+# linked clone của máy này, nên ổ để tối đa 60 GB (WAZUH cần nhiều nhất; ổ mỏng, không chiếm ngay).
+autoinstall:
+  version: 1
+  locale: en_US.UTF-8
+  keyboard:
+    layout: us
+  timezone: Asia/Ho_Chi_Minh
+  identity:
+    hostname: velolab-base
+    username: @LAB_USER@
+    password: "@PASS_HASH@"
+  ssh:
+    install-server: true
+    allow-pw: false
+    authorized-keys:
+      - "@PUBKEY@"
+  storage:
+    layout:
+      name: direct
+  packages:
+    - open-vm-tools
+    - chrony
+  updates: security
+  late-commands:
+    - echo '@LAB_USER@ ALL=(ALL) NOPASSWD:ALL' > /target/etc/sudoers.d/@LAB_USER@
+    - chmod 440 /target/etc/sudoers.d/@LAB_USER@
+  shutdown: poweroff

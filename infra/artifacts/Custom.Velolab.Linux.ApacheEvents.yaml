@@ -1,0 +1,27 @@
+name: Custom.Velolab.Linux.ApacheEvents
+description: Theo dõi access.log của Apache, gắn nhãn request giống tấn công web.
+type: CLIENT_EVENT
+precondition: SELECT OS FROM info() WHERE OS = 'linux'
+parameters:
+  - name: AccessLog
+    default: /var/log/apache2/access.log
+  - name: Rules
+    type: csv
+    default: |
+      Tag,Regex
+      SQLi,(?i)(union(\s|%20|\+)+select|%27(\s|%20|\+)*or|sleep\()
+      PathTraversal,(\.\./|%2e%2e%2f)
+      Upload,(?i)POST .*/vulnerabilities/upload
+      WebShellCall,(?i)/hackable/uploads/[^ ]+\.php
+sources:
+  - query: |
+      LET Lines = SELECT grok(grok='%{COMBINEDAPACHELOG}', data=Line) AS R, Line
+        FROM watch_syslog(filename=AccessLog)
+
+      SELECT * FROM foreach(row=Lines, query={
+        SELECT Tag, R.clientip AS SrcIP, R.verb AS Method, R.request AS Request,
+               R.response AS Status, R.agent AS UserAgent, R.timestamp AS LogTime,
+               now() AS Tc
+        FROM Rules
+        WHERE Line =~ Regex
+      })

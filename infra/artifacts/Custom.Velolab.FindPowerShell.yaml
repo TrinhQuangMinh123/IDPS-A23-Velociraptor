@@ -1,0 +1,17 @@
+name: Custom.Velolab.FindPowerShell
+description: Liệt kê tiến trình có tên khớp regex, kèm tiến trình cha và dòng lệnh.
+type: CLIENT
+parameters:
+  - name: ProcessRegex
+    type: regex
+    default: powershell
+sources:
+  - precondition: SELECT OS FROM info() WHERE OS = 'windows'
+    query: |
+      LET procs <= SELECT Pid, Ppid, Name, CommandLine, Username FROM pslist()
+      LET parent(P) = SELECT Name FROM procs WHERE Pid = P
+
+      SELECT Pid, Name, CommandLine, Username,
+             parent(P=Ppid)[0].Name AS ParentName
+      FROM procs
+      WHERE Name =~ ProcessRegex

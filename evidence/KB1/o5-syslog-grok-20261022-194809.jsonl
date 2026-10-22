@@ -1,0 +1,12 @@
+# %{SYSLOGLINE}
+{"Parsed":null}
+{"Parsed":null}
+{"Parsed":null}
+{"Parsed":null}
+{"Parsed":null}
+# %{TIMESTAMP_ISO8601}
+{"Parsed":{"logsource":"velolab-base","message":"modprobe@fuse.service: Deactivated successfully.","pid":"1","program":"systemd","timestamp":"2026-10-22T09:37:00.000189Z"}}
+{"Parsed":{"logsource":"velolab-base","message":"Finished modprobe@fuse.service - Load Kernel Module fuse.","pid":"1","program":"systemd","timestamp":"2026-10-22T09:37:00.010137Z"}}
+{"Parsed":{"logsource":"velolab-base","message":"modprobe@loop.service: Deactivated successfully.","pid":"1","program":"systemd","timestamp":"2026-10-22T09:37:00.010207Z"}}
+{"Parsed":{"logsource":"velolab-base","message":"Finished modprobe@loop.service - Load Kernel Module loop.","pid":"1","program":"systemd","timestamp":"2026-10-22T09:37:00.01021Z"}}
+{"Parsed":{"logsource":"velolab-base","message":"Inserted module 'msr'","pid":"464","program":"systemd-modules-load","timestamp":"2026-10-22T09:37:00.010213Z"}}

@@ -1,0 +1,21 @@
+The command completed successfully.
+Sending resync command to local computer
+The command completed successfully.
+--- w32tm /query /status
+Leap Indicator: 0(no warning)
+Stratum: 4 (secondary reference - syncd by (S)NTP)
+Precision: -23 (119.209ns per tick)
+Root Delay: 0.0656314s
+Root Dispersion: 7.7759545s
+ReferenceId: 0x0A0A1401 (source IP:  10.10.20.1)
+Last Successful Sync Time: 10/22/2026 4:57:09 PM
+Source: 10.10.20.1,0x8 
+Poll Interval: 6 (64s)
+--- domain
+DNSRoot     : velolab.local
+NetBIOSName : VELOLAB
+PDCEmulator : DC01.velolab.local
+--- DNS ra ngoai qua forwarder
+Name                      IPAddress      
+----                      ---------      
+raw.githubusercontent.com 185.199.111.133

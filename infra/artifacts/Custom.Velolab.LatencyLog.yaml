@@ -1,0 +1,8 @@
+name: Custom.Velolab.LatencyLog
+description: Ghi mốc T2 cho hàng của artifact đo, không gửi Discord.
+type: SERVER_EVENT
+sources:
+  - query: |
+      SELECT ClientId, Mode, Freq, TargetObject, T0, T1, Tc,
+             now(ns=TRUE) / 1000000000 AS T2
+      FROM watch_monitoring(artifact='Custom.Velolab.Windows.ProbeEvents')

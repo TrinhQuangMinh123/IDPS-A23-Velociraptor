@@ -1,0 +1,1 @@
+12b36ff7068d3932f428e6eba07cbc9b9b2f7f7d37756d86ce13ddfcc6cd875f  /etc/cron.daily/logrotate

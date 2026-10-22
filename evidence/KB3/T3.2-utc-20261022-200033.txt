@@ -1,0 +1,4 @@
+# hàng server nhận (Custom.Velolab.LatencyLog)
+{"Mode":"EVTX","TargetObject":"HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\VelolabProbe_1","T0":1792674042.903,"T1":1792674042.949,"Tc":1792674075.4540594,"T2":1792674106.4179227}
+# cùng sự kiện đọc thẳng từ file EVTX trên WIN-01
+{"_SessionId":"F.DBD0IH6LO8CQA","TimeCreated":1792674042.9598017,"UtcTime":"2026-10-22 13:00:42.949","T1":1792674042.949,"TargetObject":"HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\VelolabProbe_1"}

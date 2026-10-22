@@ -1,0 +1,5 @@
+nền SELECT 1: .177502081 s
+LET procs = : 208 hàng có ParentName, 7.913198452 s
+LET procs <= : 208 hàng có ParentName, .240586617 s
+LET procs = : 208 hàng có ParentName, 7.843799064 s
+LET procs <= : 208 hàng có ParentName, .233353493 s

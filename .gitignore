@@ -1,0 +1,15 @@
+# Cấu hình trợ lý cá nhân
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+**/CLAUDE.md
+
+# Tài liệu làm việc nội bộ
+docs/design.md
+docs/tasks.md
+
+# File sinh ra và bí mật (mật khẩu, khoá SSH, cấu hình render)
+infra/build/
+secrets.env
+*.pem
+*_ed25519

@@ -1,0 +1,48 @@
+# Preseed cho FW01 (Debian 13 netinst), vm_build.sh nhét vào initrd của ISO.
+# Cài với một card NAT (VMnet8); bốn card LAN segment gắn sau khi cài xong.
+d-i debian-installer/locale string en_US.UTF-8
+d-i keyboard-configuration/xkb-keymap select us
+d-i netcfg/choose_interface select auto
+d-i netcfg/get_hostname string fw01
+d-i netcfg/get_domain string velolab.local
+d-i netcfg/hostname string fw01
+d-i hw-detect/load_firmware boolean false
+
+d-i mirror/country string manual
+d-i mirror/http/hostname string deb.debian.org
+d-i mirror/http/directory string /debian
+d-i mirror/http/proxy string
+d-i apt-setup/cdrom/set-first boolean false
+d-i apt-setup/disable-cdrom-entries boolean true
+
+d-i passwd/root-login boolean false
+d-i passwd/user-fullname string Velolab
+d-i passwd/username string @LAB_USER@
+d-i passwd/user-password-crypted password @PASS_HASH@
+
+d-i clock-setup/utc boolean true
+d-i time/zone string Asia/Ho_Chi_Minh
+d-i clock-setup/ntp boolean true
+
+d-i partman-auto/disk string /dev/sda
+d-i partman-auto/method string regular
+d-i partman-auto/choose_recipe select atomic
+d-i partman-partitioning/confirm_write_new_label boolean true
+d-i partman/choose_partition select finish
+d-i partman/confirm boolean true
+d-i partman/confirm_nooverwrite boolean true
+
+tasksel tasksel/first multiselect standard, ssh-server
+d-i pkgsel/include string nftables ifupdown sudo chrony open-vm-tools tcpdump
+d-i pkgsel/upgrade select safe-upgrade
+popularity-contest popularity-contest/participate boolean false
+
+d-i grub-installer/only_debian boolean true
+d-i grub-installer/bootdev string /dev/sda
+
+# khoá SSH của WSL, sudo không mật khẩu (người dùng đã đồng ý ngày 2026-10-22)
+d-i preseed/late_command string in-target sh -c 'mkdir -p /home/@LAB_USER@/.ssh && echo "@PUBKEY@" > /home/@LAB_USER@/.ssh/authorized_keys && chown -R @LAB_USER@:@LAB_USER@ /home/@LAB_USER@/.ssh && chmod 700 /home/@LAB_USER@/.ssh && chmod 600 /home/@LAB_USER@/.ssh/authorized_keys && echo "@LAB_USER@ ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/@LAB_USER@ && chmod 440 /etc/sudoers.d/@LAB_USER@'
+
+d-i finish-install/reboot_in_progress note
+d-i cdrom-detect/eject boolean true
+d-i debian-installer/exit/poweroff boolean true

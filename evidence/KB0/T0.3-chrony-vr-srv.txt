@@ -1,0 +1,14 @@
+# vr-srv 2026-10-22T16:38:37+07:00
+Reference ID    : 0A0A6301 (10.10.99.1)
+Stratum         : 5
+Ref time (UTC)  : Thu Oct 22 09:38:24 2026
+System time     : 0.000007134 seconds fast of NTP time
+Last offset     : -0.007053470 seconds
+RMS offset      : 0.007053470 seconds
+Frequency       : 0.000 ppm slow
+Residual freq   : +7935.319 ppm
+Skew            : 1000000.000 ppm
+Root delay      : 0.198573992 seconds
+Root dispersion : 12.662343025 seconds
+Update interval : 2.0 seconds
+Leap status     : Normal

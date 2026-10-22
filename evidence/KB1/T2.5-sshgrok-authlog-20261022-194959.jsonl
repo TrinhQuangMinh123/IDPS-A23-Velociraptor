@@ -1,0 +1,4 @@
+# SSHGrok default trên dòng Accepted đầu tiên của /var/log/auth.log (VR-SRV)
+{"Pattern":"%{SYSLOGTIMESTAMP:timestamp} (?:%{SYSLOGFACILITY} )?%{SYSLOGHOST:logsource} %{SYSLOGPROG}: %{DATA:event} %{DATA:method} for (invalid user )?%{DATA:user} from %{IPORHOST:ip} port %{NUMBER:port} ssh2(: %{GREEDYDATA:system.auth.ssh.signature})?","E":{}}
+# SSHGrok iso trên dòng Accepted đầu tiên của /var/log/auth.log (VR-SRV)
+{"Pattern":"%{TIMESTAMP_ISO8601:timestamp} (?:%{SYSLOGFACILITY} )?%{SYSLOGHOST:logsource} %{SYSLOGPROG}: %{DATA:event} %{DATA:method} for (invalid user )?%{DATA:user} from %{IPORHOST:ip} port %{NUMBER:port} ssh2(: %{GREEDYDATA:system.auth.ssh.signature})?","E":{"event":"Accepted","facility":"","ip":"10.10.99.1","logsource":"velolab-base","method":"publickey","pid":"1618","port":"59400","priority":"","program":"sshd","system.auth.ssh.signature":"ED25519 SHA256:H9J8k5gEeDR6usE/ryx1KWcrdThc59CcATPt6+elGzY","timestamp":"2026-10-22T09:37:21.15351Z","user":"velo"}}

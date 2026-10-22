@@ -1,0 +1,4 @@
+# Windows-User
+{"Label":"Windows-User","Specs":[{"artifact":"Custom.Velolab.Windows.ProbeEvents","parameters":{"env":[{"key":"Mode","value":"EVTX"},{"key":"EVTX_FREQUENCY","value":"15"},{"key":"NameRegex","value":"VelolabProbe_"}]}}]}
+# server
+{"Artifacts":["Server.Monitor.Health","Server.Monitoring.RSSFeeds","Custom.Velolab.Alert.Discord","Custom.Velolab.LatencyLog"]}

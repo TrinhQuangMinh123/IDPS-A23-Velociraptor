@@ -1,0 +1,10 @@
+# LET procs =, flow F.DBD0C6QG9OI8S, FINISHED
+{"Rows":56,"DurationMs":226.512}
+{"message":"Query Stats: {\"RowsScanned\":1698,\"PluginsCalled\":56,\"FunctionsCalled\":55,\"ProtocolSearch\":1210,\"ScopeCopy\":4352}\n"}
+{"message":"Collection Generic.Client.VQL is done after 225.6323ms\n"}
+{"message":"Query Stats: {\"RowsScanned\":56,\"PluginsCalled\":2,\"FunctionsCalled\":3,\"ProtocolSearch\":0,\"ScopeCopy\":114}\n"}
+# LET procs <=, flow F.DBD0C86VLH3G2, FINISHED
+{"Rows":56,"DurationMs":25.072}
+{"message":"Query Stats: {\"RowsScanned\":959,\"PluginsCalled\":1,\"FunctionsCalled\":55,\"ProtocolSearch\":1210,\"ScopeCopy\":2867}\n"}
+{"message":"Collection Generic.Client.VQL is done after 25.0719ms\n"}
+{"message":"Query Stats: {\"RowsScanned\":56,\"PluginsCalled\":2,\"FunctionsCalled\":3,\"ProtocolSearch\":0,\"ScopeCopy\":114}\n"}

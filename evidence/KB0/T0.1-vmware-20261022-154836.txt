@@ -1,0 +1,8 @@
+== Card mạng của FW01
+ethernet0  VMnet8                  00:50:56:2a:30:01
+ethernet1  segment:velolab-user    -
+ethernet2  segment:velolab-server  -
+ethernet3  segment:velolab-soc     -
+ethernet4  segment:velolab-dmz     -
+== Máy ảo khác có card ở LAN segment của lab
+[x] T0.1 chưa xong, sửa các dòng [x] ở trên rồi chạy lại

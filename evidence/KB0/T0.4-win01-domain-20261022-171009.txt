@@ -1,0 +1,12 @@
+Name         : WIN-01
+Domain       : velolab.local
+PartOfDomain : True
+Leap Indicator: 0(no warning)
+Stratum: 5 (secondary reference - syncd by (S)NTP)
+Precision: -23 (119.209ns per tick)
+Root Delay: 0.0661788s
+Root Dispersion: 8.2077897s
+ReferenceId: 0x0A0A140A (source IP:  10.10.20.10)
+Last Successful Sync Time: 10/22/2026 5:10:16 PM
+Source: DC01.velolab.local 
+Poll Interval: 10 (1024s)

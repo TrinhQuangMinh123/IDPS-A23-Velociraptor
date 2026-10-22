@@ -1,0 +1,15 @@
+{"OSPath":"/etc/cron.monthly/.placeholder","SHA256":"49674d9b1bd433cdb58f30497f6c441dc823de549160eef5c1acec4c20786810"}
+{"OSPath":"/etc/cron.weekly/.placeholder","SHA256":"49674d9b1bd433cdb58f30497f6c441dc823de549160eef5c1acec4c20786810"}
+{"OSPath":"/etc/cron.weekly/man-db","SHA256":"292aa5e844ae053ede690e31806c0a1f0451789555b3655a1a93221f7df4bfd5"}
+{"OSPath":"/etc/cron.yearly/.placeholder","SHA256":"49674d9b1bd433cdb58f30497f6c441dc823de549160eef5c1acec4c20786810"}
+{"OSPath":"/etc/cron.d/.placeholder","SHA256":"49674d9b1bd433cdb58f30497f6c441dc823de549160eef5c1acec4c20786810"}
+{"OSPath":"/etc/cron.d/e2scrub_all","SHA256":"d4df081b982b23e66cac7102f9d91032f296caf13031991d90af44ee6cbf6e3b"}
+{"OSPath":"/etc/cron.d/sysstat","SHA256":"47a67deba0d029d43209e6e512399543a945172f2a640021a6c21422a66adb1a"}
+{"OSPath":"/etc/cron.daily/.placeholder","SHA256":"49674d9b1bd433cdb58f30497f6c441dc823de549160eef5c1acec4c20786810"}
+{"OSPath":"/etc/cron.daily/apport","SHA256":"ece406240beddfd8d262a9f0f2ffd5aa40cae4bf5401e7641db3ae1aca737a39"}
+{"OSPath":"/etc/cron.daily/apt-compat","SHA256":"1983c659b042b1ec26127e7874954d83cd97eb8dcfd03238a7d2031ea0182fbe"}
+{"OSPath":"/etc/cron.daily/dpkg","SHA256":"9f2fdd4b4e7706dda74e8e443e1e1da0fbbb19c62a58e230e90d648b69177c35"}
+{"OSPath":"/etc/cron.daily/logrotate","SHA256":"12b36ff7068d3932f428e6eba07cbc9b9b2f7f7d37756d86ce13ddfcc6cd875f"}
+{"OSPath":"/etc/cron.daily/man-db","SHA256":"8436d3109f24a1a4e221e765c42b3cc34a455bd30478ad3a09d793c736a8a2e7"}
+{"OSPath":"/etc/cron.daily/sysstat","SHA256":"bf4e40f5cbe6a073dbd2b7148a8f4c574e33729426d44b0ef852d78f12c8a0c9"}
+{"OSPath":"/etc/cron.hourly/.placeholder","SHA256":"49674d9b1bd433cdb58f30497f6c441dc823de549160eef5c1acec4c20786810"}

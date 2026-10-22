@@ -1,0 +1,17 @@
+--- T1.1: WIN-01 -> VR-SRV:8000
+RemoteAddress    : 10.10.99.10
+RemotePort       : 8000
+TcpTestSucceeded : True
+--- V0.1: ra internet 443
+RemoteAddress    : 185.199.108.133
+TcpTestSucceeded : True
+--- V0.3: GUI 8889 tu USER
+RemoteAddress    : 10.10.99.10
+TcpTestSucceeded : False
+--- Sysmon EID 3 gan nhat
+TimeCreated : 10/22/2026 5:02:45 PM
+Dst         : DestinationIp: 185.199.108.133 DestinationPort: 443 DestinationPortName: -
+TimeCreated : 10/22/2026 5:02:41 PM
+Dst         : DestinationIp: fe80:0:0:0:431c:dbd6:96af:e9a7 DestinationPort: 5353 DestinationPortName: -
+TimeCreated : 10/22/2026 5:02:41 PM
+Dst         : DestinationIp: ff02:0:0:0:0:0:0:fb DestinationPort: 5353 DestinationPortName: -

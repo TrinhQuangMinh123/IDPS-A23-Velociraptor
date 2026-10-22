@@ -1,0 +1,5 @@
+# ProcessRegex=khongcotientrinhnay, flow F.DBD0CBFG1VROM, FINISHED
+{"Rows":0}
+{"level":"INFO","message":"Starting query execution for Custom.Velolab.FindPowerShell.\n"}
+{"level":"INFO","message":"Collection Custom.Velolab.FindPowerShell is done after 21.0451ms\n"}
+{"level":"DEBUG","message":"Query Stats: {\"RowsScanned\":119,\"PluginsCalled\":2,\"FunctionsCalled\":0,\"ProtocolSearch\":0,\"ScopeCopy\":300}\n"}

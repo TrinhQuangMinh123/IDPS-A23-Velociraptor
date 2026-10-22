@@ -1,0 +1,5 @@
+# ProcessRegex=powershell|cmd, flow F.DBD0C9VHJB180, FINISHED
+{"Rows":2}
+{"level":"INFO","message":"Starting query execution for Custom.Velolab.FindPowerShell.\n"}
+{"Pid":2556,"Name":"powershell.exe","CommandLine":"\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" \"-NoProfile\" \"-Command\" \"Start-Sleep 1200\" ","Username":"WIN-01\\Administrator","ParentName":"vmtoolsd.exe"}
+{"Pid":2664,"Name":"powershell.exe","CommandLine":"\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" \"-NoProfile\" \"-Command\" \"Start-Sleep 600\" ","Username":"WIN-01\\Administrator","ParentName":"vmtoolsd.exe"}

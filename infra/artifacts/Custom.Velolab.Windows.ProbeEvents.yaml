@@ -1,0 +1,38 @@
+name: Custom.Velolab.Windows.ProbeEvents
+description: |
+  Bắt Sysmon EID 13 trên giá trị Run tên VelolabProbe_*, tách T0 nhúng trong dữ liệu,
+  thêm thời điểm client thấy sự kiện (Tc). Đọc qua EVTX hoặc ETW. Mốc thời gian là giây
+  Unix có phần lẻ mili giây.
+type: CLIENT_EVENT
+precondition: SELECT OS FROM info() WHERE OS = 'windows'
+parameters:
+  - name: Mode
+    type: choices
+    default: EVTX
+    choices: [EVTX, ETW]
+  - name: EVTX_FREQUENCY
+    type: int
+    default: 15
+  - name: NameRegex
+    description: Tên giá trị Run cần bắt; phần 3b của KB3 đặt Velolab(Probe|Burst)_
+    default: VelolabProbe_
+  - name: SysmonEvtx
+    default: C:/Windows/System32/winevt/Logs/Microsoft-Windows-Sysmon%4Operational.evtx
+sources:
+  - query: |
+      LET FromEvtx = SELECT System.EventID.Value AS EID, EventData
+        FROM watch_evtx(filename=SysmonEvtx)
+
+      LET FromEtw = SELECT System.ID AS EID, EventData
+        FROM watch_etw(guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}')
+
+      LET Events = SELECT * FROM if(condition=Mode = 'ETW',
+                                    then=FromEtw, else=FromEvtx)
+
+      SELECT Mode, EVTX_FREQUENCY AS Freq, EventData.TargetObject AS TargetObject,
+             int(int=parse_string_with_regex(string=EventData.Details,
+                 regex='T0ms=(?P<T0>[0-9]+)').T0) / 1000 AS T0,
+             timestamp(string=EventData.UtcTime).UnixNano / 1000000000 AS T1,
+             now(ns=TRUE) / 1000000000 AS Tc
+      FROM Events
+      WHERE EID = 13 AND EventData.TargetObject =~ NameRegex

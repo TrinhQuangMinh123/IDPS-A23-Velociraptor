@@ -1,0 +1,47 @@
+﻿The operation completed successfully.
+
+OpenProcess(lsass pid 664, 0x1010) -> handle 2744
+--- EID 13 (KB2 chuan bi 3)
+
+
+TimeCreated : 10/22/2026 5:02:13 PM
+Msg         : TargetObject: HKU\.DEFAULT\Software\Microsoft\Windows\CurrentVersion\Run\VelolabT05
+
+TimeCreated : 10/22/2026 5:02:11 PM
+Msg         : TargetObject: HKLM\SAM\SAM\Domains\Account\Users\000001F4\F
+
+TimeCreated : 10/22/2026 5:02:11 PM
+Msg         : TargetObject: HKLM\SAM\SAM\Domains\Account\Users\000001F4\F
+
+
+
+--- EID 10 lsass (KB11 chuan bi 1)
+
+
+TimeCreated : 10/22/2026 5:02:13 PM
+Src         : SourceImage: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+
+
+
+--- dem theo EID
+
+Name Count
+---- -----
+1       11
+2        1
+4        1
+5        7
+7       24
+10      12
+11      57
+12      19
+13     174
+16       3
+17       5
+22       2
+26       8
+29       1
+
+
+The operation completed successfully.
+
