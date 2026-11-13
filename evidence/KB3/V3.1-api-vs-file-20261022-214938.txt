@@ -1,0 +1,21 @@
+Error: The virtual machine is not powered on: D:\virtualization\VMWares\velolab\WIN-01\WIN-01.vmx
+size_MB=11.1 in_file_before=False
+API thấy sau 1.3s (RecordId 8706)
+FILE có chuỗi sau 1.3s; size 12652544 LastWriteTimeUtc 14:49:49.804
+ghi lúc 14:49:48.771 UTC; api=1.3 file=1.3
+size_MB=12.1 in_file_before=False
+API thấy sau 1.5s (RecordId 8748)
+FILE có chuỗi sau 19.4s; size 12652544 LastWriteTimeUtc 14:50:19.820
+ghi lúc 14:50:00.459 UTC; api=1.5 file=19.4
+API thấy sau 0s (RecordId 8817)
+FILE có chuỗi sau 0s; size 12652544 LastWriteTimeUtc 15:01:51.480
+API thấy sau 0.8s (RecordId 8817)
+FILE có chuỗi sau 0.8s; size 12652544 LastWriteTimeUtc 15:01:51.480
+ghi lúc 15:01:51.434 UTC; api=0.8 file=0.8
+API thấy sau 0s (RecordId 8856)
+API thấy sau 0.8s (RecordId 8856)
+FILE có chuỗi sau 16.7s; size 12652544 LastWriteTimeUtc 15:02:21.488
+ghi lúc 15:02:04.881 UTC; api=0.8 file=16.7
+API thấy sau 1.5s (RecordId 8895)
+FILE có chuỗi sau 27.8s; size 12652544 LastWriteTimeUtc 15:03:01.008
+ghi lúc 15:02:33.229 UTC; api=1.5 file=27.8

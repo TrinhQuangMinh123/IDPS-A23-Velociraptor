@@ -1,0 +1,1 @@
+{"Label":"Windows-User","Specs":[{"artifact":"Custom.Velolab.Windows.ProbeEvents","parameters":{"env":[{"key":"Mode","value":"EVTX"},{"key":"EVTX_FREQUENCY","value":"1"},{"key":"NameRegex","value":"Velolab(Probe|Burst)_"}]}}]}

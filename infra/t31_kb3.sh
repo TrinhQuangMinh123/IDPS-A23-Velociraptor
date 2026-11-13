@@ -6,6 +6,7 @@
 #   ./t31_kb3.sh run A|B|C|D      T3.3-T3.6: đặt cấu hình lượt, 10 probe cách 30 giây, chờ đủ 10 hàng
 #   ./t31_kb3.sh summary A|B|C|D  tính lại ô tổng hợp của lượt đã chạy
 #   ./t31_kb3.sh burst EVTX|ETW   T3.7: 500 sự kiện liền nhau, chỉ ghi T2 (LatencyLog), không gửi Discord
+#   ./t31_kb3.sh flush            V3.1: đo lúc bản ghi probe có trong file EVTX (trễ trước watch_evtx)
 #   ./t31_kb3.sh restore          T3.8: dọn khoá Run, trả defaults: của server và monitoring như lượt A
 # Mỗi lần đổi event table thì khởi động lại client WIN-01 (client chỉ chắc nhận bảng mới khi nối lại).
 # Custom.Velolab.LatencyLog chạy song song với Alert.Discord suốt phần 3a: T2 của nó không phụ thuộc
@@ -75,11 +76,15 @@ restart_client() {
 }
 
 # ---- đọc kết quả ----
-# $1 artifact server, $2 điều kiện WHERE, $3 từ giây (đồng hồ server): số hàng
+# $1 artifact server, $2 điều kiện WHERE, $3 từ giây (đồng hồ server): số sự kiện khác nhau, khoá là
+# T0 + tên giá trị (What ở Alert.Discord, TargetObject ở LatencyLog), chỉ T0 >= $3. Đếm hàng thì sai vì
+# watch_evtx() gửi lặp và vòng probe cũ bị suspend có thể chạy tiếp khi máy resume (lượt B lần đầu);
+# đếm riêng T0 cũng sai vì DateTime.UtcNow của Windows nhảy ~15,6 ms (phần 3b: 500 hàng, 421 T0).
 count_rows() {
-    vql "SELECT _ts FROM source(artifact='$1', start_time=$3, end_time=now() + 60) WHERE $2" | grep -c . || true
+    vql "SELECT T0, TargetObject, What FROM source(artifact='$1', start_time=$3, end_time=now() + 60)
+         WHERE $2 AND T0 >= $3 GROUP BY T0, TargetObject, What" | grep -c . || true
 }
-# như count_rows, chờ tới khi đủ $4 hàng hoặc hết $5 giây; in số hàng cuối
+# như count_rows, chờ tới khi đủ $4 sự kiện hoặc hết $5 giây; in số sự kiện cuối
 wait_rows() {
     local n=0 i
     for i in $(seq $(( $5 / 10 ))); do
@@ -164,21 +169,26 @@ run() {
     start=$(srv_now)
     say "10 probe cách nhau 30 giây (khoảng 5 phút)"
     winps probe_kb3.ps1 Probe 10 30 | tee "$OUT/probe-$1.txt"
-    say "Chờ đủ 10 hàng ở $DISCORD (tối đa 6 phút)"
+    say "Chờ đủ 10 sự kiện ở $DISCORD (tối đa 6 phút)"
     n=$(wait_rows "$DISCORD" "Src =~ 'Probe'" "$start" 10 360)
-    [ "$n" -ge 10 ] && ok "$n hàng" || warn "Chỉ có $n/10 hàng sau 6 phút"
+    [ "$n" -ge 10 ] && ok "$n sự kiện" || warn "Chỉ có $n/10 sự kiện sau 6 phút"
     end=$(( $(srv_now) + 1 ))
     echo "start=$start end=$end" > "$OUT/window-$1.txt"
+    export_csv "$start" "$end" "$1"
+    summary "$start" "$end" | tee "$OUT/summary-$1.txt"
+}
+
+# $1 từ, $2 tới (giây), $3 tên lượt: hàng thô của lượt ra $OUT/<lượt>.csv
+export_csv() {
     # T2L: T2 của cùng hàng do LatencyLog ghi (không chờ webhook), để kiểm V3.3
     # cột của L đặt tên khác tham số của t2l(), không thì O = O luôn đúng (tasks.md điểm 19)
     VQL_FORMAT=csv vql "LET L = SELECT TargetObject AS LO, T0 AS LZ, T2 AS T2L FROM source(artifact='$LATLOG',
-                          start_time=$start, end_time=$end) WHERE TargetObject =~ 'VelolabProbe_'
+                          start_time=$1, end_time=$2) WHERE TargetObject =~ 'VelolabProbe_'
         LET t2l(O, Z) = SELECT T2L FROM L WHERE LO = O AND LZ = Z
         SELECT Src, What, T0, T1, Tc, T2, t2l(O=What, Z=T0)[0].T2L AS T2L, T3, HttpStatus
-        FROM source(artifact='$DISCORD', start_time=$start, end_time=$end) WHERE Src =~ 'Probe' ORDER BY T0" \
-        > "$OUT/$1.csv"
-    ok "Hàng thô -> $OUT/$1.csv"
-    summary "$start" "$end" | tee "$OUT/summary-$1.txt"
+        FROM source(artifact='$DISCORD', start_time=$1, end_time=$2) WHERE Src =~ 'Probe' AND T0 >= $1 ORDER BY T0" \
+        > "$OUT/$3.csv"
+    ok "Hàng thô -> $OUT/$3.csv"
 }
 
 # watch_evtx() có lúc gửi lại cùng một bản ghi EVTX ở lần đọc sau (lượt A: 15 hàng cho 10 bản ghi),
@@ -187,7 +197,7 @@ run() {
 # Không gói vào hàm LET: sum() trong hàm không gom theo nhóm của truy vấn ngoài, ra số sai.
 summary() {
     vql "LET R = SELECT Src, T0, T1, min(item=Tc) AS Tc, min(item=T2) AS T2, min(item=T3) AS T3, count() AS Seen
-                 FROM source(artifact='$DISCORD', start_time=$1, end_time=$2) WHERE Src =~ 'Probe' GROUP BY T0
+                 FROM source(artifact='$DISCORD', start_time=$1, end_time=$2) WHERE Src =~ 'Probe' AND T0 >= $1 GROUP BY T0
          SELECT Src, count() AS N, sum(item=Seen) AS Rows,
            min(item=T1 - T0) AS MinLog, max(item=T1 - T0) AS MaxLog,
            min(item=Tc - T1) AS MinRead, max(item=Tc - T1) AS MaxRead, sum(item=int(int=(Tc - T1) * 1000)) / count() / 1000 AS AvgRead,
@@ -232,6 +242,26 @@ burst() {
     ok "Hàng thô -> $OUT/burst-$1.csv; Generic.Client.Stats -> $OUT/burst-stats-$1.csv"
 }
 
+flush() {
+    say "V3.1: bản ghi Sysmon xuất hiện trong file EVTX sau bao lâu (đọc file mỗi giây, ba lần đo)"
+    local i f st
+    for i in 1 2 3; do
+        # vòng đọc trên WIN-01 chạy trước rồi mới ghi probe; LET hit = (không <=) chạy lại mỗi lần dùng
+        f=$(vql "SELECT collect_client(client_id='$WIN01', artifacts='Generic.Client.VQL', env=dict(Command='''
+              LET hit = SELECT EventData.UtcTime AS U FROM parse_evtx(filename='$SYSMON_EVTX')
+                        WHERE System.EventID.Value = 13 AND EventData.TargetObject =~ 'VelolabFlush${i}_1'
+              SELECT * FROM foreach(row={ SELECT * FROM clock(period=1) LIMIT 120 },
+                                    query={ SELECT now(ns=TRUE) / 1000000000 AS Seen, hit[0].U AS UtcTime FROM scope() })
+              WHERE UtcTime LIMIT 1''')).flow_id AS F FROM scope()" | flow_of)
+        sleep 10
+        winps probe_kb3.ps1 "Flush$i" 1 0 >/dev/null
+        st=$(wait_flow "$WIN01" "$f" 200)
+        echo "# lần $i, flow $f, $st"
+        vql "SELECT Seen, UtcTime, Seen - timestamp(string=UtcTime).UnixNano / 1000000000 AS InFileAfter
+             FROM source(client_id='$WIN01', flow_id='$f', artifact='Generic.Client.VQL')"
+    done | tee "$OUT/V3.1-evtx-flush-$STAMP.txt"
+}
+
 restore() {
     say "T3.8: dọn khoá Run, defaults: như lượt A, monitoring như trước KB3"
     winps probe_kb3.ps1 clean | tee "$OUT/T3.8-clean-$STAMP.txt"
@@ -252,8 +282,9 @@ case "${1:-}" in
     utc)     utc ;;
     run)     run "${2:-}" ;;
     summary) . "$OUT/window-${2:-}.txt" 2>/dev/null || die "Chưa có $OUT/window-${2:-}.txt"
-             summary "$start" "$end" | tee "$OUT/summary-$2.txt" ;;
+             export_csv "$start" "$end" "$2"; summary "$start" "$end" | tee "$OUT/summary-$2.txt" ;;
     burst)   burst "${2:-}" ;;
+    flush)   flush ;;
     restore) restore ;;
-    *) sed -n '2,12p' "$0"; exit 2 ;;
+    *) sed -n '2,13p' "$0"; exit 2 ;;
 esac

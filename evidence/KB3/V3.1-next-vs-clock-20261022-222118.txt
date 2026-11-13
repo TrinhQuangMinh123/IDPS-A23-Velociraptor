@@ -1,0 +1,18 @@
+# lần 1, NextAt=0
+Guest program exited with non-zero exit code: 1
+X ghi lúc 15:21:22.977 UTC; NextAt=0; X có trong file sau 29.4s; LastWriteTimeUtc 15:21:52.240
+# lần 1, NextAt=8
+ghi Y lúc 8.4s
+X ghi lúc 15:21:57.510 UTC; NextAt=8; X có trong file sau 9.7s; LastWriteTimeUtc 15:22:06.963
+# lần 2, NextAt=0
+Guest program exited with non-zero exit code: 1
+X ghi lúc 15:22:12.100 UTC; NextAt=0; X có trong file sau 25.4s; LastWriteTimeUtc 15:22:36.982
+# lần 2, NextAt=8
+ghi Y lúc 8.4s
+X ghi lúc 15:22:43.279 UTC; NextAt=8; X có trong file sau 27s; LastWriteTimeUtc 15:23:09.773
+# lần 3, NextAt=0
+Guest program exited with non-zero exit code: 1
+X ghi lúc 15:23:14.571 UTC; NextAt=0; X có trong file sau 29.4s; LastWriteTimeUtc 15:23:44.001
+# lần 3, NextAt=8
+ghi Y lúc 8.4s
+X ghi lúc 15:23:49.350 UTC; NextAt=8; X có trong file sau 31.5s; LastWriteTimeUtc 15:24:20.401

@@ -1,0 +1,17 @@
+# Sửa cho T3.9-nosleep-win01-*.txt và T3.9-nosleep-win02-*.txt — rà ngày 2026-11-13
+#
+# SAI: hai file không chứng minh được việc tắt chế độ ngủ.
+#   - Khối "--- trước" và "--- sau" đều in "Current AC Power Setting Index: 0x00000000", tức trước
+#     khi chạy script đã là "không bao giờ ngủ"; không thấy được thay đổi nào.
+#   - no_sleep.ps1 đặt ba thiết lập (standby, hibernate, monitor) nhưng chỉ in lại STANDBYIDLE nên
+#     hai thiết lập còn lại không có bằng chứng.
+#
+# PHẢI LÀM (đầu buổi lab Windows kế tiếp, ~2 phút): no_sleep.ps1 đã sửa ngày 2026-11-13 để in cả
+# STANDBYIDLE, HIBERNATEIDLE, VIDEOIDLE và trạng thái hibernate; chạy lại rồi lưu output mới:
+#   ./infra/win_build.sh ps win01 infra/remote/win/no_sleep.ps1
+#   ./infra/win_build.sh ps win02 infra/remote/win/no_sleep.ps1
+# Chỉ khi đọc được cả bốn dòng của khối "--- sau" mới viết câu kết luận.
+#
+# NẾU KHÔNG CHẠY LẠI: chỉ được viết "WIN-01 đã ở chế độ không tự ngủ trên nguồn AC
+# (standby-timeout-ac = 0x00000000)", và phải nói rõ lần tắt máy giữa lượt B là do VMware suspend
+# (tasks.md điểm 20 và 23), không được viết "đã tắt chế độ ngủ" như một việc mình làm.

@@ -1,0 +1,19 @@
+# Sửa cho burst-count-EVTX.txt — rà ngày 2026-11-13, không cần bật lab
+#
+# SAI: dòng "# server nhận: 421 hàng" trong burst-count-EVTX.txt.
+# Lý do: count_rows() lúc chạy phần 3b gom theo một mình T0, mà DateTime.UtcNow của Windows
+# nhảy ~15,6 ms nên nhiều probe trùng T0 và bị đếm thành một. Bản t31_kb3.sh hiện tại đã sửa
+# thành GROUP BY T0, TargetObject, What (ghi chú ở t31_kb3.sh dòng ~82).
+#
+# ĐÚNG: đếm lại từ chính file CSV đã xuất của lượt đó:
+#   $ grep -o 'VelolabBurst_[0-9]*' burst-EVTX.csv | sort -u | wc -l
+#   500
+#   $ wc -l burst-EVTX.csv        # 501 = 1 dòng tiêu đề + 500 hàng
+#   501
+# Khớp hai số đã có sẵn trong burst-count-EVTX.txt:
+#   - dòng JSON của chính file đó: "N":500
+#   - đếm trong file EVTX của WIN-01 cùng khung giờ: {"EID13":500}
+#
+# KẾT LUẬN ĐƯỢC PHÉP VIẾT: chế độ EVTX nhận đủ 500/500 sự kiện, không mất sự kiện nào; khác biệt
+# EVTX với ETW là thời gian trải ra ở server (SpanT2 35,09 s so với 5,01 s), không phải mất dữ liệu.
+# KHÔNG được viết "mất 79 sự kiện ở chế độ EVTX".

@@ -1,0 +1,3 @@
+# File này rỗng từ lúc sinh ra: phiên 2026-10-22 bị cắt ngay giữa T4.2 (22:54) nên lệnh cài
+# Atomic Red Team chưa in được dòng nào. ĐÂY KHÔNG PHẢI BẰNG CHỨNG — xoá file trước khi nộp,
+# hoặc để nguyên và chạy lại T4.2 (./infra/t41_kb2.sh atomic) sẽ sinh file mới theo dấu thời gian.

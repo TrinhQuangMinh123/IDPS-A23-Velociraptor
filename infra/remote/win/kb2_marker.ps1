@@ -16,4 +16,6 @@ New-Item -ItemType Directory -Force -Path (Split-Path $target) | Out-Null
 Set-Content -Path $target -Value 'MZ placeholder VELOLAB-KB2-MARKER' -Encoding ASCII
 Copy-Item $target $copy -Force
 Set-Content -Path $state -Value $target
+"target=$target"
+"copy=$copy"
 Get-Item $target, $copy | Format-Table FullName, Length -AutoSize

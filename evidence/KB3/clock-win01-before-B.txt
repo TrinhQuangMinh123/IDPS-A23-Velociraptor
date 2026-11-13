@@ -1,0 +1,12 @@
+
+ReferenceId: 0x0A0A140A (source IP:  10.10.20.10)
+Last Successful Sync Time: 10/22/2026 8:17:39 PM
+Source: DC01.velolab.local 
+Tracking 10.10.10.1 [10.10.10.1:123].
+Collecting 3 samples.
+The current time is 10/22/2026 8:18:25 PM.
+20:18:25, +00.0250716s
+20:18:27, +00.0250671s
+20:18:29, +00.0250355s
+
+

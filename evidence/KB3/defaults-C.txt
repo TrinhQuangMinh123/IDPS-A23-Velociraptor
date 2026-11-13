@@ -1,0 +1,7 @@
+active
+defaults:
+  event_max_wait: 5
+  event_max_wait_jitter: 1
+  hunt_expiry_hours: 168
+  notebook_cell_timeout_min: 10
+  notebook_number_of_local_workers: 5

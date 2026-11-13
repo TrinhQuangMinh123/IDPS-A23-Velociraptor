@@ -1,0 +1,16 @@
+# velociraptor v0.77.3 vql/parsers/event_logs/watcher.go
+
+	// By default check every 15 seconds. Event logs are not flushed
+	// that often so checking more frequently does not help much.
+	if frequency == 0 {
+	new_last_event := last_event
+	for _, c := range chunks {
+		if int(c.Header.LastEventRecID) <= last_event {
+			continue
+		}
+
+		records, _ := c.Parse(int(last_event))
+		for _, record := range records {
+# www.velocidex.com/golang/evtx 0ef2ce4e83a8 evtx.go (bản go.mod của v0.77.3 dùng)
+func (self *Chunk) Parse(start_record_id int) ([]*EventRecord, error) {
+		if int(record.Header.RecordID) >= start_record_id {

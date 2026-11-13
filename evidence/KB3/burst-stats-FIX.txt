@@ -1,0 +1,20 @@
+# Sửa cho burst-stats-EVTX.csv và burst-stats-ETW.csv — rà ngày 2026-11-13, không cần bật lab
+#
+# SAI: hai file CSV lấy Generic.Client.Stats theo khoảng rộng hơn lượt dồn nên lẫn hàng trước lúc
+# bắt đầu: EVTX 50 hàng nhưng chỉ 32 hàng nằm trong khung, ETW 19 hàng chỉ 8 hàng trong khung.
+# Tính trung bình trên cả file thì CPU bị kéo xuống theo phần máy đang nghỉ.
+#
+# ĐÚNG: lọc theo đúng khung giờ đã ghi trong burst-window-EVTX.txt / burst-window-ETW.txt
+#   EVTX: start=1792677644 end=1792677965
+#   ETW:  start=1792678093 end=1792678173
+#   $ awk -F, -v s=<start> -v e=<end> 'NR>1 && $1>=s && $1<=e' burst-stats-<Mode>.csv
+#
+# Số đúng (CPUPercent và RSS của tiến trình client trên WIN-01):
+#   nền lúc nghỉ (stats-idle-20261022-195921.csv, 84 mẫu): CPU tb 0,43 %, đỉnh 3,59 %, RSS đỉnh 37 MB
+#   dồn 500 sự kiện EVTX (32 mẫu trong khung):             CPU tb 0,85 %, đỉnh 4,06 %, RSS đỉnh 37 MB
+#   dồn 500 sự kiện ETW  (8 mẫu trong khung):              CPU tb 0,82 %, đỉnh 4,53 %, RSS đỉnh 35 MB
+#
+# KẾT LUẬN ĐƯỢC PHÉP VIẾT: 500 sự kiện liên tiếp làm CPU của client tăng khoảng hai lần so với lúc
+# nghỉ (0,43 % -> 0,85 %), đỉnh dưới 5 %, RSS không đổi (35-37 MB).
+# LƯU Ý: Generic.Client.Stats lấy mẫu mỗi 10 giây, lượt ETW chỉ có 8 mẫu nên đỉnh thật có thể cao
+# hơn số đo được; ghi kèm số mẫu khi nêu con số đỉnh.

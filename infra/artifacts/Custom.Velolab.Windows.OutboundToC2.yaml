@@ -1,0 +1,24 @@
+name: Custom.Velolab.Windows.OutboundToC2
+description: |
+  Cảnh báo khi có kết nối ra một IP nằm trong danh sách nghi ngờ (C2 giả của lab, KB10).
+  SuspectIPs mặc định chỉ có dòng tiêu đề nên không khớp gì: IP thật của Kali truyền lúc bật
+  artifact (add_client_monitoring(..., parameters=dict(SuspectIPs='IP,Note\n<IP_KALI>,C2 lab\n'))),
+  vì Kali nằm ở VMnet8 (NAT) nên IP không ghi cứng trong lab.env.
+type: CLIENT_EVENT
+precondition: SELECT OS FROM info() WHERE OS = 'windows'
+parameters:
+  - name: SuspectIPs
+    type: csv
+    default: |
+      IP,Note
+sources:
+  - query: |
+      LET suspects <= SELECT IP FROM SuspectIPs
+      SELECT System.UtcTime AS UtcTime,
+             EventData.Image AS Image,
+             EventData.DestinationIp AS DstIP,
+             EventData.DestinationPort AS DstPort,
+             EventData.User AS User,
+             now() AS Tc
+      FROM watch_etw(guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}')
+      WHERE System.ID = 3 AND DstIP IN suspects.IP

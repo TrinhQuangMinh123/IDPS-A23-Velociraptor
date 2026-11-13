@@ -1,0 +1,4 @@
+# server nhận: 500 hàng
+{"N":500,"FirstT2":1792678101.4429622,"LastT2":1792678106.457406,"SpanT2":5.014443874359131,"AvgRead":0.283928,"MaxRead":2.3736517429351807,"AvgBatch":3.278608,"MaxBatch":5.630699157714844}
+# Sysmon EID 13 VelolabBurst_ trong file EVTX của WIN-01, cùng khung giờ
+{"_SessionId":"F.DBD1I78J3FRUI","EID13":500}

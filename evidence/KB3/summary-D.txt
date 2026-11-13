@@ -1,0 +1,1 @@
+{"Src":"Probe-ETW","N":10,"Rows":10,"MinLog":0,"MaxLog":0.04799985885620117,"MinRead":1.91422700881958,"MaxRead":2.0917153358459473,"AvgRead":2.0274,"MinBatch":1.5431125164031982,"MaxBatch":1.8400695323944092,"AvgBatch":1.7023,"AvgWebhook":0.2637,"AvgTotal":4.009}

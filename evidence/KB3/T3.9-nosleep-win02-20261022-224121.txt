@@ -1,0 +1,7 @@
+--- trước
+
+    Current AC Power Setting Index: 0x00000708
+--- sau (0x00000000 là không bao giờ)
+    Current AC Power Setting Index: 0x00000000
+
+
