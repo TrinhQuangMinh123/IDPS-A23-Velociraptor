@@ -8,6 +8,8 @@
 #   ./t31_kb3.sh burst EVTX|ETW   T3.7: 500 sự kiện liền nhau, chỉ ghi T2 (LatencyLog), không gửi Discord
 #   ./t31_kb3.sh flush            V3.1: đo lúc bản ghi probe có trong file EVTX (trễ trước watch_evtx)
 #   ./t31_kb3.sh restore          T3.8: dọn khoá Run, trả defaults: của server và monitoring như lượt A
+#   ./t31_kb3.sh counter          T4.0: counter nftables đếm gói WIN-01 -> VR-SRV:8000 trong hai
+#                                 khung 5 phút (defaults: mặc định rồi event_max_wait: 5), ~18 phút
 # Mỗi lần đổi event table thì khởi động lại client WIN-01 (client chỉ chắc nhận bảng mới khi nối lại).
 # Custom.Velolab.LatencyLog chạy song song với Alert.Discord suốt phần 3a: T2 của nó không phụ thuộc
 # thời gian gọi webhook, dùng để kiểm V3.3.
@@ -277,6 +279,127 @@ restore() {
         && ok "Server có $DISCORD, không còn $LATLOG" || warn "Server monitoring chưa đúng"
 }
 
+# ---- T4.0 (T3.10): cái giá của event_max_wait = 5, đếm gói WIN-01 -> VR-SRV:8000 ----
+# design.md KB3 ghi số POST tăng thêm là "chưa đo". Đếm bằng counter nftables trên FW01 trong hai
+# khung bằng nhau, cùng số sự kiện (10 probe cách 30 giây), chỉ khác defaults: của server.
+CNT_TABLE=velolab_kb3
+CNT_WIN=300
+HAYA=Windows.Hayabusa.Monitoring
+
+# Bảng đếm riêng, hook forward priority -150, policy accept: chỉ đếm, không sửa luật của T0.2.
+# Tạo lại từ đầu mỗi lần gọi nên số đếm luôn bắt đầu từ 0; mất khi FW01 khởi động lại.
+# "fwd" là từ khoá của nft (câu lệnh fwd to <dev>) nên chain phải mang tên khác: kb3cnt.
+# Không dùng "nft -f -" qua SSH: sudo của lệnh trước ăn mất dòng đầu của ruleset trên stdin.
+cnt_zero() {
+    ssh_lab fw01 "sudo bash -s" <<EOF
+nft list table inet $CNT_TABLE >/dev/null 2>&1 && nft delete table inet $CNT_TABLE
+nft add table inet $CNT_TABLE
+nft add chain inet $CNT_TABLE kb3cnt '{ type filter hook forward priority -150; policy accept; }'
+nft add rule inet $CNT_TABLE kb3cnt ip saddr $IP_WIN01 ip daddr $IP_VR_SRV tcp dport 8000 counter comment "win01_to_vrsrv_8000"
+nft add rule inet $CNT_TABLE kb3cnt ip saddr $IP_WIN01 ip daddr $IP_VR_SRV tcp dport 8000 ct state new counter comment "win01_ketnoi_moi_8000"
+nft add rule inet $CNT_TABLE kb3cnt ip saddr $IP_VR_SRV ip daddr $IP_WIN01 tcp sport 8000 counter comment "vrsrv_8000_to_win01"
+nft list table inet $CNT_TABLE
+EOF
+}
+cnt_read() { ssh_lab fw01 "sudo nft list table inet $CNT_TABLE"; }
+# Đếm POST thật ở phía server: frontend_received_count tăng 1 cho mỗi lô client gửi lên. Là số của
+# cả server (DC01 cũng góp), nên chỉ dùng để so hai khung với nhau, không phải số riêng của WIN-01.
+cnt_metrics() { ssh_lab vr-srv "curl -s http://127.0.0.1:8003/metrics | grep -E '^(frontend_received_(count|bytes)|frontend_http_status|client_comms_current_connections)'"; }
+cnt_rm()   { ssh_lab fw01 "sudo nft delete table inet $CNT_TABLE 2>/dev/null; sudo nft list tables"; }
+
+# Thêm ProbeEvents vào Windows-User mà giữ nguyên mục Hayabusa của T4.1: set_probe của KB3 cố tình
+# die khi thấy Hayabusa nên không dùng lại được ở đây.
+# Đo trong đúng điều kiện KB3: Windows-User chỉ có ProbeEvents, không Hayabusa. Hayabusa mức
+# medium/test bắn 5-40 hàng mỗi phút nên nếu để bật thì byte đếm được là của nó, không phải của
+# 10 probe (lượt đo 17:03 ngày 2026-11-15 đã mắc đúng chỗ này).
+cnt_probe_add() {
+    vql "SELECT rm_client_monitoring(artifact='$HAYA', label='Windows-User') FROM scope()" >/dev/null 2>&1 || true
+    vql "SELECT rm_client_monitoring(artifact='$PROBE', label='Windows-User') FROM scope()" >/dev/null 2>&1 || true
+    vql "SELECT add_client_monitoring(artifact='$PROBE', label='Windows-User',
+           parameters=dict(Mode='EVTX', EVTX_FREQUENCY='1', NameRegex='VelolabProbe_')) FROM scope()" >/dev/null
+    local s; s=$(probe_specs); echo "$s"
+    [ "$(grep -o "\"artifact\":\"$PROBE\"" <<<"$s" | wc -l)" = 1 ] || die "Windows-User không có đúng một mục $PROBE"
+    grep -q Hayabusa <<<"$s" && die "Hayabusa vẫn còn trong Windows-User, byte đếm được sẽ là của nó"
+    true
+}
+# Dọn: trả ProbeEvents về đúng tham số T3.8 đã để lại (EVTX/15), giữ nguyên Hayabusa của T4.1
+# Dọn: ProbeEvents về tham số T3.8 (EVTX/15) và Hayabusa về tham số T4.1
+cnt_probe_restore() {
+    vql "SELECT rm_client_monitoring(artifact='$PROBE', label='Windows-User') FROM scope()" >/dev/null 2>&1 || true
+    vql "SELECT add_client_monitoring(artifact='$PROBE', label='Windows-User',
+           parameters=dict(Mode='EVTX', EVTX_FREQUENCY='15', NameRegex='VelolabProbe_')) FROM scope()" >/dev/null
+    vql "SELECT rm_client_monitoring(artifact='$HAYA', label='Windows-User') FROM scope()" >/dev/null 2>&1 || true
+    vql "SELECT add_client_monitoring(artifact='$HAYA', label='Windows-User',
+           parameters=dict(RuleLevel='Critical, High, and Medium', RuleStatus='Stable and Test')) FROM scope()" >/dev/null
+    local s; s=$(probe_specs); echo "$s"
+    grep -q '"key":"EVTX_FREQUENCY","value":"15"' <<<"$s" || die "ProbeEvents chưa về EVTX_FREQUENCY=15"
+    [ "$(grep -o "\"artifact\":\"$HAYA\"" <<<"$s" | wc -l)" = 1 ] || die "Windows-User không có đúng một mục $HAYA (T4.1)"
+    grep -q '"key":"RuleLevel","value":"Critical, High, and Medium"' <<<"$s" || die "Hayabusa chưa về RuleLevel của T4.1"
+}
+
+# $1 = orig | fast, $2 = nhãn khung
+cnt_window() {
+    local srv="$1" tag="$2" t0 t1
+    say "Khung '$tag': defaults: $srv, $CNT_WIN giây"
+    set_server "$srv" >/dev/null
+    restart_client
+    cnt_zero >/dev/null
+    local m0 m1
+    m0=$(cnt_metrics)
+    t0=$(date +%s)
+    winps probe_kb3.ps1 Probe 10 30 >/dev/null
+    while [ $(( $(date +%s) - t0 )) -lt "$CNT_WIN" ]; do sleep 10; done
+    t1=$(date +%s)
+    m1=$(cnt_metrics)
+    echo "--- khung '$tag': defaults=$srv, $(( t1 - t0 )) giây, 10 probe cách 30 giây"
+    server_defaults
+    cnt_read
+    echo "# metrics server đầu khung"; echo "$m0"
+    echo "# metrics server cuối khung"; echo "$m1"
+    # _ts của monitoring() là mili giây; chứng minh khung chỉ chứa 10 probe và không hàng Hayabusa nào
+    echo "# hàng client gửi lên trong khung"
+    vql "SELECT count() AS ProbeRows FROM monitoring(client_id='$WIN01', artifact='$PROBE')
+         WHERE _ts / 1000 >= $t0 AND _ts / 1000 <= $t1 GROUP BY 1"
+    vql "SELECT count() AS HayaRows FROM monitoring(client_id='$WIN01', artifact='$HAYA')
+         WHERE _ts / 1000 >= $t0 AND _ts / 1000 <= $t1 GROUP BY 1"
+}
+
+counter() {
+    # không cần Alert.Discord: ProbeEvents là event artifact của client, hàng của nó đi lên server
+    # bất kể server monitoring bật gì. Chỉ cần WIN-01 online, không thì cả hai khung đếm ra 0.
+    local rep="$OUT/T3.10-post-counter-$STAMP.txt"
+    local on; on=$(vql "SELECT now() - last_seen_at/1000000 < 300 AS Online FROM clients() WHERE client_id = '$WIN01'")
+    grep -q '"Online":true' <<<"$on" || die "WIN-01 không online trong 5 phút qua, đếm sẽ ra 0: $on"
+    {
+        echo "# T4.0 (T3.10): cái giá của event_max_wait = 5 - số gói WIN-01 -> VR-SRV:8000 (design.md KB3)"
+        echo "# counter nftables trên FW01, bảng riêng 'inet $CNT_TABLE' (hook forward, policy accept, chỉ đếm)"
+        echo "# hai khung $CNT_WIN giây, mỗi khung 10 probe cách 30 giây, Mode=EVTX EVTX_FREQUENCY=1"
+        echo "# Hayabusa tắt suốt phép đo (điều kiện KB3), đặt lại tham số T4.1 ở bước dọn"
+        echo "# client khởi động lại trước mỗi khung rồi mới đặt counter về 0, nên không tính gói lúc nối lại"
+        echo
+        echo "--- event table lúc đo"
+        cnt_probe_add
+        echo
+        cnt_window orig default
+        echo
+        cnt_window fast event_max_wait-5
+        echo
+        echo "--- dọn: gỡ ProbeEvents, defaults: về mặc định, xoá khoá Run, xoá bảng đếm"
+        cnt_probe_restore
+        set_server orig
+        winps probe_kb3.ps1 clean
+        cnt_rm
+    } 2>&1 | tee "$rep"
+    restart_client
+    grep -q 'left: 0' "$rep" && ok "Khoá Run không còn Velolab*" || warn "Khoá Run còn Velolab*"
+    ssh_lab fw01 "sudo nft list tables" | grep -q "inet $CNT_TABLE" \
+        && warn "Bảng đếm còn trên FW01: sudo nft delete table inet $CNT_TABLE" \
+        || ok "FW01 không còn bảng đếm"
+    say "Hai số packets/bytes của hai khung:"
+    grep -E "khung .|counter packets|frontend_received_count" "$rep"
+    ok "T4.0 counter -> $rep"
+}
+
 case "${1:-}" in
     check)   check ;;
     utc)     utc ;;
@@ -286,5 +409,6 @@ case "${1:-}" in
     burst)   burst "${2:-}" ;;
     flush)   flush ;;
     restore) restore ;;
-    *) sed -n '2,13p' "$0"; exit 2 ;;
+    counter) counter ;;
+    *) sed -n '2,15p' "$0"; exit 2 ;;
 esac

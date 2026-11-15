@@ -1,0 +1,70 @@
+--- powershell-yaml (phu thuoc bat buoc cua Invoke-AtomicRedTeam)
+powershell-yaml 0.4.12 tai C:\Program Files\WindowsPowerShell\Modules\powershell-yaml\0.4.12
+--- Atomic Red Team
+Installation of Invoke-AtomicRedTeam is complete. You can now use the Invoke-AtomicTest function
+See Wiki at https://github.com/redcanaryco/invoke-atomicredteam/wiki for complete details
+
+CommandType Name             
+----------- ----             
+   Function Invoke-AtomicTest
+
+
+T1547.001.yaml: True
+so file atomics: 354 thu muc ky thuat
+--- ExclusionPath
+C:\AtomicRedTeam
+--- Defender phat hien trong 1 gio qua
+
+InitialDetectionTime    ThreatID Resources                                                                                                                                                              
+--------------------    -------- ---------                                                                                                                                                              
+11/15/2026 5:40:30 PM 2147929796 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1218\src\x64\T1218.dll}                                                                                    
+11/15/2026 5:40:31 PM 2147708292 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1505.003\src\b.jsp}                                                                                        
+11/15/2026 5:40:09 PM 2147965658 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055.002\bin\RedInjection.exe}                                                                             
+11/15/2026 5:40:22 PM 2147935489 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1114.001\src\Get-Inbox.ps1}                                                                                
+11/15/2026 5:40:05 PM 2147734722 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1003.001\src\Out-Minidump.ps1}                                                                             
+11/15/2026 5:40:42 PM 2147958300 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1685.001\bin\phant0m.exe}                                                                                  
+11/15/2026 5:40:21 PM 2147774321 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1105\src\T1105.bat}                                                                                        
+11/15/2026 5:40:12 PM 2147935415 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055\bin\x64\CreateRemoteThread.exe, file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055\bin...
+11/15/2026 5:40:24 PM 2147890966 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1137.006\bin\HelloWorldXll.xll}                                                                            
+11/15/2026 5:40:39 PM 2147782947 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1574.001\bin\libcurl.dll}                                                                                  
+11/15/2026 5:40:13 PM 2147939874 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055\bin\x64\searchVuln.exe, file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1134.002\src\Get...
+11/15/2026 5:40:19 PM 2147835696 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1074.001\src\Discovery.bat}                                                                                
+11/15/2026 5:40:09 PM 2147731129 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055.004\bin\T1055.exe}                                                                                    
+11/15/2026 5:40:10 PM 2147832953 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055.004\bin\x64\NtQueueApcThreadEx.exe, file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055...
+11/15/2026 5:40:12 PM 2147742994 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055\bin\x64\CreateThreadNative.exe, file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055\bin...
+11/15/2026 5:40:31 PM 2147940541 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1505.003\src\tests.jsp}                                                                                    
+11/15/2026 5:40:35 PM 2147734994 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1553.005\T1553.005.md, file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1553.005\T1553.005.yaml} 
+11/15/2026 5:40:13 PM 2147725349 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1056.001\src\Get-Keystrokes.ps1}                                                                           
+11/15/2026 5:40:34 PM 2147972445 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1547.010\bin\PortMonitor.dll}                                                                              
+11/15/2026 5:40:26 PM 2147815682 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1218.007\bin\T1218.007_JScript.msi}                                                                        
+11/15/2026 5:40:10 PM 2147936967 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055.011\bin\T1055.011_x64.exe}                                                                            
+11/15/2026 5:40:20 PM 2147787451 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1082\src\griffon_recon.vbs}                                                                                
+11/15/2026 5:40:25 PM 2147733475 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1204.002\bin\test10.lnk}                                                                                   
+11/15/2026 5:40:26 PM 2147748581 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1218.003\src\T1218.003.sct}                                                                                
+11/15/2026 5:40:15 PM 2147750791 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1059.002\T1059.002.md->[PythonBase64]->(Base64), file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomi...
+11/15/2026 5:40:24 PM 2147828166 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1137.006\bin\Addins\excelxll_x64.xll, file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1137.00...
+11/15/2026 5:40:34 PM 2147926977 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1548.002\src\T1548.002.bat}                                                                                
+11/15/2026 5:40:23 PM 2147896036 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1134.001\bin\BadPotato.exe}                                                                                
+11/15/2026 5:40:11 PM 2147731797 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055.015\bin\listPlanting.exe}                                                                             
+11/15/2026 5:40:20 PM 2147817578 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1087.002\bin\AdFind.exe}                                                                                   
+11/15/2026 5:40:09 PM 2147782947 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055.004\bin\x64\EarlyBird.exe, file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055\bin\x64\...
+11/15/2026 5:40:09 PM 2147929796 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055.001\src\x64\T1055.001.dll, file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055.004\src\...
+11/15/2026 5:40:15 PM 2147735426 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1059.001\src\test.xsl}                                                                                     
+11/15/2026 5:40:29 PM 2147903683 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1218.010\bin\AllTheThingsx64.dll}                                                                          
+11/15/2026 5:40:09 PM 2147765144 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055.003\bin\InjectContext.exe, file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055\bin\x64\...
+11/15/2026 5:40:10 PM 2147903685 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055.011\bin\T1055.011_x86.exe}                                                                            
+11/15/2026 5:40:30 PM 2147760253 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1221\src\Calculator.docx}                                                                                  
+11/15/2026 5:40:08 PM 2147742967 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1036.003\bin\T1036.003.exe}                                                                                
+11/15/2026 5:40:11 PM 2147925374 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055.012\bin\x64\CreateProcess.exe}                                                                        
+11/15/2026 5:40:36 PM 2147723943 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1559.002\bin\DDE_Document.docx, file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1559.002\T155...
+11/15/2026 5:40:11 PM 2147815682 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055.012\src\Start-Hollow.ps1}                                                                             
+11/15/2026 5:40:30 PM 2147735426 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1220\src\msxslscript.xsl}                                                                                  
+11/15/2026 5:40:25 PM 2147744426 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1216.001\src\T1216.001.sct, file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1218.005\src\msht...
+11/15/2026 5:40:29 PM 2147957572 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1218.011\src\T1218.011.inf}                                                                                
+11/15/2026 5:40:35 PM 2147977778 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1553.003\bin\GTSIPProvider.dll}                                                                            
+11/15/2026 5:40:26 PM 2147784273 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1218.008\src\Win32\T1218-2.dll, file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1218\src\Win3...
+11/15/2026 5:40:13 PM 2147936935 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055\bin\x64\RWXinjectionLocal.exe}                                                                        
+11/15/2026 5:40:31 PM 2147683177 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1505.003\src\cmd.aspx}                                                                                     
+11/15/2026 5:40:13 PM 2147935391 {file:_C:\AtomicRedTeam\tmp\atomic-red-team-master\atomics\T1055\bin\x64\redVanity.exe}                                                                                
+
+

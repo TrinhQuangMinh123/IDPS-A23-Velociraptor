@@ -1,0 +1,3 @@
+# hunt H.DBSQK8ENG14L4, PathGlob C:/{Path,Users/Public}/*
+{"Flows":3,"Seconds":0.409428}
+{"Fqdn":"WIN-01.velolab.local","Hits":2,"Files":["C:\\Path\\AtomicRedTeam.exe","C:\\Users\\Public\\svc-cache.dat"]}

@@ -1,0 +1,21 @@
+# hunt H.DBSQJL9IN2RG8
+{"Flows":3,"Seconds":1.72977}
+# một hàng mẫu (tên cột)
+{"Name":"SecurityHealth","OSPath":"HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\SecurityHealth","Details":"%windir%\\system32\\SecurityHealthSystray.exe","Enabled":"disabled","Upload":"","FlowId":"F.DBSQJL9IN2RG8.H","ClientId":"C.a972c721368ade36","_OrgId":"root","Fqdn":"WIN-01.velolab.local"}
+# cùng lệnh tự chạy trên bao nhiêu máy
+{"Name":"SecurityHealth","Details":"%windir%\\system32\\SecurityHealthSystray.exe","Machines":2,"Hosts":["WIN-01.velolab.local","WIN-02.velolab.local"]}
+{"Name":"VMware User Process","Details":"\"C:\\Program Files\\VMware\\VMware Tools\\vmtoolsd.exe\" -n vmusr","Machines":3,"Hosts":["WIN-01.velolab.local","DC01.velolab.local","WIN-02.velolab.local"]}
+{"Name":"OneDriveSetup","Details":"C:\\Windows\\SysWOW64\\OneDriveSetup.exe /thfirstsetup","Machines":4,"Hosts":["WIN-01.velolab.local","WIN-01.velolab.local","WIN-02.velolab.local","WIN-02.velolab.local"]}
+{"Name":"Atomic Red Team","Details":"C:\\Path\\AtomicRedTeam.exe","Machines":2,"Hosts":["WIN-01.velolab.local","WIN-01.velolab.local"]}
+# dem so MAY that su (loc trung theo Fqdn truoc roi moi dem): count() o tren dem HANG, mot may co the co nhieu hang
+{"Name":"SecurityHealth","Details":"%windir%\\system32\\SecurityHealthSystray.exe","Machines":2,"Hosts":["WIN-01.velolab.local","WIN-02.velolab.local"]}
+{"Name":"VMware User Process","Details":"\"C:\\Program Files\\VMware\\VMware Tools\\vmtoolsd.exe\" -n vmusr","Machines":3,"Hosts":["WIN-01.velolab.local","DC01.velolab.local","WIN-02.velolab.local"]}
+{"Name":"OneDriveSetup","Details":"C:\\Windows\\SysWOW64\\OneDriveSetup.exe /thfirstsetup","Machines":2,"Hosts":["WIN-01.velolab.local","WIN-02.velolab.local"]}
+{"Name":"Atomic Red Team","Details":"C:\\Path\\AtomicRedTeam.exe","Machines":1,"Hosts":["WIN-01.velolab.local"]}
+# tat ca hang Atomic: dung o hive nao, may nao
+{"Fqdn":"WIN-01.velolab.local","OSPath":"HKEY_USERS\\S-1-5-18\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Atomic Red Team","Name":"Atomic Red Team","Details":"C:\\Path\\AtomicRedTeam.exe","Enabled":"disabled"}
+{"Fqdn":"WIN-01.velolab.local","OSPath":"HKEY_USERS\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Atomic Red Team","Name":"Atomic Red Team","Details":"C:\\Path\\AtomicRedTeam.exe","Enabled":"disabled"}
+# tong so hang moi may
+{"Fqdn":"WIN-01.velolab.local","Rows":8}
+{"Fqdn":"DC01.velolab.local","Rows":2}
+{"Fqdn":"WIN-02.velolab.local","Rows":6}

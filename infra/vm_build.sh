@@ -5,8 +5,12 @@
 #   ./vm_build.sh iso             sinh fw01-auto.iso, ubuntu-base-auto.iso vào VM_ROOT_WIN\iso
 #   ./vm_build.sh create fw01|base   tạo thư mục, ổ đĩa, file .vmx và thêm vào thư viện VMware
 #                                    (chỉ mở máy trong VMware, KHÔNG bật)
-#   ./vm_build.sh start fw01|base    bật máy để cài (hỏi người dùng trước khi chạy lệnh này)
+#   ./vm_build.sh start fw01|base|vr-srv|web01|db01
+#                                    bật một máy đã có, qua budget() (hỏi người dùng trước)
 #   ./vm_build.sh state             máy nào của lab đang chạy
+#   ./vm_build.sh dns vr-srv|web01|db01
+#                                   đặt lại nameserver của clone theo WAN_GW của T0.1 (khi VMware
+#                                   đổi dải NAT VMnet8), rồi kiểm phân giải tên
 #   ./vm_build.sh fw01-nics         sau khi FW01 cài xong: gắn 4 card LAN segment, rút ISO, chạy T0.1
 #   ./vm_build.sh clone vr-srv|web01|db01|wazuh
 #                                   linked clone từ máy gốc (máy gốc phải tắt), card vào segment
@@ -173,11 +177,15 @@ create() {
 }
 
 start() {
-    vm_def "$1"
-    [ -f "$VMX" ] || die "Chưa có $VMX, chạy ./vm_build.sh create $1"
+    case "${1:-}" in
+        fw01|base) vm_def "$1" ;;
+        *) clone_def "$1" ;;
+    esac
+    [ -f "$VMX" ] || die "Chưa có $VMX, chạy ./vm_build.sh create $1 (hoặc clone $1)"
+    "$VMRUN" -T ws list | tr -d '\r' | grep -qi "$NAME.vmx" && { ok "$NAME đang chạy"; return; }
     budget "$RAM"
     "$VMRUN" -T ws start "$VMX_WIN" gui | tr -d '\r'
-    ok "Đã bật $NAME; bộ cài tự chạy và tự tắt máy khi xong"
+    ok "Đã bật $NAME ($RAM MB). Máy chưa cài xong thì bộ cài tự chạy và tự tắt máy khi xong"
 }
 
 state() {
@@ -238,6 +246,25 @@ EOF
     ok "$NAME sẵn sàng: ssh -F infra/build/ssh_config $HOST"
 }
 
+# Đặt lại DNS của một clone Linux theo WAN_GW hiện tại (T0.1 ghi vào vmware.env). Dùng khi VMware
+# đổi dải NAT của VMnet8: netplan trên máy còn trỏ cổng NAT cũ nên mọi thứ cần phân giải tên
+# (webhook Discord, apt) đều chết mà IP tĩnh vẫn ping được.
+dns() {
+    clone_def "$1"
+    need_var WAN_GW
+    local f=/etc/netplan/60-velolab.yaml
+    say "$NAME: đặt nameserver = $WAN_GW trong $f"
+    ssh_lab "$HOST" "sudo bash -s" <<EOF
+set -e
+grep -q 'nameservers' $f || { echo "KHONG thay dong nameservers trong $f"; exit 1; }
+sed -i 's|nameservers: {addresses: \[[^]]*\]}|nameservers: {addresses: [$WAN_GW]}|' $f
+grep nameservers $f
+netplan apply
+sleep 2
+resolvectl status | grep -i 'Current DNS Server' || true
+EOF
+    ssh_lab "$HOST" "getent hosts discord.com >/dev/null && echo 'phan giai discord.com: OK' || echo 'phan giai discord.com: HONG'"
+}
 vmcli_set() { ( cd /mnt/c && "$VMBIN/vmcli.exe" "$VMX_WIN" ConfigParams SetEntry "$1" "$2" ) | tr -d '\r'; }
 
 # Sau khi FW01 cài xong và tự tắt: gắn bốn card LAN segment (MAC tĩnh, khe PCI cố định để tên
@@ -273,5 +300,6 @@ case "$MODE" in
     state)  state ;;
     fw01-nics) fw01_nics ;;
     clone)  clone "${2:-}" ;;
+    dns)    dns "${2:-}" ;;
     *) sed -n '2,16p' "$0"; exit 2 ;;
 esac

@@ -33,7 +33,8 @@ kv() { awk -v k="$2" 'BEGIN{IGNORECASE=1} { split($0,a,"="); key=a[1]; gsub(/^[ 
 nat_dev=$(awk -F' *= *' '/^device/ {print $2; exit}' "$NATCONF" | tr -d '\r')
 nat_ip=$(awk -F' *= *' '/^ip *=/ {print $2; exit}' "$NATCONF" | tr -d '\r')       # 192.168.x.2/24
 host_ip=$(awk -F' *= *' '/^hostIp/ {print $2; exit}' "$NATCONF" | tr -d '\r')
-[ "$nat_dev" = "$WAN_VNET" ] || bad "vmnetnat.conf ghi device=$nat_dev, lab.env dùng $WAN_VNET làm WAN"
+# VMware viết device= lúc "VMnet8" lúc "vmnet8" (đổi chữ sau khi dựng lại dải NAT), so không phân biệt hoa thường
+[ "${nat_dev,,}" = "${WAN_VNET,,}" ] || bad "vmnetnat.conf ghi device=$nat_dev, lab.env dùng $WAN_VNET làm WAN"
 WAN_GW=${nat_ip%/*}; WAN_PREFIX=${nat_ip#*/}
 [ "$WAN_PREFIX" = 24 ] || bad "Dải $WAN_VNET là /$WAN_PREFIX; script chỉ tính sẵn cho /24"
 WAN_NET="${WAN_GW%.*}.0/$WAN_PREFIX"

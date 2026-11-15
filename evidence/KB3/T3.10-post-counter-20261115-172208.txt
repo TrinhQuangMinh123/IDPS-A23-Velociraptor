@@ -1,0 +1,102 @@
+# T4.0 (T3.10): cái giá của event_max_wait = 5 - số gói WIN-01 -> VR-SRV:8000 (design.md KB3)
+# counter nftables trên FW01, bảng riêng 'inet velolab_kb3' (hook forward, policy accept, chỉ đếm)
+# hai khung 300 giây, mỗi khung 10 probe cách 30 giây, Mode=EVTX EVTX_FREQUENCY=1
+# Hayabusa tắt suốt phép đo (điều kiện KB3), đặt lại tham số T4.1 ở bước dọn
+# client khởi động lại trước mỗi khung rồi mới đặt counter về 0, nên không tính gói lúc nối lại
+
+--- event table lúc đo
+{"Label":"Windows-User","Specs":[{"artifact":"Custom.Velolab.Windows.ProbeEvents","parameters":{"env":[{"key":"Mode","value":"EVTX"},{"key":"EVTX_FREQUENCY","value":"1"},{"key":"NameRegex","value":"VelolabProbe_"}]}}]}
+
+[1;34m[*][0m Khung 'default': defaults: orig, 300 giây
+
+Name          Status
+----          ------
+Velociraptor Running
+
+
+
+LocalAddress RemoteAddress RemotePort       State
+------------ ------------- ----------       -----
+10.10.10.11  10.10.99.10         8000 Established
+
+
+--- khung 'default': defaults=orig, 304 giây, 10 probe cách 30 giây
+defaults:
+  hunt_expiry_hours: 168
+  notebook_cell_timeout_min: 10
+  notebook_number_of_local_workers: 5
+security: {}
+table inet velolab_kb3 {
+	chain kb3cnt {
+		type filter hook forward priority mangle; policy accept;
+		ip saddr 10.10.10.11 ip daddr 10.10.99.10 tcp dport 8000 counter packets 76 bytes 17425 comment "win01_to_vrsrv_8000"
+		ip saddr 10.10.10.11 ip daddr 10.10.99.10 tcp dport 8000 ct state new counter packets 0 bytes 0 comment "win01_ketnoi_moi_8000"
+		ip saddr 10.10.99.10 ip daddr 10.10.10.11 tcp sport 8000 counter packets 79 bytes 11820 comment "vrsrv_8000_to_win01"
+	}
+}
+# metrics server đầu khung
+client_comms_current_connections 2
+frontend_http_status{status="200"} 37
+frontend_received_bytes 126208
+frontend_received_count 21
+# metrics server cuối khung
+client_comms_current_connections 2
+frontend_http_status{status="200"} 60
+frontend_received_bytes 142717
+frontend_received_count 36
+# hàng client gửi lên trong khung
+{"ProbeRows":8}
+
+[1;34m[*][0m Khung 'event_max_wait-5': defaults: fast, 300 giây
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+
+Name          Status
+----          ------
+Velociraptor Running
+
+
+
+LocalAddress RemoteAddress RemotePort       State
+------------ ------------- ----------       -----
+10.10.10.11  10.10.99.10         8000 Established
+
+
+--- khung 'event_max_wait-5': defaults=fast, 304 giây, 10 probe cách 30 giây
+defaults:
+  event_max_wait: 5
+  event_max_wait_jitter: 1
+  hunt_expiry_hours: 168
+  notebook_cell_timeout_min: 10
+  notebook_number_of_local_workers: 5
+table inet velolab_kb3 {
+	chain kb3cnt {
+		type filter hook forward priority mangle; policy accept;
+		ip saddr 10.10.10.11 ip daddr 10.10.99.10 tcp dport 8000 counter packets 249 bytes 81880 comment "win01_to_vrsrv_8000"
+		ip saddr 10.10.10.11 ip daddr 10.10.99.10 tcp dport 8000 ct state new counter packets 0 bytes 0 comment "win01_ketnoi_moi_8000"
+		ip saddr 10.10.99.10 ip daddr 10.10.10.11 tcp sport 8000 counter packets 263 bytes 56226 comment "vrsrv_8000_to_win01"
+	}
+}
+# metrics server đầu khung
+client_comms_current_connections 2
+frontend_http_status{status="200"} 12
+frontend_received_bytes 9019
+frontend_received_count 9
+# metrics server cuối khung
+client_comms_current_connections 2
+frontend_http_status{status="200"} 86
+frontend_received_bytes 77038
+frontend_received_count 74
+# hàng client gửi lên trong khung
+{"ProbeRows":15}
+
+--- dọn: gỡ ProbeEvents, defaults: về mặc định, xoá khoá Run, xoá bảng đếm
+{"Label":"Windows-User","Specs":[{"artifact":"Custom.Velolab.Windows.ProbeEvents","parameters":{"env":[{"key":"Mode","value":"EVTX"},{"key":"EVTX_FREQUENCY","value":"15"},{"key":"NameRegex","value":"VelolabProbe_"}]}},{"artifact":"Windows.Hayabusa.Monitoring","parameters":{"env":[{"key":"RuleLevel","value":"Critical, High, and Medium"},{"key":"RuleStatus","value":"Stable and Test"}]}}]}
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+active
+defaults:
+  hunt_expiry_hours: 168
+  notebook_cell_timeout_min: 10
+  notebook_number_of_local_workers: 5
+security: {}
+Velolab* left: 0
+table inet velolab

@@ -1,0 +1,50 @@
+# T0.4 bo sung: dat lai nguon gio cho WIN-02 va DC01 sau 24 ngay lab nghi (tasks.md diem 32)
+# chay: ./infra/win_build.sh ps win02 infra/remote/win/time_fix.ps1 10.10.10.1
+#       ./infra/win_build.sh ps dc01  infra/remote/win/time_fix.ps1 10.10.20.1
+
+===== WIN-02 time_fix 10.10.10.1
+--- VMware Tools timesync
+truoc: Disabled
+sau:  Disabled
+--- w32tm config
+The command completed successfully.
+Sending resync command to local computer
+The command completed successfully.
+--- w32tm /query /status
+
+Stratum: 4 (secondary reference - syncd by (S)NTP)
+ReferenceId: 0x0A0A0A01 (source IP:  10.10.10.1)
+Last Successful Sync Time: 11/15/2026 7:42:50 PM
+Source: 10.10.10.1,0x8 
+--- lech so voi nguon (am/duong giay)
+Tracking 10.10.10.1 [10.10.10.1:123].
+Collecting 3 samples.
+The current time is 11/15/2026 7:42:53 PM.
+19:42:53, -00.0182926s
+19:42:55, -00.0183584s
+19:42:57, -00.0182561s
+
+
+===== DC01 time_fix 10.10.20.1
+--- VMware Tools timesync
+truoc: Disabled
+sau:  Disabled
+--- w32tm config
+The command completed successfully.
+Sending resync command to local computer
+The command completed successfully.
+--- w32tm /query /status
+
+Stratum: 4 (secondary reference - syncd by (S)NTP)
+ReferenceId: 0x0A0A1401 (source IP:  10.10.20.1)
+Last Successful Sync Time: 11/15/2026 7:43:23 PM
+Source: 10.10.20.1,0x8 
+--- lech so voi nguon (am/duong giay)
+Tracking 10.10.20.1 [10.10.20.1:123].
+Collecting 3 samples.
+The current time is 11/15/2026 7:43:26 PM.
+19:43:26, -00.0004963s
+19:43:28, -00.0006039s
+19:43:30, -00.0004579s
+
+

@@ -1,0 +1,32 @@
+# V4.2 doi chung WIN-02: khong bang hunt nao cua KB2 co hang cua KB2 tren WIN-02
+# (hai hunt da chay 2026-11-15: H.DBSQJL9IN2RG8 StartupItems, H.DBSQK8ENG14L4 YARA)
+
+--- 1. StartupItems: hang mang gia tri Atomic, nhom theo may
+{"Fqdn":"WIN-01.velolab.local","Rows":2}
+(khong co dong nao cho WIN-02 = dung)
+
+--- 2. StartupItems: WIN-02 van tra ve hang binh thuong (chung minh hunt da chay that tren WIN-02)
+{"Fqdn":"WIN-02.velolab.local","Name":"SecurityHealth","Details":"%windir%\\system32\\SecurityHealthSystray.exe"}
+{"Fqdn":"WIN-02.velolab.local","Name":"VMware User Process","Details":"\"C:\\Program Files\\VMware\\VMware Tools\\vmtoolsd.exe\" -n vmusr"}
+{"Fqdn":"WIN-02.velolab.local","Name":"OneDriveSetup","Details":"C:\\Windows\\SysWOW64\\OneDriveSetup.exe /thfirstsetup"}
+{"Fqdn":"WIN-02.velolab.local","Name":"OneDriveSetup","Details":"C:\\Windows\\SysWOW64\\OneDriveSetup.exe /thfirstsetup"}
+{"Fqdn":"WIN-02.velolab.local","Name":"desktop.ini","Details":"..........S.h.e.l.l.C.l.a.s.s.I.n.f.o.......L.o.c.a.l.i.z.e.d.R.e.s.o.u.r.c.e.N.a.m.e.......S.y.s.t.e.m.R.o.o.t.....s.y.s.t.e.m.3.2...s.h.e.l.l.3.2...d.l.l.....2.1.7.8.7....."}
+{"Fqdn":"WIN-02.velolab.local","Name":"desktop.ini","Details":"..........S.h.e.l.l.C.l.a.s.s.I.n.f.o.......L.o.c.a.l.i.z.e.d.R.e.s.o.u.r.c.e.N.a.m.e.......S.y.s.t.e.m.R.o.o.t.....s.y.s.t.e.m.3.2...s.h.e.l.l.3.2...d.l.l.....2.1.7.8.7....."}
+
+--- 3. YARA VELOLAB-KB2-MARKER: nhom theo may
+{"Fqdn":"WIN-01.velolab.local","Hits":2,"Files":["C:\\Path\\AtomicRedTeam.exe","C:\\Users\\Public\\svc-cache.dat"]}
+(chi co WIN-01 = dung)
+
+--- 4. ca ba may deu nhan viec cua ca hai hunt (3/3 flow FINISHED)
+{"ClientId":"C.a972c721368ade36","State":"FINISHED","WithResults":["Windows.Sys.StartupItems"]}
+{"ClientId":"C.ab49c6d41ffde63d","State":"FINISHED","WithResults":["Windows.Sys.StartupItems"]}
+{"ClientId":"C.42bd927de557bb23","State":"FINISHED","WithResults":["Windows.Sys.StartupItems"]}
+{"ClientId":"C.42bd927de557bb23","State":"FINISHED","WithResults":[]}
+{"ClientId":"C.a972c721368ade36","State":"FINISHED","WithResults":["Generic.Detection.Yara.Glob"]}
+{"ClientId":"C.ab49c6d41ffde63d","State":"FINISHED","WithResults":[]}
+
+--- 5. canh bao Hayabusa khoa Run cua T4.3: client nao
+{"ClientId":"C.a972c721368ade36","N":6}
+{"Host":"WIN-02","client_id":"C.42bd927de557bb23"}
+{"Host":"WIN-01","client_id":"C.a972c721368ade36"}
+{"Host":"DC01","client_id":"C.ab49c6d41ffde63d"}

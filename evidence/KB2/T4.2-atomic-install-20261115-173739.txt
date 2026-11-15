@@ -1,0 +1,19 @@
+Import-Module : The required module 'powershell-yaml' is not loaded. Load the module or remove the module from 'RequiredModules' in the file 
+'C:\AtomicRedTeam\invoke-atomicredteam\Invoke-AtomicRedTeam.psd1'.
+At C:\Velolab\run\atomic_install.ps1:11 char:1
++ Import-Module 'C:\AtomicRedTeam\invoke-atomicredteam\Invoke-AtomicRed ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (C:\AtomicRedTea...micRedTeam.psd1:String) [Import-Module], Missing    MemberException
+    + FullyQualifiedErrorId : Modules_InvalidManifest,Microsoft.PowerShell.Commands.ImportModuleCommand
+ 
+Get-Command : The term 'Invoke-AtomicTest' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify 
+that the path is correct and try again.
+At C:\Velolab\run\atomic_install.ps1:12 char:1
++ Get-Command Invoke-AtomicTest | Format-Table CommandType, Name -AutoS ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Invoke-AtomicTest:String) [Get-Command], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,Microsoft.PowerShell.Commands.GetCommandCommand
+ 
+T1547.001.yaml: False
+--- ExclusionPath
+--- Defender phát hiện trong 1 giờ qua

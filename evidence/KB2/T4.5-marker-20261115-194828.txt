@@ -1,0 +1,9 @@
+target=C:\Path\AtomicRedTeam.exe
+copy=C:\Users\Public\svc-cache.dat
+
+FullName                      Length
+--------                      ------
+C:\Path\AtomicRedTeam.exe         35
+C:\Users\Public\svc-cache.dat     35
+
+

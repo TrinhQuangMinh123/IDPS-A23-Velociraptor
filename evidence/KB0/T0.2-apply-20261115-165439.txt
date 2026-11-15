@@ -1,0 +1,48 @@
+[ok] IP vùng trong:
+lo               UNKNOWN        127.0.0.1/8 
+ens32            UP             10.81.11.130/24 
+ens34            UP             10.10.10.1/24 
+ens35            UP             10.10.20.1/24 
+ens36            UP             10.10.99.1/24 
+ens37            UP             10.10.30.1/24 
+[ok] net.ipv4.ip_forward = 1
+[ok] Đã áp luật mới. Tự trả luật cũ sau 90s nếu không có kết nối SSH mới xác nhận.
+[*] nftables: enabled=enabled
+[*] sudo nft list ruleset
+table inet velolab {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iif "lo" accept
+		ct state established,related accept
+		ct state invalid drop
+		iifname { "ens34", "ens35", "ens36", "ens37" } icmp type echo-request accept
+		iifname "ens32" ip saddr 10.81.11.1 icmp type echo-request accept
+		iifname { "ens34", "ens35", "ens36", "ens37" } udp dport 123 accept
+		iifname "ens36" tcp dport 22 accept
+		iifname "ens32" ip saddr 10.81.11.1 tcp dport 22 accept
+		iifname "ens32" udp sport 67 udp dport 68 accept
+		limit rate 20/second burst 40 packets log prefix "VELOLAB-IN-DROP: " level info
+		counter packets 0 bytes 0 drop
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related accept
+		ct state invalid drop
+		iifname { "ens34", "ens35" } oifname "ens36" ip daddr 10.10.99.10 tcp dport 8000 accept
+		iifname "ens34" oifname "ens35" ip daddr 10.10.20.10 meta l4proto { tcp, udp } th dport { 53, 88, 389, 464 } accept
+		iifname "ens34" oifname "ens35" ip daddr 10.10.20.10 tcp dport { 135, 445, 3268, 49152-65535 } accept
+		iifname "ens34" oifname "ens35" ip daddr 10.10.20.10 udp dport 123 accept
+		iifname "ens34" oifname "ens32" tcp dport { 80, 443 } accept
+		iifname "ens35" oifname "ens32" ip saddr 10.10.20.10 meta l4proto { tcp, udp } th dport 53 accept
+		iifname "ens36" oifname "ens32" ip saddr 10.10.99.10 tcp dport { 80, 443 } accept
+		iifname "ens36" oifname "ens32" ip saddr 10.10.99.10 meta l4proto { tcp, udp } th dport 53 accept
+		limit rate 20/second burst 40 packets log prefix "VELOLAB-FWD-DROP: " level info
+		counter packets 0 bytes 0 drop
+	}
+
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "ens32" ip saddr { 10.10.10.0/24, 10.10.20.0/24, 10.10.30.0/24, 10.10.99.0/24 } masquerade
+	}
+}

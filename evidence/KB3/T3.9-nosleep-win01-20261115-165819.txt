@@ -1,0 +1,10 @@
+--- trước
+STANDBYIDLE   Current AC Power Setting Index: 0x00000000
+HIBERNATEIDLE Current AC Power Setting Index: 0x00000000
+VIDEOIDLE     Current AC Power Setting Index: 0x00000000
+S1-S3 khả dụng: True
+--- sau (0x00000000 là không bao giờ; cả ba dòng phải là 0x00000000)
+STANDBYIDLE   Current AC Power Setting Index: 0x00000000
+HIBERNATEIDLE Current AC Power Setting Index: 0x00000000
+VIDEOIDLE     Current AC Power Setting Index: 0x00000000
+S1-S3 khả dụng: True

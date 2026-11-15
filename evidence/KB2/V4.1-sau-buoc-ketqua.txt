@@ -1,0 +1,56 @@
+# V4.1 - KB2 chay du sau buoc cua slide, moi buoc ra dung "Mong doi"
+# Rao ngay 2026-11-15, doi chieu design.md KB2 (muc 5) voi file bang chung thuc te.
+# Khong co buoc nao bo qua, khong co buoc nao phai doi sang nhanh du phong.
+
+CHUAN BI
+  CB2 Bat Windows.Hayabusa.Monitoring cho Windows-User, doi tham so
+      -> T4.1-event-table-20261022-225339.txt: dung mot muc Hayabusa duoi Windows-User,
+         RuleLevel='Critical, High, and Medium', RuleStatus='Stable and Test'.
+  CB3 Kiem Sysmon co ghi EID 13 cho khoa Run
+      -> V4.3-chung-minh-hayabusa-con-chay-20261115-200600.txt khoi "--- 1":
+         EID 13, TargetObject HKU\.DEFAULT\...\Run\Atomic Red Team, 1794747099.025.
+  CB4 Cai Atomic Red Team
+      -> T4.2-atomic-install-20261115-174112.txt: mot dong "Function Invoke-AtomicTest",
+         T1547.001.yaml True, 354 thu muc ky thuat, ExclusionPath dung mot dong C:\AtomicRedTeam.
+
+SAU BUOC
+  B1 Liet ke test cua T1547.001 de lay dung so thu tu
+     -> T4.3-atomic-list-20261115-174234.txt: test 1 = "Reg Key Run".
+  B2 Ghi T0 roi chay test
+     -> T4.3-atomic-20261115-175813.txt: test chay xong, "Exit code: 0", gia tri
+        "Atomic Red Team : C:\Path\AtomicRedTeam.exe" nam trong khoa Run.
+  B3 Cho canh bao Discord, doc T1/T2/T3
+     -> T4.3-hayabusa-20261115-175813.csv: BA hang medium, HttpStatus 200 ca ba,
+        T1 = 1794740298 cho ca ba (cung mot su kien EID 13, ba luat Sigma khac nhau):
+          Potential Persistence Attempt Via Run Keys Using Reg.EXE 2
+          Direct Autorun Keys Modification 2
+          CurrentVersion Autorun Keys Modification 2
+        T2 - T1 = 277-283 s, T3 - T2 ~ 21 s, khoang cach T2 giua ba tin dung 3 s (nhip artifact).
+  B4 Hunt Windows.Sys.StartupItems tren moi may Windows, dem bang GROUP BY
+     -> T4.4-hunt-20261115-194716.txt: hunt H.DBSQJL9IN2RG8, 3/3 may, 1,73 giay.
+        Gia tri Atomic chi co tren WIN-01 (2 duong dan: HKEY_USERS\S-1-5-18 va .DEFAULT,
+        cung mot key, la HKCU cua tai khoan SYSTEM vi bai test chay bang SYSTEM).
+        Machines sau khi loc trung theo Fqdn = 1.
+  B5 Hunt YARA tim VELOLAB-KB2-MARKER
+     -> T4.5-yara-20261115-194828.txt: hunt H.DBSQK8ENG14L4, PathGlob C:/{Path,Users/Public}/*,
+        3/3 may, 0,41 giay. WIN-01 dung 2 file (ke ca ban doi ten
+        C:\Users\Public\svc-cache.dat); WIN-02 va DC01 khong co hang.
+  B6 Cach ly WIN-01, kiem, go cach ly
+     -> T4.6-quarantine-20261115-194416.txt: 445 toi DC01 True -> False -> True,
+        WIN-01 van online luc bi cach ly (Ago ~ 0 giay). Chinh sach la IPsec
+        (policy VelociraptorQuarantine), cho phep dung bon duong: TCP 8000 toi 10.10.99.10,
+        DNS 53 UDP/TCP, DHCP 67/68; roi mot luat chan srcaddr=any dstaddr=any.
+  B7 Don dep
+     -> T4.6-cleanup-20261115-194952.txt: -Cleanup chay xong, file danh dau xoa (con file: False),
+        thu lai StartupItems tren WIN-01 con 6 hang, khong con hang nao mang ten Atomic.
+
+KIEM
+  V4.2 -> V4.2-doi-chung-win02-20261115-195500.txt
+  V4.3 -> V4.3-* (RuleLevel='Critical' -> khong co canh bao khoa Run; da kiem Hayabusa con chay)
+  V4.4 -> V4.4-probe-20261115-200618.txt
+
+KHONG DUNG DUOC, GIU LAI LAM CHUNG
+  T4.6-quarantine-20261115-190112-DC01-TAT-KHONG-DUNG-DUOC.txt  (DC01 dang tat, tasks.md diem 39)
+  T3.10-post-counter-20261115-170306-NHIEU-HAYABUSA.txt         (Hayabusa chua tat, diem 34)
+  T4.3-hayabusa-20261115-174250.csv                             (webhook hong DNS, HttpStatus 500)
+  T4.3-hayabusa-20261115-175244.csv                             (nhip 1 tin/giay, 1 tin bi 429)

@@ -10,6 +10,7 @@
 #   ./t41_kb2.sh quarantine        T4.6: cách ly WIN-01, kiểm 445 tới DC01, gỡ cách ly
 #   ./t41_kb2.sh cleanup <số>      T4.6: dọn test Atomic, file đánh dấu, thu lại StartupItems
 #   ./t41_kb2.sh negative <số>     V4.3: RuleLevel=Critical -> không có tin; đặt lại tham số T4.1
+#   ./t41_kb2.sh probe             V4.4: hồi quy T1.7 - một probe EVTX vẫn ra tin Discord 200
 # Hunt không lọc bằng include_labels (tasks.md điểm 21): nhắm os='windows', cần WIN-01, WIN-02, DC01 online.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
@@ -86,21 +87,31 @@ collect_win01() {
     vql "SELECT * FROM source(client_id='$WIN01', flow_id='$f', artifact='$1')"
 }
 
-# $1 số test, $2 tên tệp: chạy test Atomic, chờ hàng Hayabusa của WIN-01 (tối đa $3 giây), in số hàng
+# Tên luật Sigma bắn khi ghi giá trị vào khoá Run (đo thật 2026-11-15, bài T1547.001-1 làm bắn ba
+# luật: "CurrentVersion Autorun Keys Modification 2", "Direct Autorun Keys Modification 2",
+# "Potential Persistence Attempt Via Run Keys Using Reg.EXE 2"). Phải lọc theo tên luật: kênh
+# Discord còn hàng trăm cảnh báo Defender/PowerShell khác, "có hàng Hayabusa" không chứng minh gì.
+RUNKEY='Autorun|Run Keys'
+
+# $1 số test, $2 tên tệp: chạy test Atomic, chờ cảnh báo khoá Run của WIN-01 (tối đa $3 giây), in số hàng
 run_atomic() {
     local start n=0 i
     start=$(srv_now)
-    winps atomic_kb2.ps1 run "$1" | tee "$OUT/$2-atomic-$STAMP.txt"
+    # tee ra stderr, không ra stdout: hàm này trả số hàng qua stdout cho $(...) ở ngoài
+    winps atomic_kb2.ps1 run "$1" | tee "$OUT/$2-atomic-$STAMP.txt" >&2
     # Hayabusa đọc EVTX mỗi 60 giây, client gom lô 120 + jitter 20 giây
     for i in $(seq $(( $3 / 10 ))); do
         n=$(vql "SELECT _ts FROM source(artifact='$DISCORD', start_time=$start, end_time=now() + 60)
-                 WHERE Src = 'Hayabusa' AND ClientId = '$WIN01'" | grep -c . || true)
+                 WHERE Src = 'Hayabusa' AND ClientId = '$WIN01' AND What =~ '$RUNKEY'" | grep -c . || true)
         [ "$n" -gt 0 ] && { sleep 30; break; }
         sleep 10
     done
     VQL_FORMAT=csv vql "SELECT Src, Level, What, T0, T1, Tc, T2, T3, HttpStatus
         FROM source(artifact='$DISCORD', start_time=$start, end_time=now() + 60)
-        WHERE Src = 'Hayabusa' AND ClientId = '$WIN01'" > "$OUT/$2-hayabusa-$STAMP.csv"
+        WHERE Src = 'Hayabusa' AND ClientId = '$WIN01' AND What =~ '$RUNKEY'" > "$OUT/$2-hayabusa-$STAMP.csv"
+    # mọi tên luật khác trong cùng khung giờ, để thấy mức nhiễu của kênh
+    VQL_FORMAT=csv vql "SELECT What, Level, count() AS N FROM source(artifact='$DISCORD', start_time=$start, end_time=now() + 60)
+        WHERE Src = 'Hayabusa' AND ClientId = '$WIN01' GROUP BY What, Level" > "$OUT/$2-hayabusa-cac-luat-khac-$STAMP.csv"
     echo "start=$start" > "$OUT/$2-window-$STAMP.txt"
     echo "$n"
 }
@@ -128,7 +139,8 @@ case "${1:-}" in
         need_kb3_restored
         say "T4.3: chạy T1547.001 test $2, chờ hàng Hayabusa (tối đa 8 phút)"
         n=$(run_atomic "$2" T4.3 480)
-        [ "$n" -gt 0 ] && ok "$n hàng Hayabusa -> $OUT/T4.3-hayabusa-$STAMP.csv" || warn "Không có hàng Hayabusa sau 8 phút"
+        [ "$n" -gt 0 ] && ok "$n hàng cảnh báo khoá Run -> $OUT/T4.3-hayabusa-$STAMP.csv" \
+            || warn "Không có cảnh báo khoá Run sau 8 phút (các luật khác: $OUT/T4.3-hayabusa-cac-luat-khac-$STAMP.csv)"
         cat "$OUT/T4.3-hayabusa-$STAMP.csv"
         ;;
     hunt)
@@ -142,10 +154,21 @@ case "${1:-}" in
             echo "# hunt $h"; hunt_duration "$h"
             echo "# một hàng mẫu (tên cột)"
             vql "SELECT * FROM hunt_results(hunt_id='$h', artifact='Windows.Sys.StartupItems') LIMIT 1"
+            # count() đếm HÀNG, không đếm máy: một máy có thể có cùng giá trị ở nhiều đường dẫn
+            # (HKEY_USERS\\S-1-5-18 và HKEY_USERS\\.DEFAULT là cùng một key). Lọc trùng theo Fqdn trước.
             echo "# cùng lệnh tự chạy trên bao nhiêu máy"
-            vql "SELECT Name, Details, count() AS Machines, enumerate(items=Fqdn) AS Hosts
+            vql "LET r = SELECT Fqdn, Name, Details FROM hunt_results(hunt_id='$h',
+                     artifact='Windows.Sys.StartupItems') WHERE OSPath =~ 'Run'
+                 LET per = SELECT Name, Details, Fqdn FROM r GROUP BY Name, Details, Fqdn
+                 SELECT Name, Details, count() AS Machines, enumerate(items=Fqdn) AS Hosts
+                 FROM per GROUP BY Name, Details"
+            echo "# mọi hàng Atomic: hive nào, máy nào"
+            vql "SELECT Fqdn, OSPath, Name, Details, Enabled
                  FROM hunt_results(hunt_id='$h', artifact='Windows.Sys.StartupItems')
-                 WHERE OSPath =~ 'Run' GROUP BY Name, Details"
+                 WHERE Name =~ 'Atomic'"
+            echo "# tổng số hàng mỗi máy"
+            vql "SELECT Fqdn, count() AS Rows FROM hunt_results(hunt_id='$h',
+                     artifact='Windows.Sys.StartupItems') GROUP BY Fqdn"
         } | tee "$OUT/T4.4-hunt-$STAMP.txt"
         grep -i 'atomic' "$OUT/T4.4-hunt-$STAMP.txt" || warn "Không thấy hàng Atomic: xem nhánh hỏng KB2 bước 4"
         ;;
@@ -197,6 +220,33 @@ case "${1:-}" in
         grep '"Name"' "$OUT/T4.6-cleanup-$STAMP.txt" | grep -qi atomic && warn "StartupItems vẫn còn giá trị Atomic" \
             || ok "StartupItems của WIN-01 không còn giá trị Atomic"
         ;;
+    probe)
+        need_kb3_restored
+        say "V4.4: một probe trên WIN-01, chờ tin [info][Probe-EVTX] ở Alert.Discord (tối đa 6 phút)"
+        winps probe_kb3.ps1 clean >/dev/null
+        start=$(srv_now)
+        winps probe_kb3.ps1 Probe 1 0 | tee "$OUT/V4.4-probe-$STAMP.txt"
+        n=0
+        for i in $(seq 36); do
+            # T1 > start: bỏ các sự kiện EVTX cũ được phát lại sau mỗi lần khởi động lại client
+            n=$(vql "SELECT _ts FROM source(artifact='$DISCORD', start_time=$start, end_time=now() + 60)
+                     WHERE Src =~ 'Probe' AND ClientId = '$WIN01' AND T1 > $start" | grep -c . || true)
+            [ "$n" -gt 0 ] && break
+            sleep 10
+        done
+        {
+            echo "# start=$start, hàng Probe ở $DISCORD"
+            VQL_FORMAT=csv vql "SELECT Src, Level, What, T0, T1, Tc, T2, T3, HttpStatus
+                FROM source(artifact='$DISCORD', start_time=$start, end_time=now() + 60)
+                WHERE Src =~ 'Probe' AND ClientId = '$WIN01' AND T1 > $start"
+        } | tee -a "$OUT/V4.4-probe-$STAMP.txt"
+        winps probe_kb3.ps1 clean | tee -a "$OUT/V4.4-probe-$STAMP.txt"
+        n200=$(vql "SELECT count() AS N FROM source(artifact='$DISCORD', start_time=$start, end_time=now() + 60)
+                    WHERE Src =~ 'Probe' AND ClientId = '$WIN01' AND T1 > $start AND HttpStatus = 200
+                    GROUP BY 1" | tr -dc 0-9)
+        [ "${n200:-0}" -ge 1 ] && ok "Đường probe vẫn chạy: $n200 tin HttpStatus 200" \
+            || warn "Chưa thấy tin probe HttpStatus 200 sau 6 phút, xem $OUT/V4.4-probe-$STAMP.txt"
+        ;;
     negative)
         [ -n "${2:-}" ] || die "Thiếu số thứ tự test"
         say "V4.3: RuleLevel=Critical, chạy lại test $2 -> mong đợi không có hàng Hayabusa"
@@ -204,7 +254,7 @@ case "${1:-}" in
         restart_client
         winps atomic_kb2.ps1 cleanup "$2" >/dev/null
         n=$(run_atomic "$2" V4.3 480)
-        [ "$n" = 0 ] && ok "Không có hàng Hayabusa sau 8 phút" || warn "$n hàng Hayabusa: xem $OUT/V4.3-hayabusa-$STAMP.csv"
+        [ "$n" = 0 ] && ok "Không có cảnh báo khoá Run sau 8 phút" || warn "$n hàng cảnh báo khoá Run: xem $OUT/V4.3-hayabusa-$STAMP.csv"
         say "Đặt lại tham số T4.1"
         set_hayabusa 'Critical, High, and Medium' 'Stable and Test' | tee -a "$OUT/V4.3-event-table-$STAMP.txt"
         restart_client

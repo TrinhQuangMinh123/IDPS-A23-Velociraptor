@@ -45,10 +45,17 @@ sources:
           FROM watch_monitoring(artifact='Linux.Events.SSHBruteforce')
         })
 
+      // Webhook Discord giới hạn theo kênh khoảng 30 tin mỗi phút. Gửi thẳng từng hàng thì lúc có
+      // bão cảnh báo (vd Defender dọn file lúc cài Atomic: hơn 1.200 hàng trong 15 phút) quá nửa
+      // số tin trả 429 và mất luôn; đo 2026-11-15: nhịp 1 tin/giây vẫn làm 1 trong 3 cảnh báo khoá
+      // Run bị 429. sleep(time=3) giữ nhịp 20 tin/phút, dưới ngưỡng. T2 đã tính ở Hits nên vẫn là
+      // lúc server thấy hàng, phần chờ hàng đợi nằm trong T3 - T2.
+      LET Paced = SELECT * FROM Hits WHERE sleep(time=3)
+
       SELECT Src, ClientId, Level, What, T0, T1, Tc, T2,
              timestamp(string=parse_json(data=Content).timestamp).UnixNano / 1000000000 AS T3,
              Response AS HttpStatus
-      FROM foreach(row=Hits, query={
+      FROM foreach(row=Paced, query={
         SELECT Src, ClientId, Level, What, T0, T1, Tc, T2, Content, Response
         FROM http_client(url=Url, method='POST',
                headers=dict(`Content-Type`='application/json'),

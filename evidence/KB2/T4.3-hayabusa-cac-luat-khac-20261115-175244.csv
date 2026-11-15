@@ -1,0 +1,11 @@
+What,Level,N
+Potentially Malicious PwSh,medium,56
+Potential In-Memory Execution Using Reflection.Assembly,medium,2
+Powershell Create Scheduled Task,medium,2
+Usage Of Web Request Commands And Cmdlets - ScriptBlock,medium,2
+Proc Access (Sysmon Alert),high,10
+VMToolsd Suspicious Child Process 2,high,2
+Potential Persistence Attempt Via Run Keys Using Reg.EXE 2,medium,1
+Direct Autorun Keys Modification 2,medium,1
+CurrentVersion Autorun Keys Modification 2,medium,1
+Uncommon PowerShell Hosts,medium,2

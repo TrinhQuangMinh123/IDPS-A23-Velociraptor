@@ -1,0 +1,18 @@
+T0=1794739968.367
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+
+Executing test: 
+T1547.001-1 Reg Key Run
+
+The operation completed successfully.
+Exit code: 0
+Done executing test: 
+T1547.001-1 Reg Key Run
+
+--- giá trị trong khoá Run
+
+
+Atomic Red Team : C:\Path\AtomicRedTeam.exe
+
+
+

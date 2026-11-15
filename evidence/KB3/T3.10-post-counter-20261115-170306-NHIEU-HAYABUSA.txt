@@ -1,0 +1,90 @@
+# T4.0 (T3.10): cái giá của event_max_wait = 5 - số gói WIN-01 -> VR-SRV:8000 (design.md KB3)
+# counter nftables trên FW01, bảng riêng 'inet velolab_kb3' (hook forward, policy accept, chỉ đếm)
+# hai khung 300 giây, mỗi khung 10 probe cách 30 giây, Mode=EVTX EVTX_FREQUENCY=1
+# Hayabusa của T4.1 bật trong cả hai khung nên nền nhiễu như nhau
+# client khởi động lại trước mỗi khung rồi mới đặt counter về 0, nên không tính gói lúc nối lại
+
+--- event table lúc đo
+{"Label":"Windows-User","Specs":[{"artifact":"Windows.Hayabusa.Monitoring","parameters":{"env":[{"key":"RuleLevel","value":"Critical, High, and Medium"},{"key":"RuleStatus","value":"Stable and Test"}]}},{"artifact":"Custom.Velolab.Windows.ProbeEvents","parameters":{"env":[{"key":"Mode","value":"EVTX"},{"key":"EVTX_FREQUENCY","value":"1"},{"key":"NameRegex","value":"VelolabProbe_"}]}}]}
+
+[1;34m[*][0m Khung 'default': defaults: orig, 300 giây
+
+Name          Status
+----          ------
+Velociraptor Running
+
+
+
+LocalAddress RemoteAddress RemotePort       State
+------------ ------------- ----------       -----
+10.10.10.11  10.10.99.10         8000 Established
+
+
+table inet velolab_kb3 {
+	chain kb3cnt {
+		type filter hook forward priority mangle; policy accept;
+		ip saddr 10.10.10.11 ip daddr 10.10.99.10 tcp dport 8000 counter packets 0 bytes 0 comment "win01_to_vrsrv_8000"
+		ip saddr 10.10.99.10 ip daddr 10.10.10.11 tcp sport 8000 counter packets 0 bytes 0 comment "vrsrv_8000_to_win01"
+	}
+}
+--- khung 'default': defaults=orig, 307 giây, 10 probe cách 30 giây
+defaults:
+  hunt_expiry_hours: 168
+  notebook_cell_timeout_min: 10
+  notebook_number_of_local_workers: 5
+security: {}
+table inet velolab_kb3 {
+	chain kb3cnt {
+		type filter hook forward priority mangle; policy accept;
+		ip saddr 10.10.10.11 ip daddr 10.10.99.10 tcp dport 8000 counter packets 273 bytes 2326170 comment "win01_to_vrsrv_8000"
+		ip saddr 10.10.99.10 ip daddr 10.10.10.11 tcp sport 8000 counter packets 240 bytes 27870 comment "vrsrv_8000_to_win01"
+	}
+}
+
+[1;34m[*][0m Khung 'event_max_wait-5': defaults: fast, 300 giây
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+
+Name          Status
+----          ------
+Velociraptor Running
+
+
+
+LocalAddress RemoteAddress RemotePort       State
+------------ ------------- ----------       -----
+10.10.10.11  10.10.99.10         8000 Established
+
+
+table inet velolab_kb3 {
+	chain kb3cnt {
+		type filter hook forward priority mangle; policy accept;
+		ip saddr 10.10.10.11 ip daddr 10.10.99.10 tcp dport 8000 counter packets 0 bytes 0 comment "win01_to_vrsrv_8000"
+		ip saddr 10.10.99.10 ip daddr 10.10.10.11 tcp sport 8000 counter packets 0 bytes 0 comment "vrsrv_8000_to_win01"
+	}
+}
+--- khung 'event_max_wait-5': defaults=fast, 305 giây, 10 probe cách 30 giây
+defaults:
+  event_max_wait: 5
+  event_max_wait_jitter: 1
+  hunt_expiry_hours: 168
+  notebook_cell_timeout_min: 10
+  notebook_number_of_local_workers: 5
+table inet velolab_kb3 {
+	chain kb3cnt {
+		type filter hook forward priority mangle; policy accept;
+		ip saddr 10.10.10.11 ip daddr 10.10.99.10 tcp dport 8000 counter packets 254 bytes 187768 comment "win01_to_vrsrv_8000"
+		ip saddr 10.10.99.10 ip daddr 10.10.10.11 tcp sport 8000 counter packets 267 bytes 56401 comment "vrsrv_8000_to_win01"
+	}
+}
+
+--- dọn: gỡ ProbeEvents, defaults: về mặc định, xoá khoá Run, xoá bảng đếm
+{"Label":"Windows-User","Specs":[{"artifact":"Windows.Hayabusa.Monitoring","parameters":{"env":[{"key":"RuleLevel","value":"Critical, High, and Medium"},{"key":"RuleStatus","value":"Stable and Test"}]}},{"artifact":"Custom.Velolab.Windows.ProbeEvents","parameters":{"env":[{"key":"Mode","value":"EVTX"},{"key":"EVTX_FREQUENCY","value":"15"},{"key":"NameRegex","value":"VelolabProbe_"}]}}]}
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+active
+defaults:
+  hunt_expiry_hours: 168
+  notebook_cell_timeout_min: 10
+  notebook_number_of_local_workers: 5
+security: {}
+Velolab* left: 0
+table inet velolab

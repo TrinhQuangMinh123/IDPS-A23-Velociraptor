@@ -1,0 +1,21 @@
+Guest program exited with non-zero exit code: 1
+--- trước
+STANDBYIDLE   Current AC Power Setting Index: 0x00000000
+HIBERNATEIDLE Current AC Power Setting Index: 0x00000000
+VIDEOIDLE     Current AC Power Setting Index: 0x00000258
+powercfg : Unable to retrieve verbose reasons why sleep states are unavailable on this system.
+At C:\Velolab\run\no_sleep.ps1:11 char:29
+    + CategoryInfo          : NotSpecified: (Unable to retri...on this system.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+S1-S3 khả dụng: True
+--- sau (0x00000000 là không bao giờ; cả ba dòng phải là 0x00000000)
+STANDBYIDLE   Current AC Power Setting Index: 0x00000000
+HIBERNATEIDLE Current AC Power Setting Index: 0x00000000
+VIDEOIDLE     Current AC Power Setting Index: 0x00000000
+powercfg : Unable to retrieve verbose reasons why sleep states are unavailable on this system.
+At C:\Velolab\run\no_sleep.ps1:11 char:29
+    + CategoryInfo          : NotSpecified: (Unable to retri...on this system.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+S1-S3 khả dụng: True

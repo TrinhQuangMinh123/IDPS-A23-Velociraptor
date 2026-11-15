@@ -1,0 +1,53 @@
+# cua so V4.3: start=1794747094
+
+--- 1. Sysmon tren WIN-01 CO ghi su kien EID 13 cua lan ghi khoa Run trong cua so V4.3
+# flow F.DBSQQGGQ40BE2: FINISHED
+{"_SessionId":"F.DBSQQGGQ40BE2","TimeCreated":1794747099.0250752,"EID":13,"TargetObject":"HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Atomic Red Team","Details":"C:\\Path\\AtomicRedTeam.exe"}
+
+--- 2. moi hang Hayabusa ve server trong cua so V4.3 (bat cu muc nao)
+{"Src":"Hayabusa","Level":"medium","What":"Potentially Malicious PwSh","N":85}
+{"Src":"Probe-EVTX","Level":"info","What":"HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\VelolabProbe_smoke","N":1}
+{"Src":"Probe-EVTX","Level":"info","What":"HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\VelolabProbe_-Name","N":1}
+{"Src":"Probe-EVTX","Level":"info","What":"HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\VelolabProbe_1","N":11}
+{"Src":"Probe-EVTX","Level":"info","What":"HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\VelolabProbe_2","N":9}
+{"Src":"Probe-EVTX","Level":"info","What":"HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\VelolabProbe_3","N":9}
+{"Src":"Probe-EVTX","Level":"info","What":"HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\VelolabProbe_4","N":9}
+{"Src":"Probe-EVTX","Level":"info","What":"HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\VelolabProbe_5","N":9}
+{"Src":"Probe-EVTX","Level":"info","What":"HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\VelolabProbe_6","N":8}
+{"Src":"Probe-EVTX","Level":"info","What":"HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\VelolabProbe_7","N":8}
+{"Src":"Probe-EVTX","Level":"info","What":"HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\VelolabProbe_8","N":8}
+{"Src":"Probe-EVTX","Level":"info","What":"HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\VelolabProbe_9","N":8}
+{"Src":"Probe-EVTX","Level":"info","What":"HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\VelolabProbe_10","N":8}
+{"Src":"Hayabusa","Level":"medium","What":"Net Conn (Sysmon Alert)","N":5}
+{"Src":"Hayabusa","Level":"high","What":"VMToolsd Suspicious Child Process 2","N":1}
+
+--- 3. so sanh: cung bai test o RuleLevel medium (T4.3 luc 17:58) co 3 canh bao
+{"Level":"medium","What":"Potential Persistence Attempt Via Run Keys Using Reg.EXE 2","N":1}
+{"Level":"medium","What":"Direct Autorun Keys Modification 2","N":1}
+{"Level":"medium","What":"CurrentVersion Autorun Keys Modification 2","N":1}
+
+--- 4. event table sau khi dat lai tham so T4.1
+{"Label":"Windows-User","Specs":[{"artifact":"Custom.Velolab.Windows.ProbeEvents","parameters":{"env":[{"key":"Mode","value":"EVTX"},{"key":"EVTX_FREQUENCY","value":"15"},{"key":"NameRegex","value":"VelolabProbe_"}]}},{"artifact":"Windows.Hayabusa.Monitoring","parameters":{"env":[{"key":"RuleLevel","value":"Critical, High, and Medium"},{"key":"RuleStatus","value":"Stable and Test"}]}}]}
+
+====================================================================
+BO SUNG 20:10 - doc lai cho dung. Khoi "--- 2" o tren KHONG dung de
+ket luan: no lay start_time = dau cua so V4.3 nhung end_time = now(),
+nen trum ca luc da dat lai tham so T4.1 (20:02) va trum ca hang ton
+dong cua Alert.Discord (nhip sleep(time=3) nen T2 cach nhau dung 3 s).
+Phai dem hang THO tu client bang monitoring(), chia theo phut:
+
+  19:52  critical  144      <- cua so RuleLevel='Critical'
+  20:02  medium    432      <- da dat lai 'Critical, High, and Medium'
+  20:02  high        3
+  20:03  medium   2798
+  20:03  high     1127
+
+Trong cua so Critical: 144 hang, TAT CA muc critical, KHONG co hang
+medium/high nao -> Hayabusa van chay that, va chinh tham so RuleLevel
+la thu chan canh bao khoa Run (luat khoa Run deu o muc medium).
+Trong cung cua so do Sysmon VAN ghi su kien EID 13 cua lan ghi khoa
+Run (khoi "--- 1": 1794747099.025), tuc du lieu vao van co.
+
+Con 2.710 hang mang ten ba luat khoa Run deu dong dau thoi diem
+20:03:13, sau khi dat lai tham so va khoi dong lai client -> xem diem
+40 cua tasks.md: client khoi dong lai thi doc lai TOAN BO file EVTX.

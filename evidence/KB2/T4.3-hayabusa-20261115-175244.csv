@@ -1,0 +1,4 @@
+Src,Level,What,T0,T1,Tc,T2,T3,HttpStatus
+Hayabusa,medium,Potential Persistence Attempt Via Run Keys Using Reg.EXE 2,,1794739969,,1794740174.3946354,1794740181.736,200
+Hayabusa,medium,Direct Autorun Keys Modification 2,,1794739969,,1794740175.396993,,429
+Hayabusa,medium,CurrentVersion Autorun Keys Modification 2,,1794739969,,1794740176.397441,1794740183.652,200

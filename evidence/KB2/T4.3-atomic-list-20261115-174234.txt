@@ -1,0 +1,66 @@
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+
+T1547.001-1 Reg Key Run
+
+
+T1547.001-2 Reg Key RunOnce
+
+
+T1547.001-3 PowerShell Registry RunOnce
+
+
+T1547.001-4 Suspicious vbs file run from startup Folder
+
+
+T1547.001-5 Suspicious jse file run from startup Folder
+
+
+T1547.001-6 Suspicious bat file run from startup Folder
+
+
+T1547.001-7 Add Executable Shortcut Link to User Startup Folder
+
+
+T1547.001-8 Add persistance via Recycle bin
+
+
+T1547.001-9 SystemBC Malware-as-a-Service Registry
+
+
+T1547.001-10 Change Startup Folder - HKLM Modify User Shell Folders Common Startup Value
+
+
+T1547.001-11 Change Startup Folder - HKCU Modify User Shell Folders Startup Value
+
+
+T1547.001-12 HKCU - Policy Settings Explorer Run Key
+
+
+T1547.001-13 HKLM - Policy Settings Explorer Run Key
+
+
+T1547.001-14 HKLM - Append Command to Winlogon Userinit KEY Value
+
+
+T1547.001-15 HKLM - Modify default System Shell - Winlogon Shell KEY Value 
+
+
+T1547.001-16 secedit used to create a Run key in the HKLM Hive
+
+
+T1547.001-17 Modify BootExecute Value
+
+
+T1547.001-18 Allowing custom application to execute during new RDP logon session
+
+
+T1547.001-19 Creating Boot Verification Program Key for application execution during successful boot
+
+
+T1547.001-20 Add persistence via Windows Context Menu
+
+
+T1547.001-21 Turla Mosquito Run Key Persistence via rundll32 DLL Export
+
+
+--- giá trị trong khoá Run

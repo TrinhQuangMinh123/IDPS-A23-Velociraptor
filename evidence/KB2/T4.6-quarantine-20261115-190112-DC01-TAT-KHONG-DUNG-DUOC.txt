@@ -1,0 +1,45 @@
+# trước
+
+
+ComputerName     : 10.10.20.10
+RemotePort       : 445
+TcpTestSucceeded : False
+
+
+
+# Windows.Remediation.Quarantine, flow F.DBSPUHCOVPRQ2, FINISHED
+{"Time":"2026-11-15T12:02:13Z","Result":"VelociraptorQuarantine IPsec policy removed."}
+{"Time":"2026-11-15T12:02:13Z","Result":"VelociraptorQuarantine IPsec policy created."}
+{"Time":"2026-11-15T12:02:13Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine PermitFilterList srcaddr=me srcport=0 dstaddr=10.10.99.10 dstport=8000 protocol=tcp mirrored=yes description=VelociraptorFrontEnd"}
+{"Time":"2026-11-15T12:02:13Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine PermitFilterList srcaddr=me srcport=0 dstaddr=any dstport=53 protocol=udp mirrored=yes description=DNS"}
+{"Time":"2026-11-15T12:02:14Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine PermitFilterList srcaddr=me srcport=0 dstaddr=any dstport=53 protocol=tcp mirrored=yes description=DNS TCP"}
+{"Time":"2026-11-15T12:02:14Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine PermitFilterList srcaddr=me srcport=68 dstaddr=any dstport=67 protocol=udp mirrored=yes description=DHCP"}
+{"Time":"2026-11-15T12:02:14Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine BlockFilterList srcaddr=any dstaddr=any mirrored=yes description=All other traffic"}
+{"Time":"2026-11-15T12:02:14Z","Result":"FilterAction added: netsh ipsec static add filteraction name=VelociraptorQuarantine PermitAction action=Permit"}
+{"Time":"2026-11-15T12:02:14Z","Result":"FilterAction added: netsh ipsec static add filteraction name=VelociraptorQuarantine BlockAction action=Block"}
+{"Time":"2026-11-15T12:02:14Z","Result":"Rule added: netsh ipsec static add rule name=VelociraptorQuarantine PermitRule policy=VelociraptorQuarantine filterlist=VelociraptorQuarantine PermitFilterList filteraction=VelociraptorQuarantine PermitAction"}
+{"Time":"2026-11-15T12:02:14Z","Result":"Rule added: netsh ipsec static add rule name=VelociraptorQuarantine BlockRule policy=VelociraptorQuarantine filterlist=VelociraptorQuarantine BlockFilterList filteraction=VelociraptorQuarantine BlockAction"}
+{"Time":"2026-11-15T12:02:14Z","Result":"VelociraptorQuarantine IPsec policy applied."}
+{"Time":"2026-11-15T12:02:14Z","Result":"VelociraptorQuarantine connection test successful."}
+# trong cách ly
+
+
+ComputerName     : 10.10.20.10
+RemotePort       : 445
+TcpTestSucceeded : False
+
+
+
+# WIN-01 vẫn nối VR-SRV (Ago: giây từ lần thấy cuối)
+{"Host":"WIN-01","Ago":-0.04212594032287598}
+# Windows.Remediation.Quarantine, flow F.DBSPVJONCDGOK, FINISHED
+{"Time":"2026-11-15T12:04:31Z","Result":"VelociraptorQuarantine IPsec policy removed."}
+# sau khi gỡ
+
+
+ComputerName     : 10.10.20.10
+RemotePort       : 445
+TcpTestSucceeded : False
+
+
+

@@ -1,0 +1,36 @@
+# T4.0 (T3.10) - cái giá của event_max_wait = 5. Đo ngày 2026-11-15, số lấy từ
+# T3.10-post-counter-20261115-172208.txt. Đây là con số design.md KB3 ghi "chưa đo".
+#
+# CÁCH ĐO: counter nftables trên FW01 (bảng riêng inet velolab_kb3, hook forward, policy accept,
+# chỉ đếm, không sửa luật T0.2) + metrics của server ở http://127.0.0.1:8003/metrics.
+# Hai khung 304 giây, mỗi khung 10 probe cách 30 giây, Mode=EVTX, EVTX_FREQUENCY=1.
+# Hayabusa TẮT suốt phép đo (đúng điều kiện KB3), client khởi động lại trước mỗi khung rồi mới
+# đặt counter về 0 nên không tính gói lúc nối lại. Khung nào cũng có HayaRows = 0.
+#
+# SỐ ĐO ĐƯỢC
+#                                        defaults: mặc định   event_max_wait: 5    tỉ lệ
+#   WIN-01 -> VR-SRV:8000   gói                 76                  249             3,3 lần
+#   WIN-01 -> VR-SRV:8000   byte             17.425               81.880            4,7 lần
+#   VR-SRV -> WIN-01        gói / byte     79 / 11.820         263 / 56.226         3,3 / 4,8 lần
+#   lô server nhận (frontend_received_count) 15                   65                4,3 lần
+#   byte server nhận                         16.509               68.019            4,1 lần
+#   kết nối TCP mới của WIN-01                0                    0                  -
+#   hàng probe nằm trong khung                8                    15                 -
+#
+# KẾT LUẬN ĐƯỢC PHÉP VIẾT
+# - Đặt event_max_wait = 5 làm client WIN-01 gửi nhiều hơn khoảng 3,3 lần số gói và 4,7 lần số
+#   byte trong cùng khung 5 phút với cùng 10 sự kiện; phía server số lô nhận được tăng 4,3 lần.
+# - KHÔNG được viết "tăng 24 lần". 24 lần là tỉ lệ của cửa sổ gom lô (120 s + jitter 20 s so với
+#   5 s + jitter 1 s), không phải số đo được: client chỉ gửi khi có hàng, nên số lần gửi còn bị
+#   chặn bởi tốc độ sinh hàng của các artifact đang bật.
+# - Số "lô server nhận" là của cả server, DC01 cũng góp vào, và defaults: áp cho mọi client nên
+#   DC01 cũng gửi dày hơn ở khung sau. Số riêng của WIN-01 là hai dòng counter nftables.
+# - Hai khung đều có 0 kết nối TCP mới: client giữ một kết nối thường trực và gửi mọi lô trên đó,
+#   nên KHÔNG đếm được số POST bằng tường lửa, phải đọc metrics của server.
+#
+# LƯU Ý KHI VIẾT BÀI
+# - Khung mặc định chỉ thấy 8/10 hàng probe vì hai probe cuối còn nằm trong lô chưa đóng; khung
+#   event_max_wait = 5 thấy 15 hàng cho 10 sự kiện vì watch_evtx() có lúc gửi lại cùng một bản ghi
+#   (đã ghi ở phần 3a, lượt A: 15 hàng cho 10 bản ghi).
+# - Lượt đo đầu (T3.10-post-counter-20261115-170306-NHIEU-HAYABUSA.txt) KHÔNG dùng được: Hayabusa
+#   còn bật nên khung mặc định đếm được 2.326.170 byte của chính nó. Giữ file đó làm ví dụ nhiễu.
