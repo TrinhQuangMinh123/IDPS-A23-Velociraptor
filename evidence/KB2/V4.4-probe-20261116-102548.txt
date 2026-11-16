@@ -1,0 +1,6 @@
+start_ms=1794799558849
+end_ms=1794799558927
+# start=1794799556, hàng Probe ở Custom.Velolab.Alert.Discord
+Src,Level,What,T0,T1,Tc,T2,T3,HttpStatus
+Probe-EVTX," info",HKU\.DEFAULT\Software\Microsoft\Windows\CurrentVersion\Run\VelolabProbe_1,1794799558.881,1794799558.927,1794799596.4738927,1794799630.0596488,1794799648.8060002,200
+Velolab* left: 0
