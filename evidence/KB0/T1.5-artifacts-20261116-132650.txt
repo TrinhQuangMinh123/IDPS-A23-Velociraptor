@@ -1,0 +1,10 @@
+{"name":"Custom.Velolab.Alert.Discord"}
+{"name":"Custom.Velolab.FindPowerShell"}
+{"name":"Custom.Velolab.LatencyLog"}
+{"name":"Custom.Velolab.Linux.ApacheEvents"}
+{"name":"Custom.Velolab.Linux.MariaDBEvents"}
+{"name":"Custom.Velolab.Linux.WebShellExec"}
+{"name":"Custom.Velolab.Windows.OutboundToC2"}
+{"name":"Custom.Velolab.Windows.ProbeEvents"}
+{"name":"Windows.Hayabusa.Monitoring"}
+{"name":"Windows.Hayabusa.Rules"}

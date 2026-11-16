@@ -1,0 +1,11 @@
+# V10.1 KB7a — hàng YARA mỗi máy (Mong đợi 7a: WIN-01 + WEB01 có, WIN-02/DC01/DB01 không):
+## hunt Windows H.DBTDN2M3I88A2:
+{"Scheduled":3,"Finished":3,"Expires":1794832298000000}
+{"Fqdn":"WIN-01.velolab.local","Hits":1,"Files":["C:\\Users\\Public\\svc-cache.dat"]}
+## hunt Linux H.DBTDN2G3DVT7E:
+{"Scheduled":2,"Finished":2,"Expires":1794832298000000}
+{"Fqdn":"web01","Hits":7,"Files":["/var/www/html/dvwa/hackable/uploads/avatar.php","/var/www/html/dvwa/vulnerabilities/cryptography/source/download_ecb_attack.php","/var/www/html/dvwa/vulnerabilities/cryptography/source/download_oracle_attack.php","/var/www/html/dvwa/vulnerabilities/exec/source/high.php","/var/www/html/dvwa/vulnerabilities/exec/source/impossible.php","/var/www/html/dvwa/vulnerabilities/exec/source/low.php","/var/www/html/dvwa/vulnerabilities/exec/source/medium.php"]}
+# V10.2 — flow mỗi máy trong hunt Windows (nếu máy nào thiếu flow, đọc Expires ở trên để biết hunt còn hạn không):
+{"Client":"C.a972c721368ade36","Fqdn":null,"State":"FINISHED"}
+{"Client":"C.ab49c6d41ffde63d","Fqdn":null,"State":"FINISHED"}
+{"Client":"C.42bd927de557bb23","Fqdn":null,"State":"FINISHED"}

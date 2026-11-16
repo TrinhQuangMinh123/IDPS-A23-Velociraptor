@@ -1,0 +1,12 @@
+2026-11-16T05:03:09.421111+00:00 velolab-base VGAuth[732]: pam_unix(vmtoolsd:auth): check pass; user unknown
+2026-11-16T05:03:09.421114+00:00 velolab-base VGAuth[732]: pam_unix(vmtoolsd:auth): authentication failure; logname= uid=0 euid=0 tty= ruser= rhost= 
+2026-11-16T05:03:09.421220+00:00 velolab-base VGAuth[732]: vmtoolsd: Username and password mismatch for 'velo'.
+passwordauthentication yes
+# velotest ready:
+uid=1001(velotest) gid=1001(velotest) groups=1001(velotest)
+"artifact":"Linux.Events.SSHBruteforce"
+[1;34m[*][0m FW01: mở tạm DNAT WAN:22 -> 10.10.30.10:22 (card WAN ens32, DMZ ens37)
+		iifname "ens32" tcp dport 22 dnat ip to 10.10.30.10:22 comment "velolab-tmp-ssh22" # handle 60
+		iifname "ens32" oifname "ens37" ip daddr 10.10.30.10 tcp dport 22 ct status dnat accept comment "velolab-tmp-ssh22" # handle 61
+10.81.11.130: inverse host lookup failed: Unknown host
+(UNKNOWN) [10.81.11.130] 22 (ssh) open

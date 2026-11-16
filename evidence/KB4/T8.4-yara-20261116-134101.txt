@@ -1,0 +1,16 @@
+# hunt H.DBTAB04G8GOH0, 2/2 máy xong, ~11s
+# hàng khớp mỗi máy (chỉ WEB01 có avatar.php, DB01 không có)
+Fqdn,OSPath,Rule,Size
+web01,/var/www/html/dvwa/hackable/uploads/avatar.php,Velolab_PHP_WebShell,52
+web01,/var/www/html/dvwa/vulnerabilities/cryptography/source/download_ecb_attack.php,Velolab_PHP_WebShell,353
+web01,/var/www/html/dvwa/vulnerabilities/cryptography/source/download_oracle_attack.php,Velolab_PHP_WebShell,359
+web01,/var/www/html/dvwa/vulnerabilities/exec/source/high.php,Velolab_PHP_WebShell,741
+web01,/var/www/html/dvwa/vulnerabilities/exec/source/impossible.php,Velolab_PHP_WebShell,1159
+web01,/var/www/html/dvwa/vulnerabilities/exec/source/low.php,Velolab_PHP_WebShell,404
+web01,/var/www/html/dvwa/vulnerabilities/exec/source/medium.php,Velolab_PHP_WebShell,630
+# số hàng mỗi máy
+{"Fqdn":"web01","Rows":7}
+# file web shell đã upload về server (flow F.DBTAB04G8GOH0.H của WEB01)
+client_path,file_size,uploaded_size
+/var/www/html/dvwa/hackable/uploads/avatar.php-9-9,16,16
+/var/www/html/dvwa/hackable/uploads/avatar.php,52,52

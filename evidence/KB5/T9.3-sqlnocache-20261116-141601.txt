@@ -1,0 +1,10 @@
+# sudo grep -c SQL_NO_CACHE /var/log/mysql/mysql.log = 4
+# vài dòng dump-ish trong general log (để chọn mẫu nếu count=0):
+		    79 Query	show create table `access_log`
+		    79 Query	SELECT /*!40001 SQL_NO_CACHE */ `id`, `user_id`, `target_id`, `action`, `timestamp` FROM `access_log`
+		    79 Query	show create table `guestbook`
+		    79 Query	SELECT /*!40001 SQL_NO_CACHE */ `comment_id`, `comment`, `name` FROM `guestbook`
+		    79 Query	show create table `security_log`
+		    79 Query	SELECT /*!40001 SQL_NO_CACHE */ `id`, `user_id`, `target_id`, `action`, `timestamp`, `ip_address` FROM `security_log`
+		    79 Query	show create table `users`
+		    79 Query	SELECT /*!40001 SQL_NO_CACHE */ `user_id`, `first_name`, `last_name`, `user`, `password`, `avatar`, `last_login`, `failed_login`, `role`, `account_enabled` FROM `users`

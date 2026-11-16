@@ -1,0 +1,436 @@
+# === KB7b triage Sigma ===
+# Hayabusa H.DBTDQV5IOQHOI (3/3 máy), Sigma Linux H.DBTDQV9A2AQQE (2/2 máy)
+# Windows — GROUP BY Title (Mong đợi: WIN-01 có luật khoá Run của KB2, WIN-02 không):
+Computer,Title,Level,N
+DC01,Permanent WMI Event Consumer," informational",1
+DC01,User Logoff Event," informational",31
+DC01,Logoff (User Initiated)," informational",1
+DC01,Logoff," informational",30
+DC01,Logon (Batch)," informational",31
+DC01,Admin Logon," informational",32
+DC01,Logon (Interactive) *Creds in memory*," informational",1
+DC01,NTLM Auth," informational",32
+DC01,Event Log Svc Stopped," informational",2
+DC01,A Member Was Added to a Security-Enabled Global Group,low,1
+DC01,Svc Installed 2," informational",14
+DC01,Local User Creation,low,1
+DC01,User Added To Local Admin Grp,high,1
+DC01,Password Reset By Admin,medium,2
+DC01,Group Modification Logging,low,1
+DC01,Local User Account Created,low,1
+DC01,Logon (System) - Bootup," informational",2
+DC01,Computer Startup 2," informational",2
+DC01,Computer Startup," informational",2
+DC01,Computer Uptime/Timezone," informational",2
+DC01,Event Log Svc Started," informational",2
+DC01,MSI Install," informational",5
+DC01,Firewall Rule Modified In The Windows Firewall Exception List,low,20
+DC01,RDP Logoff," informational",1
+DC01,RDP Logon," informational",1
+DC01,Uncommon PowerShell Hosts,medium,2
+DC01,Renamed Powershell Under Powershell Channel,low,2
+DC01,PwSh Engine Started," informational",3
+DC01,Temporary WMI Event Consumer," informational",1
+DC01,WMI Persistence,medium,1
+DC01.velolab.local,Autorun Keys Modification 2,medium,4
+DC01.velolab.local,Windows Defender Malware Detection History Deletion," informational",2
+DC01.velolab.local,Permanent WMI Event Consumer," informational",5
+DC01.velolab.local,WMI Persistence,medium,5
+DC01.velolab.local,Temporary WMI Event Consumer," informational",11
+DC01.velolab.local,Windows Firewall Settings Have Been Changed,low,1
+DC01.velolab.local,Renamed Powershell Under Powershell Channel,low,20
+DC01.velolab.local,Uncommon PowerShell Hosts,medium,20
+DC01.velolab.local,PwSh Engine Started," informational",20
+DC01.velolab.local,Task Executed," informational",101
+DC01.velolab.local,Sysmon Service State Changed," informational",5
+DC01.velolab.local,Sysmon Config Change," informational",1
+DC01.velolab.local,DLL Loaded (Sysmon Alert),low,800
+DC01.velolab.local,Proc Access (Sysmon Alert),high,89
+DC01.velolab.local,Task Updated," informational",50
+DC01.velolab.local,Task Deleted 2," informational",8
+DC01.velolab.local,Task Created 2," informational",8
+DC01.velolab.local,WSF/JSE/JS/VBA/VBE File Execution Via Cscript/Wscript 2,medium,8
+DC01.velolab.local,Potentially Malicious PwSh,medium,410
+DC01.velolab.local,Potentially Suspicious PowerShell Child Processes 2,medium,8
+DC01.velolab.local,Wscript Execution from Non C Drive 2,medium,8
+DC01.velolab.local,Visual Basic Script Execution 2,medium,8
+DC01.velolab.local,Sysmon Error,low,6
+DC01.velolab.local,Uncommon Connection to Active Directory Web Services 2,medium,5
+DC01.velolab.local,BITS Client BitsProxy DLL Loaded By Uncommon Process,low,12
+DC01.velolab.local,Net Conn (Sysmon Alert),medium,46
+DC01.velolab.local,Proc Injection (Sysmon Alert),high,1
+DC01.velolab.local,Elevated System Shell Spawned 2,medium,9
+DC01.velolab.local,Sysmon File Executable Creation Detected,medium,5
+DC01.velolab.local,Executable File Creation," informational",5
+DC01.velolab.local,Sysmon Configuration Change,medium,1
+DC01.velolab.local,Possible Timestomping,low,1
+DC01.velolab.local,Logon (Network)," informational",6
+DC01.velolab.local,Non Interactive PowerShell Process Spawned 2,low,15
+DC01.velolab.local,Pipe Created," informational",119
+DC01.velolab.local,File Deleted," informational",15
+DC01.velolab.local,VMToolsd Suspicious Child Process 2,high,15
+DC01.velolab.local,New PowerShell Instance Created," informational",15
+DC01.velolab.local,New Root or CA or AuthRoot Certificate to Store 2,medium,2
+DC01.velolab.local,Suspicious In-Memory Module Execution,low,9
+DC01.velolab.local,Scheduled TaskCache Change by Uncommon Program 2,high,36
+DC01.velolab.local,Logoff," informational",1012
+DC01.velolab.local,Scheduled Task Created - Registry 2,low,65
+DC01.velolab.local,Scheduled Task Created - FileCreation,low,12
+DC01.velolab.local,Admin Logon," informational",1015
+DC01.velolab.local,Logon (Batch)," informational",1009
+DC01.velolab.local,NTLM Auth," informational",1009
+DC01.velolab.local,Computer Startup 2," informational",5
+DC01.velolab.local,Event Log Svc Started," informational",5
+DC01.velolab.local,User Logoff Event," informational",3206
+DC01.velolab.local,Possible DC Shadow Attack,medium,2
+DC01.velolab.local,Computer Uptime/Timezone," informational",6
+DC01.velolab.local,Computer Startup," informational",5
+DC01.velolab.local,NTLMv1 Logon Between Client and Server,medium,4
+DC01.velolab.local,Svc Installed 2," informational",5
+DC01.velolab.local,Event Log Svc Stopped," informational",4
+DC01.velolab.local,MSI Install," informational",1
+DC01.velolab.local,PowerShell Execution,medium,388
+DC01.velolab.local,Logon (System) - Bootup," informational",5
+DC01.velolab.local,Computer Account Created," informational",3
+DC01.velolab.local,Local User Account Created,low,2
+DC01.velolab.local,Add or Remove Computer from DC,low,3
+DC01.velolab.local,Local User Creation,low,2
+DC01.velolab.local,User Added To Local Admin Grp,high,1
+DC01.velolab.local,User Added To Global Domain Admins Grp,high,1
+DC01.velolab.local,User Added To Global Security Grp,medium,2
+DC01.velolab.local,Group Modification Logging,low,3
+DC01.velolab.local,User Added to Local Administrator Group,medium,1
+DC01.velolab.local,User Added To Non-Admin Global Grp,low,1
+DC01.velolab.local,A Member Was Added to a Security-Enabled Global Group,low,3
+DC01.velolab.local,Logon Failure (User Does Not Exist),low,3
+DC01.velolab.local,Kerberos TGT Requested," informational",61
+DC01.velolab.local,Kerberos Service Ticket Requested," informational",156
+WIN-01,User Logoff Event," informational",655
+WIN-01,Proc Access (Sysmon Alert),high,32
+WIN-01,NTLMv1 Logon Between Client and Server,medium,1
+WIN-01,Elevated System Shell Spawned 2,medium,4
+WIN-01,Scheduled Task Created - Registry 2,low,41
+WIN-01,Change PowerShell Policies to an Insecure Level 2,medium,2
+WIN-01,Scheduled TaskCache Change by Uncommon Program 2,high,33
+WIN-01,Scheduled Task Created - FileCreation,low,10
+WIN-01,MSI Install," informational",10
+WIN-01,Dynamic .NET Compilation Via Csc.EXE - Hunting 2,medium,2
+WIN-01,Network Connection Initiated By PowerShell Process 2,low,4
+WIN-01,Logon (Batch)," informational",648
+WIN-01,Logoff," informational",643
+WIN-01,Windows Spooler Service Suspicious Binary Load," informational",2
+WIN-01,BITS Client BitsProxy DLL Loaded By Uncommon Process,low,4
+WIN-01,Net Conn (Sysmon Alert),medium,22
+WIN-01,Logon (Interactive) *Creds in memory*," informational",12
+WIN-01,Potential Credential Dumping Attempt Via PowerShell,medium,2
+WIN-01,Sysmon File Executable Creation Detected,medium,2
+WIN-01,Dynamic .NET Compilation Via Csc.EXE 2,medium,2
+WIN-01,Event Log Svc Stopped," informational",6
+WIN-01,A Member Was Removed From a Security-Enabled Global Group,low,2
+WIN-01,Executable File Creation," informational",2
+WIN-01,Mimikatz Detection LSASS Access,high,2
+WIN-01,Accessing WinAPI in PowerShell for Credentials Dumping,high,2
+WIN-01,Svc Installed 2," informational",34
+WIN-01,Suspicious Service Path,high,2
+WIN-01,Credential Manager Accessed,low,2
+WIN-01,CurrentVersion Autorun Keys Modification 2,medium,4
+WIN-01,Direct Autorun Keys Modification 2,medium,4
+WIN-01,Potential Persistence Attempt Via Run Keys Using Reg.EXE 2,medium,4
+WIN-01,Admin Logon," informational",656
+WIN-01,Local User Creation,low,4
+WIN-01,A Member Was Added to a Security-Enabled Global Group,low,4
+WIN-01,Sysmon Service State Changed," informational",4
+WIN-01,Sysmon Config Change," informational",6
+WIN-01,DLL Loaded (Sysmon Alert),low,139
+WIN-01,Logoff (User Initiated)," informational",6
+WIN-01,User Added To Local Admin Grp,high,5
+WIN-01,Cmd Stream Redirection 2,medium,2
+WIN-01,Non Interactive PowerShell Process Spawned 2,low,14
+WIN-01,Password Reset By Admin,medium,8
+WIN-01,Computer Uptime/Timezone," informational",6
+WIN-01,Computer Startup," informational",6
+WIN-01,Explicit Logon Attempt," informational",3
+WIN-01,User Added to Local Administrator Group,medium,1
+WIN-01,Computer Startup 2," informational",6
+WIN-01,Event Log Svc Started," informational",6
+WIN-01,Group Modification Logging,low,6
+WIN-01,Local User Account Created,low,4
+WIN-01,Autorun Keys Modification 2,medium,18
+WIN-01,Logon (System) - Bootup," informational",6
+WIN-01,Possible Timestomping,low,2
+WIN-01,Temporary WMI Event Consumer," informational",6
+WIN-01,PwSh Engine Started," informational",26
+WIN-01,Potentially Malicious PwSh,medium,423
+WIN-01,WMI Persistence,medium,6
+WIN-01,Malicious PowerShell Keywords,medium,1
+WIN-01,Permanent WMI Event Consumer," informational",6
+WIN-01,RDP Disconnect," informational",2
+WIN-01,RDP Logoff," informational",6
+WIN-01,RDP Logon," informational",6
+WIN-01,Suspicious Process Discovery With Get-Process,low,1
+WIN-01,Bits Job Created," informational",16
+WIN-01,VMToolsd Suspicious Child Process 2,high,14
+WIN-01,PowerShell Get-Process LSASS in ScriptBlock,high,1
+WIN-01,WinAPI Library Calls Via PowerShell Scripts,medium,1
+WIN-01,WinAPI Function Calls Via PowerShell Scripts,medium,1
+WIN-01,File Deleted," informational",20
+WIN-01,Sysmon Configuration Change,medium,6
+WIN-01,New PowerShell Instance Created," informational",14
+WIN-01,CMD Shell Output Redirect 2,low,2
+WIN-01,PwSh Pipeline Exec," informational",1
+WIN-01,Pipe Created," informational",55
+WIN-01,Renamed Powershell Under Powershell Channel,low,20
+WIN-01,Uncommon PowerShell Hosts,medium,20
+WIN-01.velolab.local,Dynamic .NET Compilation Via Csc.EXE 2,medium,7
+WIN-01.velolab.local,Potential PowerShell Obfuscation Using Alias Cmdlets,low,2
+WIN-01.velolab.local,LSASS Memory Access by Tool With Dump Keyword In Name,high,3
+WIN-01.velolab.local,Potential Credential Dumping Activity Via LSASS,medium,3
+WIN-01.velolab.local,LSASS Memory Dump File Creation,high,1
+WIN-01.velolab.local,LSASS Dump Keyword In CommandLine 2,high,4
+WIN-01.velolab.local,LSASS Process Memory Dump Files,high,1
+WIN-01.velolab.local,LSASS Access From Program In Potentially Suspicious Folder,medium,2
+WIN-01.velolab.local,Potential Execution of Sysinternals Tools 2,low,3
+WIN-01.velolab.local,Potential LSASS Process Dump Via Procdump 2,high,3
+WIN-01.velolab.local,DMP/HDMP File Creation,low,1
+WIN-01.velolab.local,Procdump Execution 2,medium,2
+WIN-01.velolab.local,PowerShell Core DLL Loaded By Non PowerShell Process,medium,1
+WIN-01.velolab.local,Cmd Stream Redirection 2,medium,1
+WIN-01.velolab.local,Service Binary in User Controlled Folder 2,medium,1
+WIN-01.velolab.local,Logon Failure (Wrong Password),low,2
+WIN-01.velolab.local,Logon (Interactive) *Creds in memory*," informational",2
+WIN-01.velolab.local,Credential Manager Enumerated,low,5
+WIN-01.velolab.local,Credential Manager Accessed,low,2
+WIN-01.velolab.local,Logoff (User Initiated)," informational",1
+WIN-01.velolab.local,Process Terminated Via Taskkill 2,low,2
+WIN-01.velolab.local,Task Executed," informational",294
+WIN-01.velolab.local,Task Created 2," informational",4
+WIN-01.velolab.local,Change PowerShell Policies to an Insecure Level 2,medium,4
+WIN-01.velolab.local,Remote Thread Creation Via PowerShell,medium,5
+WIN-01.velolab.local,Cred Dump Tools Dropped Files,high,5
+WIN-01.velolab.local,Usage Of Web Request Commands And Cmdlets 2,medium,2
+WIN-01.velolab.local,Potential Shellcode Injection,medium,5
+WIN-01.velolab.local,PowerShell Web Download 2,medium,2
+WIN-01.velolab.local,Task Updated," informational",597
+WIN-01.velolab.local,Bits Job Created," informational",3
+WIN-01.velolab.local,RDP Logon," informational",1
+WIN-01.velolab.local,Windows Shell/Scripting Application File Write to Suspicious Folder,high,2
+WIN-01.velolab.local,Process Start From Suspicious Folder 2,low,4
+WIN-01.velolab.local,RDP Logoff," informational",1
+WIN-01.velolab.local,PwSh Engine Started," informational",213
+WIN-01.velolab.local,CMD Shell Output Redirect 2,low,6
+WIN-01.velolab.local,Local Accounts Discovery 2,low,30
+WIN-01.velolab.local,Whoami Utility Execution 2,low,30
+WIN-01.velolab.local,Office Macro File Creation,low,8
+WIN-01.velolab.local,Computer Uptime/Timezone," informational",3
+WIN-01.velolab.local,Malicious PowerShell Scripts - FileCreation,high,4
+WIN-01.velolab.local,Potential Binary Or Script Dropper Via PowerShell,medium,193
+WIN-01.velolab.local,HackTool - Powerup Write Hijack DLL,high,62
+WIN-01.velolab.local,Potential Credential Dumping Attempt Via PowerShell,medium,4
+WIN-01.velolab.local,Mimikatz Detection LSASS Access,high,4
+WIN-01.velolab.local,Accessing WinAPI in PowerShell for Credentials Dumping,high,4
+WIN-01.velolab.local,Creation of an Executable by an Executable,low,107
+WIN-01.velolab.local,PowerShell Execution,medium,215
+WIN-01.velolab.local,Dynamic .NET Compilation Via Csc.EXE - Hunting 2,medium,7
+WIN-01.velolab.local,Windows Defender Malware Detection History Deletion," informational",2
+WIN-01.velolab.local,Network Connection Initiated By PowerShell Process 2,low,44
+WIN-01.velolab.local,PowerShell Script Dropped Via PowerShell.EXE,low,149
+WIN-01.velolab.local,Proc Injection (Sysmon Alert),high,9
+WIN-01.velolab.local,Antivirus - Password Dumper Signature,critical,8
+WIN-01.velolab.local,Logoff," informational",5034
+WIN-01.velolab.local,Admin Logon," informational",5042
+WIN-01.velolab.local,Logon (Batch)," informational",5041
+WIN-01.velolab.local,User Logoff Event," informational",5064
+WIN-01.velolab.local,Logon (System) - Bootup," informational",3
+WIN-01.velolab.local,Elevated System Shell Spawned 2,medium,13
+WIN-01.velolab.local,Potential Configuration And Service Reconnaissance Via Reg.EXE 2,medium,1
+WIN-01.velolab.local,Direct Autorun Keys Modification 2,medium,1128
+WIN-01.velolab.local,Permanent WMI Event Consumer," informational",3
+WIN-01.velolab.local,Renamed Powershell Under Powershell Channel,low,194
+WIN-01.velolab.local,Temporary WMI Event Consumer," informational",8
+WIN-01.velolab.local,Windows Defender Real-time Protection Disabled,high,2
+WIN-01.velolab.local,Potential Persistence Attempt Via Run Keys Using Reg.EXE 2,medium,1128
+WIN-01.velolab.local,Suspicious In-Memory Module Execution,low,14
+WIN-01.velolab.local,Potentially Malicious PwSh,medium,494
+WIN-01.velolab.local,CurrentVersion Autorun Keys Modification 2,medium,1128
+WIN-01.velolab.local,WMI Persistence,medium,3
+WIN-01.velolab.local,Sysmon File Executable Creation Detected,medium,296
+WIN-01.velolab.local,MSI Install," informational",1
+WIN-01.velolab.local,Executable File Creation," informational",296
+WIN-01.velolab.local,Possible Timestomping,low,25
+WIN-01.velolab.local,Windows Defender Threat Detection Disabled,high,2
+WIN-01.velolab.local,Antivirus - Web Shell Detection Signature,high,4
+WIN-01.velolab.local,Antivirus - Ransomware Signature,critical,2
+WIN-01.velolab.local,Windows Firewall Settings Have Been Changed,low,5
+WIN-01.velolab.local,Uncommon PowerShell Hosts,medium,203
+WIN-01.velolab.local,New PowerShell Instance Created," informational",205
+WIN-01.velolab.local,VMToolsd Suspicious Child Process 2,high,186
+WIN-01.velolab.local,Non Interactive PowerShell Process Spawned 2,low,200
+WIN-01.velolab.local,File Deleted," informational",288
+WIN-01.velolab.local,Task Deleted 2," informational",4
+WIN-01.velolab.local,Windows Defender Threat Detected,high,272
+WIN-01.velolab.local,Antivirus - Relevant File Paths Alerts Signature,high,54
+WIN-01.velolab.local,Defender Alert (Severe),critical,134
+WIN-01.velolab.local,Antivirus - Hacktool Signature,high,54
+WIN-01.velolab.local,Windows Spooler Service Suspicious Binary Load," informational",3
+WIN-01.velolab.local,Antivirus - Exploitation Framework Signature,critical,10
+WIN-01.velolab.local,Defender Alert (High),high,30
+WIN-01.velolab.local,BITS Client BitsProxy DLL Loaded By Uncommon Process,low,15
+WIN-01.velolab.local,Scheduled Task Created - Registry 2,low,809
+WIN-01.velolab.local,Scheduled TaskCache Change by Uncommon Program 2,high,32
+WIN-01.velolab.local,Scheduled Task Created - FileCreation,low,8
+WIN-01.velolab.local,Net Conn (Sysmon Alert),medium,83
+WIN-01.velolab.local,DLL Loaded (Sysmon Alert),low,1418
+WIN-01.velolab.local,Proc Access (Sysmon Alert),high,2118
+WIN-01.velolab.local,Pipe Created," informational",270
+WIN-01.velolab.local,Autorun Keys Modification 2,medium,2242
+WIN-01.velolab.local,Sysmon Service State Changed," informational",3
+WIN-01.velolab.local,Sysmon Error,low,18
+WIN-01.velolab.local,Event Log Svc Stopped," informational",1
+WIN-01.velolab.local,Suspicious Non PowerShell WSMAN COM Provider,medium,8
+WIN-01.velolab.local,Unexpected Shutdown,low,1
+WIN-01.velolab.local,Svc Installed 2," informational",5
+WIN-01.velolab.local,NTLMv1 Logon Between Client and Server,medium,3
+WIN-01.velolab.local,Computer Startup," informational",3
+WIN-01.velolab.local,Event Log Svc Started," informational",3
+WIN-01.velolab.local,Computer Startup 2," informational",3
+WIN-01.velolab.local,Usage Of Web Request Commands And Cmdlets - ScriptBlock,medium,2
+WIN-01.velolab.local,Powershell File and Directory Discovery,low,3
+WIN-01.velolab.local,Suspicious PowerShell Get Current User,low,2
+WIN-01.velolab.local,Removal of Potential COM Hijacking Registry Keys,medium,4
+WIN-01.velolab.local,Powershell Create Scheduled Task,medium,2
+WIN-01.velolab.local,Potential In-Memory Execution Using Reflection.Assembly,medium,2
+WIN-02,Computer Startup 2," informational",1
+WIN-02,User Added to Local Administrator Group,medium,1
+WIN-02,User Added To Local Admin Grp,high,1
+WIN-02,Explicit Logon Attempt," informational",3
+WIN-02,User Logoff Event," informational",26
+WIN-02,Logoff," informational",26
+WIN-02,Admin Logon," informational",27
+WIN-02,Logon (Batch)," informational",27
+WIN-02,Logon (System) - Bootup," informational",1
+WIN-02,Scheduled TaskCache Change by Uncommon Program 2,high,1
+WIN-02,VMToolsd Suspicious Child Process 2,high,1
+WIN-02,Non Interactive PowerShell Process Spawned 2,low,1
+WIN-02,Scheduled Task Created - Registry 2,low,2
+WIN-02,New PowerShell Instance Created," informational",1
+WIN-02,File Deleted," informational",1
+WIN-02,Net Conn (Sysmon Alert),medium,6
+WIN-02,Windows Spooler Service Suspicious Binary Load," informational",1
+WIN-02,BITS Client BitsProxy DLL Loaded By Uncommon Process,low,2
+WIN-02,Scheduled Task Created - FileCreation,low,1
+WIN-02,DLL Loaded (Sysmon Alert),low,37
+WIN-02,Proc Access (Sysmon Alert),high,3
+WIN-02,Pipe Created," informational",22
+WIN-02,PwSh Engine Started," informational",1
+WIN-02,Renamed Powershell Under Powershell Channel,low,1
+WIN-02,Autorun Keys Modification 2,medium,1
+WIN-02,Uncommon PowerShell Hosts,medium,1
+WIN-02,Sysmon Service State Changed," informational",1
+WIN-02,Sysmon Error,low,2
+WIN-02,Event Log Svc Stopped," informational",1
+WIN-02,Permanent WMI Event Consumer," informational",1
+WIN-02,Temporary WMI Event Consumer," informational",1
+WIN-02,WMI Persistence,medium,1
+WIN-02,NTLMv1 Logon Between Client and Server,medium,1
+WIN-02,Computer Startup," informational",1
+WIN-02,Computer Uptime/Timezone," informational",1
+WIN-02,Event Log Svc Started," informational",1
+WIN-02.velolab.local,Uncommon PowerShell Hosts,medium,7
+WIN-02.velolab.local,Autorun Keys Modification 2,medium,11
+WIN-02.velolab.local,Amsi.DLL Load By Uncommon Process,low,1
+WIN-02.velolab.local,Service Binary in User Controlled Folder 2,medium,1
+WIN-02.velolab.local,Process Terminated Via Taskkill 2,low,1
+WIN-02.velolab.local,Windows Firewall Settings Have Been Changed,low,4
+WIN-02.velolab.local,Process Start From Suspicious Folder 2,low,5
+WIN-02.velolab.local,PowerShell Execution,medium,7
+WIN-02.velolab.local,WMI Persistence,medium,2
+WIN-02.velolab.local,Temporary WMI Event Consumer," informational",6
+WIN-02.velolab.local,Permanent WMI Event Consumer," informational",2
+WIN-02.velolab.local,Potentially Malicious PwSh,medium,37
+WIN-02.velolab.local,Computer Startup 2," informational",2
+WIN-02.velolab.local,Event Log Svc Started," informational",2
+WIN-02.velolab.local,Computer Uptime/Timezone," informational",3
+WIN-02.velolab.local,Computer Startup," informational",2
+WIN-02.velolab.local,NTLMv1 Logon Between Client and Server,medium,1
+WIN-02.velolab.local,Svc Installed 2," informational",4
+WIN-02.velolab.local,Event Log Svc Stopped," informational",1
+WIN-02.velolab.local,Logoff," informational",649
+WIN-02.velolab.local,Renamed Powershell Under Powershell Channel,low,7
+WIN-02.velolab.local,PwSh Engine Started," informational",11
+WIN-02.velolab.local,Task Deleted 2," informational",3
+WIN-02.velolab.local,Windows Defender Malware Detection History Deletion," informational",2
+WIN-02.velolab.local,Bits Job Created," informational",1
+WIN-02.velolab.local,Task Updated," informational",275
+WIN-02.velolab.local,Task Created 2," informational",2
+WIN-02.velolab.local,Task Executed," informational",156
+WIN-02.velolab.local,Admin Logon," informational",649
+WIN-02.velolab.local,User Logoff Event," informational",667
+WIN-02.velolab.local,Logon (Batch)," informational",649
+WIN-02.velolab.local,Proc Injection (Sysmon Alert),high,1
+WIN-02.velolab.local,Logon (System) - Bootup," informational",2
+WIN-02.velolab.local,Elevated System Shell Spawned 2,medium,12
+WIN-02.velolab.local,Suspicious In-Memory Module Execution,low,5
+WIN-02.velolab.local,Sysmon Error,low,18
+WIN-02.velolab.local,Sysmon Service State Changed," informational",2
+WIN-02.velolab.local,Sysmon File Executable Creation Detected,medium,284
+WIN-02.velolab.local,Pipe Created," informational",54
+WIN-02.velolab.local,Proc Access (Sysmon Alert),high,144
+WIN-02.velolab.local,Net Conn (Sysmon Alert),medium,45
+WIN-02.velolab.local,DLL Loaded (Sysmon Alert),low,534
+WIN-02.velolab.local,Scheduled Task Created - FileCreation,low,5
+WIN-02.velolab.local,Scheduled TaskCache Change by Uncommon Program 2,high,35
+WIN-02.velolab.local,Scheduled Task Created - Registry 2,low,365
+WIN-02.velolab.local,Windows Spooler Service Suspicious Binary Load," informational",2
+WIN-02.velolab.local,BITS Client BitsProxy DLL Loaded By Uncommon Process,low,9
+WIN-02.velolab.local,File Deleted," informational",7
+WIN-02.velolab.local,Non Interactive PowerShell Process Spawned 2,low,7
+WIN-02.velolab.local,New PowerShell Instance Created," informational",11
+WIN-02.velolab.local,VMToolsd Suspicious Child Process 2,high,7
+WIN-02.velolab.local,MSI Install," informational",1
+WIN-02.velolab.local,Possible Timestomping,low,24
+WIN-02.velolab.local,Executable File Creation," informational",284
+WIN-6IATEV33ECK,Event Log Svc Started," informational",1
+WIN-6IATEV33ECK,Logon (System) - Bootup," informational",1
+WIN-6IATEV33ECK,Permanent WMI Event Consumer," informational",1
+WIN-6IATEV33ECK,Svc Installed 2," informational",1
+WIN-6IATEV33ECK,User Logoff Event," informational",1
+WIN-6IATEV33ECK,WMI Persistence,medium,1
+WIN-6IATEV33ECK,Event Log Svc Stopped," informational",1
+WIN-6IATEV33ECK,Unauthorized System Time Modification,low,1
+WIN-6IATEV33ECK,Computer Startup 2," informational",1
+WIN-6IATEV33ECK,Computer Startup," informational",1
+WIN-P3BCN7326QF,Svc Installed 2," informational",4
+WIN-P3BCN7326QF,Local User Creation,low,2
+WIN-P3BCN7326QF,Local User Account Created,low,2
+WIN-P3BCN7326QF,Group Modification Logging,low,2
+WIN-P3BCN7326QF,Permanent WMI Event Consumer," informational",2
+WIN-P3BCN7326QF,Computer Startup 2," informational",2
+WIN-P3BCN7326QF,WMI Persistence,medium,2
+WIN-P3BCN7326QF,Logon (System) - Bootup," informational",2
+WIN-P3BCN7326QF,Windows Service Terminated With Error,low,2
+WIN-P3BCN7326QF,Event Log Svc Started," informational",2
+WIN-P3BCN7326QF,Computer Startup," informational",2
+WIN-P3BCN7326QF,A Member Was Added to a Security-Enabled Global Group,low,2
+# luật khoá Run chỉ trên WIN-01:
+{"Computer":"WIN-01","Title":"Autorun Keys Modification 2","N":18}
+{"Computer":"WIN-01","Title":"Potential Persistence Attempt Via Run Keys Using Reg.EXE 2","N":4}
+{"Computer":"WIN-01","Title":"Direct Autorun Keys Modification 2","N":4}
+{"Computer":"WIN-01","Title":"CurrentVersion Autorun Keys Modification 2","N":4}
+{"Computer":"WIN-01.velolab.local","Title":"Autorun Keys Modification 2","N":2242}
+{"Computer":"WIN-01.velolab.local","Title":"CurrentVersion Autorun Keys Modification 2","N":1128}
+{"Computer":"WIN-01.velolab.local","Title":"Potential Persistence Attempt Via Run Keys Using Reg.EXE 2","N":1128}
+{"Computer":"WIN-01.velolab.local","Title":"Direct Autorun Keys Modification 2","N":1128}
+{"Computer":"DC01.velolab.local","Title":"Autorun Keys Modification 2","N":4}
+{"Computer":"WIN-02","Title":"Autorun Keys Modification 2","N":1}
+{"Computer":"WIN-02.velolab.local","Title":"Autorun Keys Modification 2","N":11}
+# Linux — GROUP BY Title:
+
+# === Ghi chú KB7b Linux (kiểm 2026-11-16) ===
+# Linux.Sigma.Triage chạy ĐÚNG trên web01, db01 nhưng 0 phát hiện (không phải lỗi):
+#  - flow FINISHED, total_collected_rows=0, artifacts_with_results=[], không có _Error.
+#  - web01 /var/log có dữ liệu: auth.log 13 "Failed password" + 5 "Accepted" (KB6), audit.log 160KB (KB4).
+#  - Nguyên nhân: bộ luật Sigma Linux của Velociraptor hẹp (Linux Base, ít hơn nhiều so với 4550 luật
+#    Windows); brute-force SSH là luật correlation (đếm số lần sai), mà sigma() của Velociraptor không
+#    làm correlation, nên 13 lần sai không kích luật đơn-sự-kiện nào.
+#  - Đối chứng: Windows.Hayabusa.Rules cùng lúc bắn hàng trăm luật -> bất đối xứng độ phủ Win vs Linux.
+# Đã kiểm thủ công: flow F.DBTE1F49LQ6DO (web01, RuleLevel=All, RuleStatus=All Rules) cũng 0 hàng.

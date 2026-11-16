@@ -1,0 +1,2 @@
+union-select http=302
+# hàng ApacheEvents SQLi sau request = 2 (mong đợi >=1)

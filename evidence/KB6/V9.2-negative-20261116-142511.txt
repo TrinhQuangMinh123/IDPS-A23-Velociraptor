@@ -1,0 +1,4 @@
+uid=1002(velotest2) gid=1002(velotest2) groups=1002(velotest2)
+[22][ssh] host: 10.81.11.130   misc: (null)   login: velotest2   password: veloneg644
+1 of 1 target successfully completed, 1 valid password found
+# hàng SSHBruteforce mang velotest2 = 0 (mong đợi 0)

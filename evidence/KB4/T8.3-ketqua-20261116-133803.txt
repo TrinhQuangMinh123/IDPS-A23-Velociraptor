@@ -1,0 +1,13 @@
+# start=1794811087 (giờ server), T0=1794811087 (giờ Kali), Kali=10.81.11.50, client WEB01=C.f14c074960881283
+# hàng Alert.Discord của WEB01
+Src,Level,What,T0,T1,Tc,T2,T3,HttpStatus,ClientId
+Apache,Upload,10.81.11.50 POST /dvwa/vulnerabilities/upload/ -> 200,,,1794811088,1794811101.8706288,1794811105.1569998,200,C.f14c074960881283
+Apache,WebShellCall,10.81.11.50 GET /dvwa/hackable/uploads/avatar.php?c=id -> 200,,,1794811088,1794811101.871416,1794811108.1009998,200,C.f14c074960881283
+WebShellExec,high,www-data chạy sh -c -- id,,,1794811087,1794811101.8719263,1794811111.0579998,200,C.f14c074960881283
+# hàng ApacheEvents thô (Upload, WebShellCall)
+Tag,SrcIP,Method,Request,Status,Tc
+Upload,10.81.11.50,POST,/dvwa/vulnerabilities/upload/," 200",1794811088
+WebShellCall,10.81.11.50,GET,/dvwa/hackable/uploads/avatar.php?c=id," 200",1794811088
+# hàng WebShellExec thô (auditd)
+User,Exe,CmdLine,Tc
+www-data,/usr/bin/dash,sh -c -- id,1794811087

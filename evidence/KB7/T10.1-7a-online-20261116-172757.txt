@@ -1,0 +1,14 @@
+# === KB7a lúc WIN-02 còn TẮT ===
+# hunt Windows H.DBTDLC4KBLCT8 (2/2 máy online xong) — đọc Scheduled sẽ là 2 nếu WIN-02 chưa nối, 3 nếu đã nối
+{"Scheduled":2,"Finished":2,"Expires":1794832080000000}
+# hunt Linux H.DBTDLC0VIR7OC (2/2 máy xong)
+{"Scheduled":2,"Finished":2,"Expires":1794832080000000}
+# thời gian 'online ngay' (trước khi bật WIN-02):
+## Windows:
+{"Flows":2,"Seconds":0.229799}
+## Linux:
+{"Flows":2,"Seconds":0.153252}
+# hàng YARA mỗi máy — Mong đợi: WIN-01 có marker, DC01 không; WEB01 có web shell, DB01 không:
+## Windows:
+## Linux:
+{"Fqdn":"web01","Hits":6,"Files":["/var/www/html/dvwa/vulnerabilities/exec/source/high.php","/var/www/html/dvwa/vulnerabilities/exec/source/impossible.php","/var/www/html/dvwa/vulnerabilities/exec/source/low.php","/var/www/html/dvwa/vulnerabilities/exec/source/medium.php","/var/www/html/dvwa/vulnerabilities/cryptography/source/download_ecb_attack.php","/var/www/html/dvwa/vulnerabilities/cryptography/source/download_oracle_attack.php"]}

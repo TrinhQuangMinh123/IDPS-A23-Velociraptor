@@ -1,0 +1,1 @@
+marker=C:\Users\Public\svc-cache.dat con_ton_tai=False

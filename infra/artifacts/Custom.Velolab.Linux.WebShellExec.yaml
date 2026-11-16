@@ -10,6 +10,28 @@ parameters:
     default: /(sh|bash|dash|nc|ncat|python3?|perl|mysql|mysqldump|mariadb-dump|curl|wget)$
 sources:
   - query: |
-      SELECT Time, Pid, Ppid, User, Parent, Exe, CmdLine, now() AS Tc
-      FROM Artifact.Linux.Events.ProcessExecutions()
-      WHERE User = WebUser AND Exe =~ SuspiciousExe
+      // Cài luật auditd cho syscall execve (như Linux.Events.ProcessExecutions làm), rồi tự đọc
+      // audit() để lọc đúng uid. Không gọi Artifact.Linux.Events.ProcessExecutions() vì artifact
+      // đó lấy user từ Summary.Actor.Primary = auid, mà tiến trình con của apache có auid "unset"
+      // -> atoi("unset")=0 -> hiểu nhầm là root, nên WHERE User='www-data' không bao giờ khớp
+      // (đo 2026-11-16 trên WEB01: Actor.primary="unset", Actor.secondary="33"). Uid thật nằm ở
+      // Summary.Actor.secondary.
+      LET _ <= SELECT * FROM execve(argv=['/sbin/auditctl', '-a', 'exit,always',
+                 '-F', 'arch=b64', '-S', 'execve', '-k', 'procmon'])
+
+      LET webuid <= SELECT atoi(string=Uid) AS Uid
+        FROM Artifact.Linux.Sys.Users() WHERE User = WebUser
+
+      SELECT timestamp(string=Timestamp) AS Time,
+             atoi(string=Process.PID) AS Pid,
+             atoi(string=Process.PPID) AS Ppid,
+             WebUser AS User,
+             Summary.Actor.secondary AS Uid,
+             Process.Title AS CmdLine,
+             Process.Exe AS Exe,
+             Process.CWD AS CWD,
+             now() AS Tc
+      FROM audit()
+      WHERE 'procmon' in Tags AND Result = 'success'
+        AND atoi(string=Summary.Actor.secondary) = webuid[0].Uid
+        AND Exe =~ SuspiciousExe

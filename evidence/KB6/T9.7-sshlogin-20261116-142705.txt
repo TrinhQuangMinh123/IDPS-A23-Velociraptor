@@ -1,0 +1,20 @@
+# Linux.Syslog.SSHLogin flow F.DBTB0J0R0AOV6, FINISHED
+# GROUP BY IP, Result (các hàng Failed và một hàng Accepted từ IP Kali):
+IP,Result,N
+10.81.11.50,Accepted,3
+10.81.11.50,Failed,11
+# vài hàng thô:
+Time,IP,Result,Method,AttemptedUser
+2026-11-16T07:19:51.465802Z,10.81.11.50,Failed,password,velotest
+2026-11-16T07:19:51.472446Z,10.81.11.50,Failed,password,velotest
+2026-11-16T07:19:51.47259Z,10.81.11.50,Failed,password,velotest
+2026-11-16T07:19:51.480415Z,10.81.11.50,Failed,password,velotest
+2026-11-16T07:19:52.876822Z,10.81.11.50,Accepted,password,velotest
+2026-11-16T07:19:55.034508Z,10.81.11.50,Failed,password,velotest
+2026-11-16T07:19:55.531482Z,10.81.11.50,Failed,password,velotest
+2026-11-16T07:19:55.533149Z,10.81.11.50,Failed,password,velotest
+2026-11-16T07:19:55.533318Z,10.81.11.50,Failed,password,velotest
+2026-11-16T07:19:55.534653Z,10.81.11.50,Failed,password,velotest
+2026-11-16T07:19:56.728671Z,10.81.11.50,Accepted,password,velotest
+2026-11-16T07:19:58.76297Z,10.81.11.50,Failed,password,velotest
+(UNKNOWN) [10.81.11.130] 22 (ssh) : Connection timed out

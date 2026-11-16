@@ -18,6 +18,12 @@ for c in apache2ctl auditctl nft git curl nc php; do
     command -v $c >/dev/null || { echo "[x] thiếu $c sau khi cài"; exit 1; }
 done
 echo "--- which apache2ctl auditctl nft git"; which apache2ctl auditctl nft git
+# WebShellExec (KB4 §4.4) đọc execve qua audit() của Velociraptor, dùng socket netlink audit.
+# auditd daemon chiếm socket unicast đó, nên tắt+mask daemon (giữ gói để có binary auditctl);
+# Velociraptor tự cài luật procmon và đọc audit. Xem design.md §4.4.
+systemctl disable --now auditd >/dev/null 2>&1 || true
+systemctl mask auditd >/dev/null 2>&1 || true
+echo "--- auditd daemon (mong đợi inactive, Velociraptor tự quản audit): $(systemctl is-active auditd 2>&1)"
 php -r 'exit(extension_loaded("mysqli") ? 0 : 1);' || { echo "[x] PHP không có mysqli"; exit 1; }
 echo "--- php $(php -r 'echo PHP_VERSION;') có mysqli, gd: $(php -r 'echo extension_loaded("gd") ? "co" : "khong";')"
 

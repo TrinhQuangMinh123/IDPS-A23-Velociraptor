@@ -1,0 +1,8 @@
+# === KB7a sau khi bật WIN-02 ===
+# đếm lại (Scheduled nay là 3):
+{"Scheduled":3,"Finished":3,"Expires":1794832298000000}
+# hai khoảng thời gian: online ngay (WIN-01, DC01) vs WIN-02 bật muộn —
+# giây = (Flow.active_time - create_time hunt) / 1e6:
+{"Nhom":"online ngay","Flows":2,"Giay_min":0.171646,"Giay_max":0.255335}
+{"Nhom":"WIN-02 (bat muon)","Flows":1,"Giay_min":454.287547,"Giay_max":454.287547}
+# flow của WIN-02 (Mong đợi: có flow nhưng 0 hàng YARA — máy sạch):

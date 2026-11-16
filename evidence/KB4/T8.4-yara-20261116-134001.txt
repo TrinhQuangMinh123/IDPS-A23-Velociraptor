@@ -1,0 +1,8 @@
+# hunt H.DBTAAH7CDQFR2, 2/2 máy xong, ~11s
+# hàng khớp mỗi máy (chỉ WEB01 có avatar.php, DB01 không có)
+# số hàng mỗi máy
+{"Fqdn":"web01","Rows":7}
+# file web shell đã upload về server (flow F.DBTAAH7CDQFR2.H của WEB01)
+client_path,file_size,uploaded_size
+/var/www/html/dvwa/hackable/uploads/avatar.php-9-9,16,16
+/var/www/html/dvwa/hackable/uploads/avatar.php,52,52

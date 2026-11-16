@@ -1,0 +1,3 @@
+login.php http=200
+# số hàng ApacheEvents khớp request login.php thường = 0 (mong đợi 0)
+V8.3: không máy Windows nào online — ghi 'chưa kiểm ở buổi 2', kiểm lại ở buổi 3 (Phase 10)

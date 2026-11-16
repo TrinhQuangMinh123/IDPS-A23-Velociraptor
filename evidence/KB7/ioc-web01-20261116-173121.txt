@@ -1,0 +1,1 @@
+-rw-r--r-- 1 www-data www-data 52 Nov 16 17:31 /var/www/html/dvwa/hackable/uploads/avatar.php

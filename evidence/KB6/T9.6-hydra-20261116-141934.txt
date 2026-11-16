@@ -1,0 +1,8 @@
+[22][ssh] host: 10.81.11.130   misc: (null)   login: velotest   password: velolab571
+1 of 1 target successfully completed, 1 valid password found
+# hàng Discord SSHBruteforce của WEB01 kể từ 1794813578
+Src,Level,What,Tc
+SSHBruteforce,high,velotest từ 10.81.11.50 sau 4 lần sai,
+SSHBruteforce,high,velotest từ 10.81.11.50 sau 9 lần sai,
+# cột thật của Linux.Events.SSHBruteforce (đọc trước khi tin nhánh ssh của 4.6):
+{"Event":{"event":"Accepted","facility":"","ip":"10.81.11.50","logsource":"velolab-base","method":"password","pid":"12989","port":"48220","priority":"","program":"sshd","system.auth.ssh.signature":"","timestamp":"2026-11-16T07:19:52.876822Z","user":"velotest"},"Line":"2026-11-16T07:19:52.876822+00:00 velolab-base sshd[12989]: Accepted password for velotest from 10.81.11.50 port 48220 ssh2","Failures":["2026-11-16T07:19:51.465802+00:00 velolab-base sshd[12987]: Failed password for velotest from 10.81.11.50 port 48202 ssh2","2026-11-16T07:19:51.472446+00:00 velolab-base sshd[12988]: Failed password for velotest from 10.81.11.50 port 48214 ssh2","2026-11-16T07:19:51.472590+00:00 velolab-base sshd[12989]: Failed password for velotest from 10.81.11.50 port 48220 ssh2","2026-11-16T07:19:51.480415+00:00 velolab-base sshd[12990]: Failed password for velotest from 10.81.11.50 port 48228 ssh2"],"ClientId":"C.f14c074960881283","_Writer":"C.f14c074960881283","_Source":"C.f14c074960881283","_ts":1794813694318}

@@ -1,0 +1,26 @@
+# hunt H.DBTAA1MVK6HQ0, 2/2 máy xong, ~12s
+# hàng khớp mỗi máy (chỉ WEB01 có avatar.php, DB01 không có)
+{"Fqdn":"web01","FullPath":null,"Rule":"Velolab_PHP_WebShell","FileName":null}
+{"Fqdn":"web01","FullPath":null,"Rule":"Velolab_PHP_WebShell","FileName":null}
+{"Fqdn":"web01","FullPath":null,"Rule":"Velolab_PHP_WebShell","FileName":null}
+{"Fqdn":"web01","FullPath":null,"Rule":"Velolab_PHP_WebShell","FileName":null}
+{"Fqdn":"web01","FullPath":null,"Rule":"Velolab_PHP_WebShell","FileName":null}
+{"Fqdn":"web01","FullPath":null,"Rule":"Velolab_PHP_WebShell","FileName":null}
+{"Fqdn":"web01","FullPath":null,"Rule":"Velolab_PHP_WebShell","FileName":null}
+# số hàng mỗi máy
+{"Fqdn":"web01","Rows":7}
+# file đã upload trong flow F.DBTAA1MVK6HQ0.H của WEB01
+{"FileName":null,"file_size":16,"uploaded_size":16}
+{"FileName":null,"file_size":52,"uploaded_size":52}
+{"FileName":null,"file_size":9,"uploaded_size":9}
+{"FileName":null,"file_size":353,"uploaded_size":353}
+{"FileName":null,"file_size":9,"uploaded_size":9}
+{"FileName":null,"file_size":359,"uploaded_size":359}
+{"FileName":null,"file_size":11,"uploaded_size":11}
+{"FileName":null,"file_size":741,"uploaded_size":741}
+{"FileName":null,"file_size":11,"uploaded_size":11}
+{"FileName":null,"file_size":1159,"uploaded_size":1159}
+{"FileName":null,"file_size":11,"uploaded_size":11}
+{"FileName":null,"file_size":404,"uploaded_size":404}
+{"FileName":null,"file_size":11,"uploaded_size":11}
+{"FileName":null,"file_size":630,"uploaded_size":630}

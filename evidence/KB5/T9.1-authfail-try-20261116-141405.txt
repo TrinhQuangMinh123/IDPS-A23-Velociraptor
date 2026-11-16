@@ -1,0 +1,4 @@
+ERROR 1045 (28000): Access denied for user 'dvwa'@'10.10.30.10' (using password: YES)
+# hàng MariaDB ở Discord (AuthFail) kể từ 1794813299
+Src,Level,What,Tc
+MariaDB,AuthFail,"		    77 Connect	Access denied for user 'dvwa'@'10.10.30.10' (using password: YES)",1794813299

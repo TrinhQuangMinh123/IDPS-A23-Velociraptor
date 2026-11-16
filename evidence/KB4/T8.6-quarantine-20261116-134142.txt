@@ -1,0 +1,20 @@
+# trước cách ly: curl http://10.81.11.130/dvwa/ = 302
+# Linux.Remediation.Quarantine trên C.f14c074960881283, flow F.DBTABAAIT8656, FINISHED
+{"Time":"2026-11-16T06:41:45Z","Result":"vrr_quarantine_table table removed."}
+{"Time":"2026-11-16T06:41:45Z","Result":"Running [/usr/sbin/nft add table inet vrr_quarantine_table]: , Returned 0 vrr_quarantine_table added."}
+{"Time":"2026-11-16T06:41:45Z","Result":"Running [/usr/sbin/nft add chain inet vrr_quarantine_table inbound_chain { type filter hook input priority 0; policy drop; }]: , Returned 0 Added inbound_chain to vrr_quarantine_table table."}
+{"Time":"2026-11-16T06:41:45Z","Result":"Running [/usr/sbin/nft add rule inet vrr_quarantine_table inbound_chain ip saddr 10.10.99.10 tcp sport { 8000 } ct state established accept]: , Returned 0 Added tcp rule to inbound_chain in vrr_quarantine_table table."}
+{"Time":"2026-11-16T06:41:45Z","Result":"Running [/usr/sbin/nft add rule inet vrr_quarantine_table inbound_chain udp sport domain ct state established accept]: , Returned 0 Added udp rule to inbound_chain in vrr_quarantine_table table."}
+{"Time":"2026-11-16T06:41:45Z","Result":"Running [/usr/sbin/nft add rule inet vrr_quarantine_table inbound_chain ip daddr 127.0.0.53 accept]: , Returned 0 Added localhost rule to inbound_chain in vrr_quarantine_table table."}
+{"Time":"2026-11-16T06:41:45Z","Result":"Running [/usr/sbin/nft add chain inet vrr_quarantine_table outbound_chain { type filter hook output priority 0; policy drop; }]: , Returned 0 Added outbound_chain to vrr_quarantine_table table."}
+{"Time":"2026-11-16T06:41:45Z","Result":"Running [/usr/sbin/nft add rule inet vrr_quarantine_table outbound_chain ip daddr 10.10.99.10 tcp dport { 8000 } ct state established,new accept]: , Returned 0 Added tcp rule to inbound_chain in vrr_quarantine_table table."}
+{"Time":"2026-11-16T06:41:45Z","Result":"Running [/usr/sbin/nft add rule inet vrr_quarantine_table outbound_chain tcp dport { 53 } ct state new,established accept]: , Returned 0 Added tcp rule to outbound_chain in vrr_quarantine_table table."}
+{"Time":"2026-11-16T06:41:45Z","Result":"Running [/usr/sbin/nft add rule inet vrr_quarantine_table outbound_chain udp dport { 53,67,68 } ct state new,established accept]: , Returned 0 Added udp rule to outbound_chain in vrr_quarantine_table table."}
+{"Time":"2026-11-16T06:41:45Z","Result":"Running [/usr/sbin/nft add rule inet vrr_quarantine_table outbound_chain ip saddr 127.0.0.53 accept]: , Returned 0 Added localhost rule to outbound_chain in vrr_quarantine_table table."}
+{"Time":"2026-11-16T06:41:45Z","Result":"Running [/usr/sbin/nft add chain inet vrr_quarantine_table forward_chain { type filter hook forward priority 0; policy drop; }]: , Returned 0 Added forward_chain to vrr_quarantine_table table."}
+{"Time":"2026-11-16T06:41:45Z","Result":"vrr_quarantine_table connection test successful."}
+{"Time":"2026-11-16T06:41:55Z","Result":"vrr_quarantine_table forbidden connection test successful."}
+# trong cách ly: curl = 000000 (000/hết giờ là đúng)
+# WEB01 vẫn online với VR-SRV?
+{"Host":"web01","Ago":-0.8025319576263428}
+# bảng nft cách ly trên WEB01
