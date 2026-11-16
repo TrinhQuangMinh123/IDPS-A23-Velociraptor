@@ -1,0 +1,4 @@
+started
+# ss trên Kali, cổng 4444 (phải có một dòng LISTEN):
+LISTEN 0      10           0.0.0.0:4444      0.0.0.0:*
+LISTEN 0      10              [::]:4444         [::]:*

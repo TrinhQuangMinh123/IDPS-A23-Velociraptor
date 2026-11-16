@@ -156,3 +156,21 @@ wait_guest() {
     done
     die "Chưa đăng nhập được VMware Tools trong $1 sau ${2:-10} phút"
 }
+
+# ---- Kali (C2 giả của KB10) ----
+# IP lấy từ VMware Tools nên không phụ thuộc dải NAT hiện thời (xem tasks.md điểm 30).
+kali_ip() {
+    need_var KALI_VMX_WIN
+    local ip
+    ip=$("$VMRUN" -T ws getGuestIPAddress "$KALI_VMX_WIN" 2>/dev/null | tr -d '\r' | tail -1)
+    [[ "$ip" =~ ^[0-9]+(\.[0-9]+){3}$ ]] \
+        || die "Không đọc được IP Kali qua VMware Tools (bật Kali, hoặc chạy 'ip -4 a' trên Kali rồi truyền IP vào lệnh)"
+    echo "$ip"
+}
+# SSH tới Kali bằng khoá lab (cài một lần: ssh-copy-id -i $LAB_KEY.pub $KALI_USER@<IP Kali>)
+ssh_kali() {
+    need_var KALI_USER
+    ssh -o StrictHostKeyChecking=accept-new -o "UserKnownHostsFile=$BUILD_DIR/known_hosts" \
+        -o ConnectTimeout=10 -o BatchMode=yes -i "$LAB_KEY" \
+        "$KALI_USER@${KALI_IP:-$(kali_ip)}" "$@"
+}

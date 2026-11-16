@@ -1,0 +1,22 @@
+# KB8 (T5.9) offline collector cho FW01 — chạy thật 2026-11-15
+# 1) CreateCollector server flow F.DBSTHTDFL99J6 FINISHED; collector repack binary musl v0.77.3
+#    sha256 collector = 2b4fdb216d0ace4ff54ce32edcf5ac0f8f505d623045134cce9b3d581ce5cf2f (khớp vr-srv/WSL/FW01)
+# 2) chạy trên FW01: Collected 26 rows Linux.Sys.Users, 190 rows Linux.Sys.Pslist
+#    ZIP Collection-fw01-2026-11-15T16_09_23Z.zip, container hash 9147686b28896ed75110927d393259ab72547099ae19bc93515eb96a68dd5e80 (khớp sha256 ZIP)
+# 3) ImportCollection -> ClientId C.a6bd4d56_80d5_92d5_33ff_5937e9fb944e, FlowId F.DBSTICSQ0UJTU, TotalRows 216, Artifacts [Linux.Sys.Users, Linux.Sys.Pslist]
+
+## client ảo (đọc như flow thường)
+{"client_id":"C.a6bd4d56_80d5_92d5_33ff_5937e9fb944e","Host":"fw01","last_seen_at":1794759014758861}
+## Linux.Sys.Users (3 đầu / 26)
+{"User":"root","Uid":"0","Gid":"0","Shell":"/bin/bash"}
+{"User":"daemon","Uid":"1","Gid":"1","Shell":"/usr/sbin/nologin"}
+{"User":"bin","Uid":"2","Gid":"2","Shell":"/usr/sbin/nologin"}
+## Linux.Sys.Pslist: đếm
+{"N":190}
+## vài tiến trình hạ tầng FW01
+{"Pid":"1","Name":"systemd","Username":"root"}
+{"Pid":"1105","Name":"systemd","Username":"velo"}
+{"Pid":"1615","Name":"chronyd","Username":"_chrony"}
+{"Pid":"1616","Name":"chronyd","Username":"_chrony"}
+{"Pid":"2307","Name":"systemd-networkd","Username":"systemd-network"}
+{"Pid":"405","Name":"systemd-journald","Username":"root"}

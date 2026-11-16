@@ -1,0 +1,20 @@
+# start=1794753194, Lượt 1 (Defender bật đầy đủ). Dump dự kiến: C:\Velolab\lab\lsass_dump.dmp
+# hàng Hayabusa khớp '(?i)lsass|procdump|credential|memory dump' (gồm cả cảnh báo AV của chính Defender)
+Src,Level,What,T1,T2,T3,HttpStatus
+Hayabusa,high,PowerShell Get-Process LSASS in ScriptBlock,1794753155,1794753662.292505,1794753683.605,200
+# mọi tên luật Hayabusa khác của WIN-01 trong cùng khung giờ (mức nhiễu của kênh)
+What,Level,N
+Proc Access (Sysmon Alert),high,1
+VMToolsd Suspicious Child Process 2,high,8
+Potentially Malicious PwSh,medium,104
+Proc Injection (Sysmon Alert),high,4
+Remote Thread Creation Via PowerShell,medium,4
+Uncommon PowerShell Hosts,medium,3
+Defender Alert (High),high,8
+Antivirus - Hacktool Signature,high,8
+Antivirus - Password Dumper Signature,critical,8
+Windows Defender Threat Detected,high,24
+Malicious PowerShell Keywords,medium,1
+PowerShell Get-Process LSASS in ScriptBlock,high,1
+WinAPI Library Calls Via PowerShell Scripts,medium,1
+WinAPI Function Calls Via PowerShell Scripts,medium,1

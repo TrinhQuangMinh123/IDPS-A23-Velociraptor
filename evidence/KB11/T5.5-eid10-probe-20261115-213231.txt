@@ -1,0 +1,12 @@
+T0_probe=2026-11-15T14:32:36.1893134Z lsass_pid=664
+OpenProcess(lsass, 0x1010) -> handle 2504 (0 = that bai)
+--- EID 10 toi lsass sau phep mo handle (TimeCreated > T0_probe moi la do phep nay sinh ra)
+SO EID 10 lsass moi: 1
+
+
+TimeCreated : 11/15/2026 9:32:36 PM
+Src         : SourceImage: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Granted     : GrantedAccess: 0x1010
+
+
+

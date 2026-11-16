@@ -1,0 +1,15 @@
+--- truoc
+
+
+Name            : Windows(R), ServerStandardEval edition
+LicenseStatus   : 2
+GracePeriodPhut : 14399
+ConLai_ngay     : 10
+
+
+
+
+License Status: Initial grace period
+Time remaining: 14399 minute(s) (10 day(s))
+
+

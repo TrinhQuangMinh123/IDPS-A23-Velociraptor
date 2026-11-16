@@ -1,0 +1,55 @@
+--- Get-MpThreat (ten moi de doa Defender gan)
+
+
+ThreatName : Backdoor:ASP/Ace.T
+SeverityID : 5
+Time       : 
+Action     : 
+
+ThreatName : HackTool:JS/Jsprat
+SeverityID : 4
+Time       : 
+Action     : 
+
+ThreatName : Exploit:O97M/DDEDownloader.B
+SeverityID : 5
+Time       : 
+Action     : 
+
+ThreatName : Trojan:PowerShell/Powersploit.M
+SeverityID : 5
+Time       : 
+Action     : 
+
+ThreatName : Trojan:Win32/Skeeyah!MTB
+SeverityID : 5
+Time       : 
+Action     : 
+
+
+
+--- Get-MpThreatDetection 2 gio qua
+
+
+InitialDetectionTime : 11/15/2026 9:23:53 PM
+ThreatID             : 2147786200
+ActionSuccess        : True
+Resources            : {CmdLine:_C:\AtomicRedTeam\ExternalPayloads\procdump.exe -accepteula -ma lsass.exe C:\Velolab\lab\lsass_dump.dmp}
+
+InitialDetectionTime : 11/15/2026 9:18:11 PM
+ThreatID             : 2147786200
+ActionSuccess        : True
+Resources            : {CmdLine:_C:\Windows\System32\cmd.exe /c C:\AtomicRedTeam\atomics\..\ExternalPayloads\procdump.exe -accepteula -ma lsass.exe C:\Velolab\lab\lsass_dump.dmp}
+
+InitialDetectionTime : 11/15/2026 9:33:18 PM
+ThreatID             : 2147786200
+ActionSuccess        : True
+Resources            : {CmdLine:_C:\Windows\System32\cmd.exe /c C:\AtomicRedTeam\atomics\..\ExternalPayloads\procdump.exe -accepteula -ma lsass.exe C:\Velolab\lab\lsass_dump.dmp}
+
+InitialDetectionTime : 11/15/2026 9:23:32 PM
+ThreatID             : 2147786200
+ActionSuccess        : True
+Resources            : {CmdLine:_C:\AtomicRedTeam\ExternalPayloads\procdump.exe -accepteula -ma lsass.exe C:\Velolab\lab\lsass_dump.dmp}
+
+
+

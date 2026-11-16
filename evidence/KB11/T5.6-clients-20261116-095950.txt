@@ -1,0 +1,3 @@
+{"client_id":"C.42bd927de557bb23","Host":"WIN-02","Online":true}
+{"client_id":"C.a972c721368ade36","Host":"WIN-01","Online":true}
+{"client_id":"C.ab49c6d41ffde63d","Host":"DC01","Online":true}

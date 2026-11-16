@@ -1,0 +1,2 @@
+BehaviorMonitorEnabled = True (mong doi False)
+RealTimeProtectionEnabled = True (van True)

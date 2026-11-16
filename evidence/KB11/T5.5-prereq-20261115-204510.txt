@@ -1,0 +1,48 @@
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+
+GetPrereq's for: 
+T1003.001-1 Dump LSASS.exe Memory using ProcDump
+
+Attempting to satisfy prereq: 
+ProcDump tool from Sysinternals must exist on disk at specified location (C:\AtomicRedTeam\atomics\..\ExternalPayloads\procdump.exe)
+
+Invoke-WebRequest : The remote name could not be resolved: 'download.sysinternals.com'
+At line:3 char:1
++ Invoke-WebRequest "https://download.sysinternals.com/files/Procdump.z ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-WebRequest], WebExc 
+   eption
+    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeWebRequestCommand
+ 
+Expand-Archive : The path 'C:\AtomicRedTeam\atomics\..\ExternalPayloads\Procdump.zip' either does not exist or is not 
+a valid file system path.
+At line:4 char:1
++ Expand-Archive "C:\AtomicRedTeam\atomics\..\ExternalPayloads\Procdump ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\AtomicRedTea...ds\Procdump.zip:String) [Expand-Archive], InvalidOpe 
+   rationException
+    + FullyQualifiedErrorId : ArchiveCmdletPathNotFound,Expand-Archive
+ 
+Copy-Item : Cannot find path 'C:\AtomicRedTeam\ExternalPayloads\Procdump\Procdump.exe' because it does not exist.
+At line:6 char:1
++ Copy-Item "C:\AtomicRedTeam\atomics\..\ExternalPayloads\Procdump\Proc ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\AtomicRedTea...mp\Procdump.exe:String) [Copy-Item], ItemNotFoundExce 
+   ption
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.CopyItemCommand
+Failed to meet prereq: ProcDump tool from Sysinternals must exist on disk at specified location (C:\AtomicRedTeam\atomics\..\ExternalPayloads\procdump.exe)
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+
+CheckPrereq's for: 
+T1003.001-1 Dump LSASS.exe Memory using ProcDump
+
+Prerequisites not met: T1003.001-1 Dump LSASS.exe Memory using ProcDump
+	[*] ProcDump tool from Sysinternals must exist on disk at specified location (C:\AtomicRedTeam\atomics\..\ExternalPayloads\procdump.exe)
+
+
+Try installing prereq's with the 
+-GetPrereqs
+ switch
+KHONG co procdump.exe
+--- ExclusionPath
+C:\AtomicRedTeam

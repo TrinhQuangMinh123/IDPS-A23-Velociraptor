@@ -1,0 +1,23 @@
+--- so su kien EID 10 trong 1000 su kien Sysmon gan nhat: 612
+--- 5 su kien EID 10 co chu lsass
+
+
+TimeCreated : 11/16/2026 10:00:05 AM
+Msg         : SourceImage: C:\Users\ADMINI~1\AppData\Local\Temp\PDMB82A.tmp\ProcDump64.exe GrantedAccess: 0x1FFFFF
+
+TimeCreated : 11/16/2026 10:00:05 AM
+Msg         : SourceImage: C:\Users\ADMINI~1\AppData\Local\Temp\PDMB82A.tmp\ProcDump64.exe GrantedAccess: 0x1FFFFF
+
+TimeCreated : 11/16/2026 10:00:05 AM
+Msg         : SourceImage: C:\AtomicRedTeam\ExternalPayloads\procdump.exe GrantedAccess: 0x1FFFFF
+
+
+
+--- 5 su kien EID 11 (tao file) co chu dmp
+
+
+TimeCreated : 11/16/2026 10:00:05 AM
+Msg         : Image: C:\Users\ADMINI~1\AppData\Local\Temp\PDMB82A.tmp\ProcDump64.exe TargetFilename: C:\Velolab\lab\lsass_dump.dmp
+
+
+

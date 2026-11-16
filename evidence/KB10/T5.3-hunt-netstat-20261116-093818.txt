@@ -1,0 +1,5 @@
+# hunt H.DBT6P7C2PH5HM
+{"Flows":2,"Seconds":43.811358}
+# hàng có địa chỉ xa là Kali (10.81.11.50)
+# tổng số hàng mỗi máy
+# số hàng tới Kali mỗi máy (WIN-02 là máy sạch, phải không có dòng nào)

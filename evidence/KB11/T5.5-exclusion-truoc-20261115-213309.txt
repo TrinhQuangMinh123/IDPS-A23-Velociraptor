@@ -1,0 +1,2 @@
+--- ExclusionPath
+C:\AtomicRedTeam

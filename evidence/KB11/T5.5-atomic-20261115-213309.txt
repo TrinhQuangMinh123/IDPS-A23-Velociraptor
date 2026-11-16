@@ -1,0 +1,16 @@
+Guest program exited with non-zero exit code: 1
+T0=1794753197.413
+output_file=C:\Velolab\lab\lsass_dump.dmp
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+
+Executing test: 
+T1003.001-1 Dump LSASS.exe Memory using ProcDump
+
+LOI: Invoke-Process : Exception calling "Start" with "0" argument(s): "Access is denied"
+At C:\AtomicRedTeam\invoke-atomicredteam\Private\Invoke-ExecuteCommand.ps1:72 char:24
++ ...      $res = Invoke-Process -filename $execExe -Arguments $arguments - ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Invoke-Process], MethodInvocationException
+    + FullyQualifiedErrorId : Win32Exception,Invoke-Process
+ 
+

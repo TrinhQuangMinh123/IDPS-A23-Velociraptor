@@ -1,0 +1,22 @@
+Guest program exited with non-zero exit code: -1073425662
+--- truoc
+Get-CimInstance : The security processor reported that the trusted data store was rearmed. 
+At C:\Velolab\run\win_rearm.ps1:8 char:5
++     Get-CimInstance SoftwareLicensingProduct -Filter "PartialProductK ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Get-CimInstance], CimException
+    + FullyQualifiedErrorId : HRESULT 0xc004d302,Microsoft.Management.Infrastructure.CimCmdlets.GetCimInstanceCommand
+ 
+--- slmgr /rearm
+Error: 0xC004D302 On a computer running Microsoft Windows non-core edition, run 'slui.exe 0x2a 0xC004D302' to display the error text.
+
+--- so lan rearm con lai (RemainingWindowsRearmCount)
+4294967295
+--- sau (chi doi han sau khi khoi dong lai)
+Get-CimInstance : The security processor reported that the trusted data store was rearmed. 
+At C:\Velolab\run\win_rearm.ps1:8 char:5
++     Get-CimInstance SoftwareLicensingProduct -Filter "PartialProductK ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Get-CimInstance], CimException
+    + FullyQualifiedErrorId : HRESULT 0xc004d302,Microsoft.Management.Infrastructure.CimCmdlets.GetCimInstanceCommand
+ 

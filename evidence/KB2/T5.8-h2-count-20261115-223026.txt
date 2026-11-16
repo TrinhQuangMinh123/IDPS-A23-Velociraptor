@@ -1,0 +1,27 @@
+# T5.8 (YC5, trục H2 của KB9): sự kiện trên client so với hàng tới server
+# khung giờ: start=1794740294 end=1794741194 (giây, đồng hồ server)
+# 1) Sysmon EID 13 trong file EVTX của WIN-01 trong khung giờ
+{"_SessionId":"F.DBST04RMEM5J0","EID13":26}
+# 2) tổng sự kiện Sysmon mọi EID trong khung giờ, tách theo EID
+{"_SessionId":"F.DBST06BCFV10G","EID":13,"N":26}
+{"_SessionId":"F.DBST06BCFV10G","EID":1,"N":6}
+{"_SessionId":"F.DBST06BCFV10G","EID":10,"N":5}
+{"_SessionId":"F.DBST06BCFV10G","EID":7,"N":5}
+{"_SessionId":"F.DBST06BCFV10G","EID":11,"N":5}
+{"_SessionId":"F.DBST06BCFV10G","EID":22,"N":3}
+{"_SessionId":"F.DBST06BCFV10G","EID":17,"N":1}
+{"_SessionId":"F.DBST06BCFV10G","EID":26,"N":1}
+# 3) hàng Windows.Hayabusa.Monitoring tới server, lọc theo Timestamp của SỰ KIỆN
+#    (không lọc bằng _ts: đổi event table là có đợt phát lại, tasks.md điểm 40a)
+{"Rows":66,"FirstEvent":1794740297,"LastEvent":1794740298}
+# 4) tên luật của các hàng đó
+{"Title":"Potentially Malicious PwSh","Level":"medium","N":44}
+{"Title":"Proc Access (Sysmon Alert)","Level":"high","N":10}
+{"Title":"VMToolsd Suspicious Child Process 2","Level":"high","N":2}
+{"Title":"CurrentVersion Autorun Keys Modification 2","Level":"medium","N":2}
+{"Title":"Direct Autorun Keys Modification 2","Level":"medium","N":2}
+{"Title":"Potential Persistence Attempt Via Run Keys Using Reg.EXE 2","Level":"medium","N":2}
+{"Title":"Uncommon PowerShell Hosts","Level":"medium","N":1}
+{"Title":"Powershell Create Scheduled Task","Level":"medium","N":1}
+{"Title":"Usage Of Web Request Commands And Cmdlets - ScriptBlock","Level":"medium","N":1}
+{"Title":"Potential In-Memory Execution Using Reflection.Assembly","Level":"medium","N":1}

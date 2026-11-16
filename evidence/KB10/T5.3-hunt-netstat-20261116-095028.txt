@@ -1,0 +1,10 @@
+# hunt H.DBT6UTRHU8G28
+{"Flows":3,"Seconds":43.297998}
+# hàng có địa chỉ xa là Kali (10.81.11.50)
+{"Fqdn":"WIN-01.velolab.local","Pid":1604,"Name":"powershell.exe","Username":"WIN-01\\Administrator","Laddr":"10.10.10.11","Lport":65327,"Raddr":"10.81.11.50","Rport":443,"Status":"CLOSE_WAIT","CommandLine":"\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File C:\\Velolab\\run\\kb10_hold.ps1 "}
+# tổng số hàng mỗi máy
+{"Fqdn":"WIN-01.velolab.local","Rows":44}
+{"Fqdn":"DC01.velolab.local","Rows":5098}
+{"Fqdn":"WIN-02.velolab.local","Rows":45}
+# số hàng tới Kali mỗi máy (WIN-02 là máy sạch, phải không có dòng nào)
+{"Fqdn":"WIN-01.velolab.local","ToKali":1}

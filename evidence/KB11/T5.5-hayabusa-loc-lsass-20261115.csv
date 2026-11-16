@@ -1,0 +1,7 @@
+# KB11 Lượt 1 (Defender BẬT, start=1794753194): hàng Hayabusa về LSASS/credential + chữ ký AV, tới server
+# Proc Access = EID 10 (truy cập tiến trình); Antivirus - * = Hayabusa đọc lại chính phát hiện của Defender
+Src,Level,What,T1,T2,T3,HttpStatus
+Hayabusa,critical,Antivirus - Password Dumper Signature,1794752633,1794753515.2496083,1794753536.468,200
+Hayabusa,high,Proc Access (Sysmon Alert),1794753166,1794753746.316926,1794753767.585,200
+Hayabusa,high,Antivirus - Hacktool Signature,1794752633,1794753506.2465918,1794753527.7299998,200
+Hayabusa,high,PowerShell Get-Process LSASS in ScriptBlock,1794753155,1794753662.292505,1794753683.605,200

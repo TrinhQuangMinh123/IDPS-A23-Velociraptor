@@ -20,6 +20,12 @@ sources:
                  TargetObject AS What, T0, T1, Tc, now(ns=TRUE) / 1000000000 AS T2
           FROM watch_monitoring(artifact='Custom.Velolab.Windows.ProbeEvents')
         },
+        outbound={
+          SELECT 'Outbound' AS Src, ClientId, 'high' AS Level,
+                 format(format='%v -> %v:%v (user %v)', args=[Image, DstIP, DstPort, User]) AS What,
+                 NULL AS T0, timestamp(string=UtcTime).Unix AS T1, Tc, now(ns=TRUE) / 1000000000 AS T2
+          FROM watch_monitoring(artifact='Custom.Velolab.Windows.OutboundToC2')
+        },
         web={
           SELECT 'Apache' AS Src, ClientId, Tag AS Level,
                  format(format='%v %v %v -> %v', args=[SrcIP, Method, Request, Status]) AS What,

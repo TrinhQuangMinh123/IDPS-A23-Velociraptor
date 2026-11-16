@@ -1,0 +1,61 @@
+started
+# ss trên Kali, cổng 443 (phải có một dòng LISTEN):
+LISTEN 0      10           0.0.0.0:443       0.0.0.0:*
+LISTEN 0      10              [::]:443          [::]:*
+# trước: kết nối tới 10.81.11.50:443 và PID 1604
+
+
+ComputerName     : 10.81.11.50
+RemotePort       : 443
+TcpTestSucceeded : True
+
+
+
+
+LocalAddress LocalPort RemoteAddress RemotePort     State OwningProcess Proc      
+------------ --------- ------------- ----------     ----- ------------- ----      
+10.10.10.11      65327 10.81.11.50          443 CloseWait          1604 powershell
+
+
+# Generic.Client.VQL, flow F.DBT6VHNHAHT78, FINISHED
+{"_SessionId":"F.DBT6VHNHAHT78","Stdin":"","Stdout":"SUCCESS: The process with PID 4200 (child process of PID 1604) has been terminated.\r\nSUCCESS: The process with PID 1604 (child process of PID 2684) has been terminated.\r\n","Stderr":"","ReturnCode":0,"Complete":true}
+# sau taskkill: Get-Process -Id 1604 và kết nối tới Kali
+PID 1604: khong tim thay (tien trinh da dung)
+--- ket noi TCP toi 10.81.11.50
+khong con ket noi nao toi 10.81.11.50
+# Windows.Remediation.Quarantine, flow F.DBT6VKASAKH9S, FINISHED
+{"Time":"2026-11-16T02:51:59Z","Result":"VelociraptorQuarantine IPsec policy removed."}
+{"Time":"2026-11-16T02:51:59Z","Result":"VelociraptorQuarantine IPsec policy created."}
+{"Time":"2026-11-16T02:52:00Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine PermitFilterList srcaddr=me srcport=0 dstaddr=10.10.99.10 dstport=8000 protocol=tcp mirrored=yes description=VelociraptorFrontEnd"}
+{"Time":"2026-11-16T02:52:00Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine PermitFilterList srcaddr=me srcport=0 dstaddr=any dstport=53 protocol=udp mirrored=yes description=DNS"}
+{"Time":"2026-11-16T02:52:00Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine PermitFilterList srcaddr=me srcport=0 dstaddr=any dstport=53 protocol=tcp mirrored=yes description=DNS TCP"}
+{"Time":"2026-11-16T02:52:00Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine PermitFilterList srcaddr=me srcport=68 dstaddr=any dstport=67 protocol=udp mirrored=yes description=DHCP"}
+{"Time":"2026-11-16T02:52:00Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine BlockFilterList srcaddr=any dstaddr=any mirrored=yes description=All other traffic"}
+{"Time":"2026-11-16T02:52:00Z","Result":"FilterAction added: netsh ipsec static add filteraction name=VelociraptorQuarantine PermitAction action=Permit"}
+{"Time":"2026-11-16T02:52:00Z","Result":"FilterAction added: netsh ipsec static add filteraction name=VelociraptorQuarantine BlockAction action=Block"}
+{"Time":"2026-11-16T02:52:00Z","Result":"Rule added: netsh ipsec static add rule name=VelociraptorQuarantine PermitRule policy=VelociraptorQuarantine filterlist=VelociraptorQuarantine PermitFilterList filteraction=VelociraptorQuarantine PermitAction"}
+{"Time":"2026-11-16T02:52:00Z","Result":"Rule added: netsh ipsec static add rule name=VelociraptorQuarantine BlockRule policy=VelociraptorQuarantine filterlist=VelociraptorQuarantine BlockFilterList filteraction=VelociraptorQuarantine BlockAction"}
+{"Time":"2026-11-16T02:52:01Z","Result":"VelociraptorQuarantine IPsec policy applied."}
+{"Time":"2026-11-16T02:52:01Z","Result":"VelociraptorQuarantine connection test successful."}
+# trong cách ly: 10.81.11.50:443
+
+
+ComputerName     : 10.81.11.50
+RemotePort       : 443
+TcpTestSucceeded : False
+
+
+
+# WIN-01 vẫn nối VR-SRV (Ago: giây từ lần thấy cuối)
+{"Host":"WIN-01","Ago":-0.7327771186828613}
+# Windows.Remediation.Quarantine, flow F.DBT70H8H27DTK, FINISHED
+{"Time":"2026-11-16T02:53:55Z","Result":"VelociraptorQuarantine IPsec policy removed."}
+# sau khi gỡ: 10.81.11.50:443
+
+
+ComputerName     : 10.81.11.50
+RemotePort       : 443
+TcpTestSucceeded : True
+
+
+

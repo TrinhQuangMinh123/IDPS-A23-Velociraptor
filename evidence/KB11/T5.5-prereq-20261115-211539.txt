@@ -1,0 +1,22 @@
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+
+GetPrereq's for: 
+T1003.001-1 Dump LSASS.exe Memory using ProcDump
+
+Attempting to satisfy prereq: 
+ProcDump tool from Sysinternals must exist on disk at specified location (C:\AtomicRedTeam\atomics\..\ExternalPayloads\procdump.exe)
+
+Prereq successfully met: 
+ProcDump tool from Sysinternals must exist on disk at specified location (C:\AtomicRedTeam\atomics\..\ExternalPayloads\procdump.exe)
+
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+
+CheckPrereq's for: 
+T1003.001-1 Dump LSASS.exe Memory using ProcDump
+
+Prerequisites met: 
+T1003.001-1 Dump LSASS.exe Memory using ProcDump
+
+procdump.exe: 1374520 byte
+--- ExclusionPath
+C:\AtomicRedTeam

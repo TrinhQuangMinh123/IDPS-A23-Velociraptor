@@ -1,0 +1,2 @@
+# Generic.System.Pstree, flow F.DBT6SFBD8F4GI, FINISHED
+{"Pid":"4612","Ppid":"4376","Name":"powershell.exe","Username":"WIN-01\\Administrator","Exe":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe","CommandLine":"\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File C:\\Velolab\\run\\kb10_hold.ps1 ","StartTime":"2026-11-16T02:36:52.6678113Z","EndTime":"0001-01-01T00:00:00Z","CallChain":"powershell.exe","PSTree":null}

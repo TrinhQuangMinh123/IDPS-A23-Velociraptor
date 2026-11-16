@@ -1,0 +1,5 @@
+T0=1794756238.334
+dich=10.81.11.50:4444
+connected=False (het 6s khong bat tay duoc -> FW01 chan hoac khong ai nghe)
+--- ket noi TCP toi dich ngay sau knock
+khong co ket noi TCP nao toi 10.81.11.50

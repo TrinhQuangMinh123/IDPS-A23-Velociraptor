@@ -1,0 +1,3 @@
+{"Label":"Windows-User","Specs":[{"artifact":"Custom.Velolab.Windows.ProbeEvents","parameters":{"env":[{"key":"Mode","value":"EVTX"},{"key":"EVTX_FREQUENCY","value":"15"},{"key":"NameRegex","value":"VelolabProbe_"}]}},{"artifact":"Windows.Hayabusa.Monitoring","parameters":{"env":[{"key":"RuleLevel","value":"Critical, High, and Medium"},{"key":"RuleStatus","value":"Stable and Test"}]}},{"artifact":"Custom.Velolab.Windows.OutboundToC2","parameters":{"env":[{"key":"SuspectIPs","value":"IP,Note\n10.81.11.50,C2 lab KB10\n"}]}},{"artifact":"Windows.Events.ProcessCreation","parameters":{}}]}
+[1;34m[*][0m Xả hàng đợi Alert.Discord (rm_server_monitoring rồi add_server_monitoring)
+{"A":["Server.Monitor.Health","Server.Monitoring.RSSFeeds","Custom.Velolab.Alert.Discord"]}

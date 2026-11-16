@@ -1,0 +1,3 @@
+file=C:\Velolab\lab\lsass_dump.dmp
+ton tai=True kich thuoc=60404595 byte ghi luc=2026-11-16T03:00:05.9939534Z
+4 byte dau=MDMP (77,68,77,80)

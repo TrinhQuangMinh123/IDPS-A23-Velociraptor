@@ -1,0 +1,17 @@
+# start=1794796611 (giờ server), Kali=10.81.11.50, cổng=443
+# hàng Outbound (Sysmon EID 3) ở Custom.Velolab.Alert.Discord
+Src,Level,What,T1,Tc,T2,T3,HttpStatus
+Outbound,high,C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -> 10.81.11.50:443 (user WIN-01\Administrator),,1794796617,1794796647.0062685,1794796665.944,200
+# log ncat trên Kali (cổng 443)
+Ncat: Version 7.991 ( https://nmap.org/ncat )
+Ncat: Listening on [::]:443
+Ncat: Listening on 0.0.0.0:443
+Ncat: Connection from 10.81.11.130:65318.
+# log drop của FW01 tới 10.81.11.50:443 (theo giờ UTC)
+# kết nối TCP còn mở trên WIN-01 tới 10.81.11.50
+
+LocalAddress LocalPort RemoteAddress RemotePort     State OwningProcess Proc      
+------------ --------- ------------- ----------     ----- ------------- ----      
+10.10.10.11      65318 10.81.11.50          443 CloseWait          4612 powershell
+
+

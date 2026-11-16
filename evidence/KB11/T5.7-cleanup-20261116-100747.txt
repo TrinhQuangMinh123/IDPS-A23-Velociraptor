@@ -1,0 +1,16 @@
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+
+Executing cleanup for test: 
+T1003.001-1 Dump LSASS.exe Memory using ProcDump
+
+Done executing cleanup for test: 
+T1003.001-1 Dump LSASS.exe Memory using ProcDump
+
+file=C:\Velolab\lab\lsass_dump.dmp
+ton tai=False
+--- ExclusionPath
+C:\AtomicRedTeam
+BehaviorMonitorEnabled = True (mong doi True)
+RealTimeProtectionEnabled = True
+file=C:\Velolab\lab\lsass_dump.dmp
+ton tai=False

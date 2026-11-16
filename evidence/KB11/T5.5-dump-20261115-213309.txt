@@ -1,0 +1,2 @@
+file=C:\Velolab\lab\lsass_dump.dmp
+ton tai=False

@@ -1,0 +1,13 @@
+# start=1794756235 (giờ server), Kali=10.81.11.50, cổng=4444
+# hàng Outbound (Sysmon EID 3) ở Custom.Velolab.Alert.Discord
+# log ncat trên Kali (cổng 4444)
+Ncat: Version 7.991 ( https://nmap.org/ncat )
+Ncat: Listening on [::]:4444
+Ncat: Listening on 0.0.0.0:4444
+# log drop của FW01 tới 10.81.11.50:4444 (theo giờ UTC)
+Nov 15 22:23:58 fw01 kernel: VELOLAB-FWD-DROP: IN=ens34 OUT=ens32 MAC=00:0c:29:fb:94:58:00:50:56:2a:32:02:08:00 SRC=10.10.10.11 DST=10.81.11.50 LEN=52 TOS=0x00 PREC=0x00 TTL=127 ID=49978 DF PROTO=TCP SPT=65231 DPT=4444 WINDOW=64240 RES=0x00 SYN URGP=0 
+Nov 15 22:23:59 fw01 kernel: VELOLAB-FWD-DROP: IN=ens34 OUT=ens32 MAC=00:0c:29:fb:94:58:00:50:56:2a:32:02:08:00 SRC=10.10.10.11 DST=10.81.11.50 LEN=52 TOS=0x00 PREC=0x00 TTL=127 ID=49979 DF PROTO=TCP SPT=65231 DPT=4444 WINDOW=64240 RES=0x00 SYN URGP=0 
+Nov 15 22:24:01 fw01 kernel: VELOLAB-FWD-DROP: IN=ens34 OUT=ens32 MAC=00:0c:29:fb:94:58:00:50:56:2a:32:02:08:00 SRC=10.10.10.11 DST=10.81.11.50 LEN=52 TOS=0x00 PREC=0x00 TTL=127 ID=49980 DF PROTO=TCP SPT=65231 DPT=4444 WINDOW=64240 RES=0x00 SYN URGP=0 
+# kết nối TCP còn mở trên WIN-01 tới 10.81.11.50
+khong co ket noi TCP nao toi 10.81.11.50
+# ss trên Kali sau khi tắt, cổng 4444 (không còn dòng LISTEN là đúng):
