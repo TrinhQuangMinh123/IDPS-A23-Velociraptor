@@ -1,0 +1,35 @@
+[1;34m[*][0m FW01: mở tạm 80, 443, 53 ra WAN cho web01 (10.10.30.10)
+    		iifname "ens37" oifname "ens32" ip saddr 10.10.30.10 meta l4proto { tcp, udp } th dport 53 accept comment "velolab-tmp-apt" # handle 51
+    		iifname "ens37" oifname "ens32" ip saddr 10.10.30.10 tcp dport { 80, 443 } accept comment "velolab-tmp-apt" # handle 49
+phan giai ten: OK
+--- which apache2ctl auditctl nft git
+/usr/sbin/apache2ctl
+/usr/sbin/auditctl
+/usr/sbin/nft
+/usr/bin/git
+--- php 8.3.6 có mysqli, gd: co
+--- DVWA a1978a2 2026-10-18
+--- config.inc.php (ẩn dòng mật khẩu)
+$_DVWA[ 'db_server' ]   = getenv('DB_SERVER') ?: '10.10.20.20';
+$_DVWA[ 'db_database' ] = getenv('DB_DATABASE') ?: 'dvwa';
+$_DVWA[ 'db_user' ]     = getenv('DB_USER') ?: 'dvwa';
+$_DVWA[ 'db_port']      = getenv('DB_PORT') ?: '3306';
+$_DVWA[ 'default_security_level' ] = getenv('DEFAULT_SECURITY_LEVEL') ?: 'low';
+--- setup.php trả về
+(không thấy dòng kết luận, xem /tmp/dvwa-setup2.html trong WEB01)
+--- đăng nhập admin (302 tới index.php là đạt)
+302 http://127.0.0.1/dvwa/index.php
+--- curl -sI http://127.0.0.1/
+HTTP/1.1 200 OK
+Date: Mon, 16 Nov 2026 05:07:36 GMT
+Server: Apache/2.4.58 (Ubuntu)
+--- curl -sI http://127.0.0.1/dvwa/login.php
+HTTP/1.1 200 OK
+--- auditctl -l (luật procmon do artifact ở T8.1 cài, giờ còn rỗng là đúng)
+No rules
+--- hai dòng cuối access.log
+127.0.0.1 - - [16/Nov/2026:12:07:36 +0700] "HEAD / HTTP/1.1" 200 255 "-" "curl/8.5.0"
+127.0.0.1 - - [16/Nov/2026:12:07:36 +0700] "HEAD /dvwa/login.php HTTP/1.1" 200 373 "-" "curl/8.5.0"
+[1;34m[*][0m FW01: xoá luật tạm velolab-tmp-apt
+con lai 0 luat tam
+[1;32m[ok][0m Không còn luật tạm trên FW01

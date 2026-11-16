@@ -1,0 +1,9 @@
+# T7.2 (design.md KB5 chuẩn bị) - sinh bởi infra/remote/db01_mariadb.sh
+[mysqld]
+general_log = 1
+general_log_file = /var/log/mysql/mysql.log
+bind-address = 10.10.20.20
+# Vùng SERVER không ra được DNS (luật FW01), mà MariaDB mặc định tra ngược tên của client:
+# mỗi lần WEB01 mở kết nối sẽ chờ hết thời gian DNS (đo được 20 s/trang DVWA). Quyền của user
+# dvwa vốn ghi theo IP nên tắt tra tên không mất gì.
+skip-name-resolve = 1

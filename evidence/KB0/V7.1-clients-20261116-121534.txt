@@ -1,0 +1,6 @@
+{"Host":"DC01","labels":["Windows-DC"],"OS":"windows","LastSeen":"2026-11-16T03:10:24.126195Z"}
+{"Host":"WIN-01","labels":["Windows-User"],"OS":"windows","LastSeen":"2026-11-16T04:57:40.019876Z"}
+{"Host":"WIN-02","labels":["Windows-User"],"OS":"windows","LastSeen":"2026-11-16T03:10:00.027188Z"}
+{"Host":"db01","labels":["Linux-DB"],"OS":"linux","LastSeen":"2026-11-16T05:15:37.110722Z"}
+{"Host":"fw01","labels":[],"OS":"","LastSeen":"2026-11-15T16:10:14.758861Z"}
+{"Host":"web01","labels":["Linux-Web"],"OS":"linux","LastSeen":"2026-11-16T05:15:37.111166Z"}

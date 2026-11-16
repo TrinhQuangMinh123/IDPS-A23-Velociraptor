@@ -89,6 +89,25 @@ write_remote_env() {
     } > "$out"
 }
 
+# ---- Luật tạm mở đường ra WAN cho apt (tasks.md điểm chốt 7; t71_linux.sh, test_fw01_netns.sh) ----
+# In ra lệnh shell để chạy bằng bash trên FW01 (hoặc trong namespace của test), dấu nháy giữ
+# nguyên cho nft: comment không nhận chuỗi có dấu gạch nếu thiếu nháy.
+TMP_APT_TAG="velolab-tmp-apt"
+tmp_apt_add() {   # $1 card của vùng, $2 card WAN, $3 IP máy được mở
+    local f='nft insert rule inet velolab forward iifname "%s" oifname "%s" ip saddr %s %s accept comment "%s"\n'
+    # shellcheck disable=SC2059
+    printf "$f" "$1" "$2" "$3" 'tcp dport { 80, 443 }' "$TMP_APT_TAG"
+    # shellcheck disable=SC2059
+    printf "$f" "$1" "$2" "$3" 'meta l4proto { tcp, udp } th dport 53' "$TMP_APT_TAG"
+}
+tmp_apt_del() {   # xoá theo handle của những luật mang comment ở trên
+    cat <<SH
+for h in \$(nft -a list chain inet velolab forward | grep '$TMP_APT_TAG' | sed 's/.*# handle //'); do
+    nft delete rule inet velolab forward handle \$h
+done
+SH
+}
+
 # Chạy VQL trên server Velociraptor qua API client (như một ô notebook), in jsonl.
 #   vql "SELECT * FROM clients() LIMIT 1"
 # Truy vấn đi qua stdin nên không bị shell hai đầu đổi dấu nháy. VQL_VERBOSE=1 in thêm log (lỗi VQL),

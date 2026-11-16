@@ -1,0 +1,6 @@
+{"client_id":"C.ab49c6d41ffde63d","Host":"DC01","labels":["Windows-DC"],"LastSeen":"2026-11-16T03:10:24.126195Z"}
+{"client_id":"C.a972c721368ade36","Host":"WIN-01","labels":["Windows-User"],"LastSeen":"2026-11-16T04:57:40.019876Z"}
+{"client_id":"C.42bd927de557bb23","Host":"WIN-02","labels":["Windows-User"],"LastSeen":"2026-11-16T03:10:00.027188Z"}
+{"client_id":"C.7cb4902ab751c615","Host":"db01","labels":["Linux-DB"],"LastSeen":"2026-11-16T05:09:27.133736Z"}
+{"client_id":"C.a6bd4d56_80d5_92d5_33ff_5937e9fb944e","Host":"fw01","labels":[],"LastSeen":"2026-11-15T16:10:14.758861Z"}
+{"client_id":"C.f14c074960881283","Host":"web01","labels":["Linux-Web"],"LastSeen":"2026-11-16T05:09:27.134261Z"}

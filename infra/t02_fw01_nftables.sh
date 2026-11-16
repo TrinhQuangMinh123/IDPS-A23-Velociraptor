@@ -3,14 +3,18 @@
 # Chạy trên WSL sau ./t01_vmware_check.sh, SSH thẳng tới card WAN của FW01 (FW01_USER@FW01_WAN_IP):
 #   ./t02_fw01_nftables.sh detect   đọc tên card của FW01 theo MAC và IP nguồn SSH mà FW01 thấy,
 #                                   lưu infra/build/t02/ifaces.env
-#   ./t02_fw01_nftables.sh render   sinh nftables.conf, interfaces-velolab từ lab.env + ifaces.env
+#   ./t02_fw01_nftables.sh render [đợt]  sinh nftables.conf, interfaces-velolab từ lab.env + ifaces.env
 #                                   (có thể đặt sẵn IF_wan=... ADMIN_IP=... để render không cần SSH)
-#   ./t02_fw01_nftables.sh apply    detect + render + đẩy lên + áp (sudo trên FW01) + xác nhận
+#   ./t02_fw01_nftables.sh apply [đợt]   detect + render + đẩy lên + áp (sudo trên FW01) + xác nhận
 #                                   bằng một kết nối SSH mới; lưu output vào evidence/KB0/
+# đợt = 1 (mặc định, phần Windows) hoặc 7 (T7.3: thêm DNAT WAN:80 -> WEB01, DMZ -> DB01:3306,
+# DMZ -> VR-SRV:8000). Đợt cũng đặt được bằng biến môi trường PHASE.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 
 MODE="${1:-}"
+PHASE="${2:-${PHASE:-1}}"
+case "$PHASE" in 1|7) ;; *) die "Đợt '$PHASE' không có (1 hoặc 7)" ;; esac
 OUT="$BUILD_DIR/t02"
 IFACES="$OUT/ifaces.env"
 RDIR="velolab-t02"
@@ -58,8 +62,10 @@ render() {
              IP_DC01 IP_DB01 IP_WEB01 IP_VR_SRV IP_WAZUH LOG_PREFIX_FWD LOG_PREFIX_IN; do
         args+=(-e "s|@$v@|${!v}|g")
     done
+    # Dòng của đợt 2 mang @P7@: đợt 1 render thành chú thích, đợt 7 render thành luật thật.
+    case "$PHASE" in 7) args+=(-e 's|@P7@||g') ;; *) args+=(-e 's|@P7@|# |g') ;; esac
     sed "${args[@]}" "$INFRA_DIR/fw01/nftables.conf.tmpl" > "$OUT/nftables.conf"
-    if grep -n '@[A-Za-z_]*@' "$OUT/nftables.conf"; then die "Còn placeholder chưa thay ở trên"; fi
+    if grep -n '@[A-Za-z_0-9]*@' "$OUT/nftables.conf"; then die "Còn placeholder chưa thay ở trên"; fi
 
     {
         echo "# FW01 - IP bốn card vùng trong (T0.2). Sinh từ infra/lab.env, tên card tìm theo MAC."
@@ -72,16 +78,17 @@ render() {
     } > "$OUT/interfaces-velolab"
 
     cp "$INFRA_DIR/remote/t02_on_fw01.sh" "$OUT/"
-    ok "Đã sinh $OUT/nftables.conf và $OUT/interfaces-velolab"
+    ok "Đã sinh $OUT/nftables.conf (đợt $PHASE) và $OUT/interfaces-velolab"
 }
 
 apply() {
     detect
     render
     mkdir -p "$EVIDENCE_DIR"
-    local stamp log
+    local stamp log task
     stamp=$(date +%Y%m%d-%H%M%S)
-    log="$EVIDENCE_DIR/T0.2-apply-$stamp.txt"
+    case "$PHASE" in 7) task=T7.3 ;; *) task=T0.2 ;; esac
+    log="$EVIDENCE_DIR/$task-apply-$stamp.txt"
 
     scp_fw01 "$OUT/remote.env" "$OUT/t02_on_fw01.sh" "$OUT/nftables.conf" "$OUT/interfaces-velolab" \
         "$(FW01_TARGET):$RDIR/"
@@ -94,8 +101,8 @@ apply() {
     else
         die "Không SSH lại được. FW01 sẽ tự trả luật cũ sau 90 giây; xem lại luật input cho $ADMIN_IP"
     fi
-    cp "$OUT/nftables.conf" "$EVIDENCE_DIR/T0.2-nftables.conf"
-    ok "Đã lưu $log và $EVIDENCE_DIR/T0.2-nftables.conf"
+    cp "$OUT/nftables.conf" "$EVIDENCE_DIR/$task-nftables.conf"
+    ok "Đã lưu $log và $EVIDENCE_DIR/$task-nftables.conf"
     say "Đợi quá 90 giây rồi kiểm luật còn: ssh $(FW01_TARGET) 'sudo nft list chain inet velolab forward'"
 }
 
@@ -103,5 +110,5 @@ case "$MODE" in
     detect) detect ;;
     render) render ;;
     apply)  apply ;;
-    *) sed -n '2,10p' "$0"; exit 2 ;;
+    *) sed -n '2,12p' "$0"; exit 2 ;;
 esac

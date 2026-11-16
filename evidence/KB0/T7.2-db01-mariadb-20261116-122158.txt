@@ -1,0 +1,31 @@
+[1;34m[*][0m FW01: mở tạm 80, 443, 53 ra WAN cho db01 (10.10.20.20)
+    		iifname "ens35" oifname "ens32" ip saddr 10.10.20.20 meta l4proto { tcp, udp } th dport 53 accept comment "velolab-tmp-apt" # handle 55
+    		iifname "ens35" oifname "ens32" ip saddr 10.10.20.20 tcp dport { 80, 443 } accept comment "velolab-tmp-apt" # handle 53
+phan giai ten: OK
+--- which mariadb mariadb-dump
+/usr/bin/mariadb
+/usr/bin/mariadb-dump
+--- SHOW VARIABLES LIKE 'general_log%'
+Variable_name	Value
+general_log	ON
+general_log_file	/var/log/mysql/mysql.log
+--- user dvwa (host phải là WEB01 10.10.30.10)
+User	Host
+dvwa	10.10.30.10
+--- cổng 3306 đang nghe
+LISTEN 0      80       10.10.20.20:3306      0.0.0.0:*    users:(("mariadbd",pid=3342,fd=23))                    
+--- /etc/mysql/mariadb.conf.d/60-velolab.cnf
+# T7.2 (design.md KB5 chuẩn bị) - sinh bởi infra/remote/db01_mariadb.sh
+[mysqld]
+general_log = 1
+general_log_file = /var/log/mysql/mysql.log
+bind-address = 10.10.20.20
+# Vùng SERVER không ra được DNS (luật FW01), mà MariaDB mặc định tra ngược tên của client:
+# mỗi lần WEB01 mở kết nối sẽ chờ hết thời gian DNS (đo được 20 s/trang DVWA). Quyền của user
+# dvwa vốn ghi theo IP nên tắt tra tên không mất gì.
+skip-name-resolve = 1
+--- kích thước general log
+-rw-rw---- 1 mysql adm 13364 Nov 16 12:22 /var/log/mysql/mysql.log
+[1;34m[*][0m FW01: xoá luật tạm velolab-tmp-apt
+con lai 0 luat tam
+[1;32m[ok][0m Không còn luật tạm trên FW01

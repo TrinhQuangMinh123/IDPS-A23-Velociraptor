@@ -1,0 +1,7 @@
+# web01 2026-11-16T12:04:00+07:00
+web01
+ens32            UP             10.10.30.10/24 
+default via 10.10.30.1 dev ens32 proto static 
+Reference ID    : 0A0A1E01 (10.10.30.1)
+Stratum         : 4
+Ref time (UTC)  : Mon Nov 16 05:03:41 2026

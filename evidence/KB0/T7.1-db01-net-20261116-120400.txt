@@ -1,0 +1,7 @@
+# db01 2026-11-16T12:04:00+07:00
+db01
+ens32            UP             10.10.20.20/24 
+default via 10.10.20.1 dev ens32 proto static 
+Reference ID    : 0A0A1401 (10.10.20.1)
+Stratum         : 4
+Ref time (UTC)  : Mon Nov 16 05:03:41 2026

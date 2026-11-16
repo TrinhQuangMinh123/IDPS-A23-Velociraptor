@@ -1,0 +1,14 @@
+# web01 2026-11-16T12:03:53+07:00
+Reference ID    : 0A0A1E01 (10.10.30.1)
+Stratum         : 4
+Ref time (UTC)  : Mon Nov 16 05:03:41 2026
+System time     : 0.000000012 seconds slow of NTP time
+Last offset     : +0.000011390 seconds
+RMS offset      : 0.000011390 seconds
+Frequency       : 0.000 ppm slow
+Residual freq   : +14.638 ppm
+Skew            : 1000000.000 ppm
+Root delay      : 0.035794765 seconds
+Root dispersion : 14.179020882 seconds
+Update interval : 2.0 seconds
+Leap status     : Normal
