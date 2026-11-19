@@ -1,0 +1,5 @@
+{"Label":"Quarantine","Artifacts":["Windows.Remediation.QuarantineMonitor"]}
+{"Label":"Windows-User","Artifacts":["Custom.Velolab.Windows.ProbeEvents","Custom.Velolab.Windows.OutboundToC2","Windows.Events.ProcessCreation","Custom.Velolab.Windows.RecoveryInhibit","Windows.Hayabusa.Monitoring"]}
+{"Label":"Linux-Web","Artifacts":["Custom.Velolab.Linux.ApacheEvents","Custom.Velolab.Linux.WebShellExec","Linux.Events.SSHBruteforce"]}
+{"Label":"Linux-DB","Artifacts":["Custom.Velolab.Linux.MariaDBEvents"]}
+{"Label":"Windows-DC","Artifacts":["Custom.Velolab.Windows.RecoveryInhibit","Windows.Hayabusa.Monitoring"]}

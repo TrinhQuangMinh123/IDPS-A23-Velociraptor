@@ -1,0 +1,29 @@
+# === KS4 Volatile Data trên WIN-01 (C.a972c721368ade36) ===
+# Pslist flow=F.DBTSCGJF2L4EM (FINISHED)
+{"Seconds":49.020388,"state":"FINISHED","Rows":55}
+{"Pid":4,"Ppid":0,"Name":"System","CommandLine":""}
+{"Pid":92,"Ppid":4,"Name":"Registry","CommandLine":""}
+{"Pid":304,"Ppid":4,"Name":"smss.exe","CommandLine":"\\SystemRoot\\System32\\smss.exe"}
+{"Pid":400,"Ppid":388,"Name":"csrss.exe","CommandLine":"%SystemRoot%\\system32\\csrss.exe ObjectDirectory=\\Windows SharedSection=1024,20480,768 Windows=On SubSystemType=Windows ServerDll=basesrv,1 ServerDll=winsrv:UserServerDllInitialization,3 ServerDll=sxssrv,4 ProfileControl=Off MaxRequestThreads=16"}
+{"Pid":508,"Ppid":388,"Name":"wininit.exe","CommandLine":"wininit.exe"}
+{"Pid":516,"Ppid":500,"Name":"csrss.exe","CommandLine":"%SystemRoot%\\system32\\csrss.exe ObjectDirectory=\\Windows SharedSection=1024,20480,768 Windows=On SubSystemType=Windows ServerDll=basesrv,1 ServerDll=winsrv:UserServerDllInitialization,3 ServerDll=sxssrv,4 ProfileControl=Off MaxRequestThreads=16"}
+{"Pid":592,"Ppid":500,"Name":"winlogon.exe","CommandLine":"winlogon.exe"}
+{"Pid":644,"Ppid":508,"Name":"services.exe","CommandLine":"C:\\Windows\\system32\\services.exe"}
+{"Pid":664,"Ppid":508,"Name":"lsass.exe","CommandLine":"C:\\Windows\\system32\\lsass.exe"}
+{"Pid":764,"Ppid":644,"Name":"svchost.exe","CommandLine":"C:\\Windows\\system32\\svchost.exe -k DcomLaunch -p"}
+# NetstatEnriched flow=F.DBTSCGID705P2 (FINISHED)
+{"Seconds":22.681444,"state":"FINISHED","Rows":42}
+{"Pid":884,"Name":"svchost.exe","LocalAddr":null,"LocalPort":null,"RemoteAddr":null,"RemotePort":null,"Status":"LISTEN"}
+{"Pid":4,"Name":"System","LocalAddr":null,"LocalPort":null,"RemoteAddr":null,"RemotePort":null,"Status":"LISTEN"}
+{"Pid":900,"Name":"svchost.exe","LocalAddr":null,"LocalPort":null,"RemoteAddr":null,"RemotePort":null,"Status":"LISTEN"}
+{"Pid":664,"Name":"lsass.exe","LocalAddr":null,"LocalPort":null,"RemoteAddr":null,"RemotePort":null,"Status":"LISTEN"}
+{"Pid":508,"Name":"wininit.exe","LocalAddr":null,"LocalPort":null,"RemoteAddr":null,"RemotePort":null,"Status":"LISTEN"}
+{"Pid":784,"Name":"svchost.exe","LocalAddr":null,"LocalPort":null,"RemoteAddr":null,"RemotePort":null,"Status":"LISTEN"}
+{"Pid":352,"Name":"svchost.exe","LocalAddr":null,"LocalPort":null,"RemoteAddr":null,"RemotePort":null,"Status":"LISTEN"}
+{"Pid":1516,"Name":"spoolsv.exe","LocalAddr":null,"LocalPort":null,"RemoteAddr":null,"RemotePort":null,"Status":"LISTEN"}
+{"Pid":664,"Name":"lsass.exe","LocalAddr":null,"LocalPort":null,"RemoteAddr":null,"RemotePort":null,"Status":"LISTEN"}
+{"Pid":644,"Name":"services.exe","LocalAddr":null,"LocalPort":null,"RemoteAddr":null,"RemotePort":null,"Status":"LISTEN"}
+# ProcessDump flow=F.DBTSCGMKT9UT0 (FINISHED)
+{"Seconds":1.316738,"state":"FINISHED","Rows":1}
+{"ProcessName":"spoolsv.exe","CommandLine":"C:\\Windows\\System32\\spoolsv.exe","Pid":1516,"OSPath":"C:\\Program Files\\Velociraptor\\Tools\\dmp616699444.dmp","CrashDump":{"Path":"C:\\Program Files\\Velociraptor\\Tools\\dmp616699444.dmp","Size":56634895,"UploadId":0,"StoredSize":56634895,"sha256":"48d341c600604e366cb1554cbcd372eb03b18975a0054c0fad700b5deda12015","md5":"a06a0209880a61954beee44bb1ffb776","StoredName":"1516_spoolsv.exe.dmp","Components":["1516_spoolsv.exe.dmp"],"Accessor":"auto"}}
+# Uploads & SHA256 của ProcessDump trên server:

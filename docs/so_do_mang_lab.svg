@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="930" viewBox="0 0 1400 930" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <title>Lab Velolab: các máy và tương tác</title>
+  <defs>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1b8a3a"/></marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <style>
+      .t    { font-size: 12px; fill: #1f2937; }
+      .tb   { font-size: 13px; font-weight: 700; fill: #111827; }
+      .name { font-size: 14px; font-weight: 700; fill: #111827; text-anchor: middle; }
+      .ip   { font-size: 12px; font-family: Consolas, Menlo, monospace; fill: #374151; text-anchor: middle; }
+      .os   { font-size: 11.5px; fill: #374151; text-anchor: middle; }
+      .role { font-size: 11.5px; fill: #6b7280; font-style: italic; text-anchor: middle; }
+      .zone { font-size: 13px; font-weight: 700; }
+      .net  { font-size: 12px; font-family: Consolas, Menlo, monospace; fill: #4b5563; }
+      .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+      .box  { fill: #ffffff; stroke: #8a94a3; stroke-width: 1.2; }
+      .green { stroke: #1b8a3a; stroke-width: 2.5; fill: none; }
+      .blue  { stroke: #1f5fbf; stroke-width: 2; fill: none; }
+      .red   { stroke: #c62828; stroke-width: 2; fill: none; stroke-dasharray: 7 4; }
+      .gray  { stroke: #6b7280; stroke-width: 2; fill: none; stroke-dasharray: 2 4; }
+      .stub  { stroke: #6b7280; stroke-width: 5; }
+      .cg { fill: #1b8a3a; } .cb { fill: #1f5fbf; } .cr { fill: #c62828; } .cx { fill: #6b7280; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="930" fill="#ffffff"/>
+
+  <!-- Tiêu đề -->
+  <text x="40" y="40" font-size="22" font-weight="700" fill="#111827">Lab Velolab: các máy và tương tác</text>
+  <text x="40" y="62" class="t" fill="#6b7280">Đồ án A23 nhóm 3 · VMware Workstation · Velociraptor v0.77.3 · mạng dùng cho KS1–KS5 (2026-11-17)</text>
+
+  <!-- ===== Vùng WAN ===== -->
+  <rect x="40" y="80" width="1320" height="150" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-dasharray="6 4"/>
+  <text x="56" y="102" class="zone" fill="#374151">WAN · VMnet8 (NAT của VMware) · 10.81.11.x</text>
+
+  <rect x="60" y="115" width="300" height="95" rx="8" class="box" stroke="#6b7280"/>
+  <text x="210" y="138" class="name">Laptop host · WSL</text>
+  <text x="210" y="158" class="os">chạy infra/*.sh, mở GUI qua đường hầm SSH</text>
+  <text x="210" y="176" class="os">vào Linux: SSH qua FW01</text>
+  <text x="210" y="194" class="os">vào Windows: vmrun (VMware Tools)</text>
+
+  <text x="400" y="140" class="t">Card WAN của FW01: <tspan font-family="Consolas, Menlo, monospace">10.81.11.130</tspan></text>
+  <text x="400" y="158" class="t">Vùng trong ra WAN mang IP này (masquerade)</text>
+  <text x="400" y="176" class="t">WAN → WEB01 không SNAT: Apache thấy IP thật của Kali</text>
+  <text x="400" y="194" class="t">WIN-01, WIN-02 ra WAN chỉ được :80, :443</text>
+
+  <rect x="860" y="115" width="150" height="95" rx="8" class="box" stroke="#c62828" stroke-width="1.8"/>
+  <text x="935" y="140" class="name">Kali</text>
+  <text x="935" y="160" class="ip">10.81.11.50</text>
+  <text x="935" y="178" class="os">IP do DHCP VMnet8</text>
+  <text x="935" y="196" class="role">kẻ tấn công ngoài</text>
+
+  <rect x="1120" y="115" width="220" height="95" rx="8" class="box" stroke="#6b7280" stroke-dasharray="4 3"/>
+  <text x="1230" y="140" class="name">Internet</text>
+  <text x="1230" y="160" class="os">Discord (kênh nhận cảnh báo)</text>
+  <text x="1230" y="178" class="os">apt, DNS, tải Atomic Red Team</text>
+  <text x="1230" y="196" class="role">ra ngoài qua NAT của VMware</text>
+
+  <!-- ===== FW01 ===== -->
+  <rect x="40" y="270" width="1320" height="70" rx="6" fill="#e5e7eb" stroke="#4b5563" stroke-width="1.5"/>
+  <text x="60" y="302" font-size="18" font-weight="700" fill="#111827">FW01</text>
+  <text x="60" y="322" class="t" fill="#4b5563">Debian 13 · 5 card</text>
+  <text x="250" y="292" class="tb">Router + tường lửa giữa 5 vùng (gateway .1 của mỗi vùng trong)</text>
+  <text x="250" y="311" class="t">nftables: tách vùng, DNAT WAN:80 → WEB01:80, luồng không khớp luật thì drop + log VELOLAB-</text>
+  <text x="250" y="329" class="t">chrony: nguồn giờ NTP (UDP 123) cho cả lab, để mốc thời gian các máy so được với nhau</text>
+
+  <!-- Card FW01 vào từng vùng -->
+  <line x1="60"   y1="340" x2="60"   y2="420" class="stub"/><text x="67"   y="385" class="t" fill="#6b7280">.1</text>
+  <line x1="567"  y1="340" x2="567"  y2="420" class="stub"/><text x="574"  y="385" class="t" fill="#6b7280">.1</text>
+  <line x1="972"  y1="340" x2="972"  y2="420" class="stub"/><text x="979"  y="385" class="t" fill="#6b7280">.1</text>
+  <line x1="1100" y1="340" x2="1100" y2="420" class="stub"/><text x="1107" y="385" class="t" fill="#6b7280">.1</text>
+
+  <!-- ===== Bốn vùng trong ===== -->
+  <rect x="40" y="420" width="330" height="200" rx="10" fill="#eef4fd" stroke="#7aa7e0"/>
+  <text x="54" y="442" class="zone" fill="#1f5fbf">USER</text>
+  <text x="54" y="458" class="net">10.10.10.0/24</text>
+
+  <rect x="390" y="420" width="330" height="200" rx="10" fill="#f4f0fb" stroke="#a58bd6"/>
+  <text x="404" y="442" class="zone" fill="#6b46c1">SERVER</text>
+  <text x="404" y="458" class="net">10.10.20.0/24</text>
+
+  <rect x="740" y="420" width="250" height="200" rx="10" fill="#fdf4e8" stroke="#e3a35c"/>
+  <text x="754" y="442" class="zone" fill="#b45309">DMZ</text>
+  <text x="754" y="458" class="net">10.10.30.0/24</text>
+
+  <rect x="1010" y="420" width="350" height="200" rx="10" fill="#eef8f0" stroke="#6dbb84"/>
+  <text x="1024" y="442" class="zone" fill="#1b7a35">SOC</text>
+  <text x="1024" y="458" class="net">10.10.99.0/24</text>
+
+  <!-- Máy trong vùng -->
+  <rect x="60" y="472" width="140" height="100" rx="8" class="box"/>
+  <text x="130" y="495" class="name">WIN-01</text>
+  <text x="130" y="513" class="ip">10.10.10.11</text>
+  <text x="130" y="531" class="os">Win 10 Pro · Sysmon</text>
+  <text x="130" y="551" class="role">máy nạn nhân</text>
+
+  <rect x="215" y="472" width="140" height="100" rx="8" class="box"/>
+  <text x="285" y="495" class="name">WIN-02</text>
+  <text x="285" y="513" class="ip">10.10.10.12</text>
+  <text x="285" y="531" class="os">bản sao WIN-01</text>
+  <text x="285" y="551" class="role">đối chứng, giữ sạch</text>
+
+  <rect x="410" y="472" width="140" height="100" rx="8" class="box"/>
+  <text x="480" y="495" class="name">DC01</text>
+  <text x="480" y="513" class="ip">10.10.20.10</text>
+  <text x="480" y="531" class="os">Server 2022 · AD, DNS</text>
+  <text x="480" y="551" class="role">mục tiêu KS1</text>
+
+  <rect x="565" y="472" width="140" height="100" rx="8" class="box"/>
+  <text x="635" y="495" class="name">DB01</text>
+  <text x="635" y="513" class="ip">10.10.20.20</text>
+  <text x="635" y="531" class="os">Ubuntu · MariaDB</text>
+  <text x="635" y="551" class="role">đích lan tới KS5</text>
+
+  <rect x="835" y="472" width="140" height="100" rx="8" class="box"/>
+  <text x="905" y="495" class="name">WEB01</text>
+  <text x="905" y="513" class="ip">10.10.30.10</text>
+  <text x="905" y="531" class="os">Ubuntu · Apache, DVWA</text>
+  <text x="905" y="551" class="role">đích KS2, KS5</text>
+
+  <rect x="1120" y="472" width="220" height="100" rx="8" class="box" stroke="#1b8a3a" stroke-width="2"/>
+  <text x="1230" y="495" class="name">VR-SRV</text>
+  <text x="1230" y="513" class="ip">10.10.99.10</text>
+  <text x="1230" y="531" class="os">Ubuntu · Velociraptor server</text>
+  <text x="1230" y="551" class="role">:8000 client · :8889 GUI (chỉ SOC)</text>
+
+  <!-- ===== Tương tác ===== -->
+  <!-- Quản trị: WSL -> FW01 -->
+  <path d="M210,210 V270" class="gray" marker-end="url(#a-gray)"/>
+  <text x="220" y="254" class="t cx">SSH :22 (quản trị)</text>
+
+  <!-- KS1: WIN-01 -> DC01 bằng WMI (qua FW01) -->
+  <path d="M165,472 V362 H538 V472" class="red" marker-end="url(#a-red)"/>
+  <text x="230" y="355" class="t cr halo">KS1: WMI nhảy ngang WIN-01 → DC01</text>
+
+  <!-- AD: WIN-01, WIN-02 -> DC01 -->
+  <path d="M190,472 V398 H505 V472" class="blue" marker-end="url(#a-blue)"/>
+  <path d="M285,472 V398" class="blue"/>
+  <circle cx="285" cy="398" r="3.5" class="cb"/>
+  <text x="205" y="389" class="t cb halo">đăng nhập domain: DNS, Kerberos, LDAP, SMB, RPC</text>
+
+  <!-- KS5: WEB01 -> DB01 dump qua web shell -->
+  <path d="M890,472 V362 H600 V472" class="red" marker-end="url(#a-red)"/>
+  <text x="615" y="355" class="t cr halo">KS5: web shell dump DB01</text>
+
+  <!-- Nghiệp vụ: WEB01 -> DB01:3306 -->
+  <path d="M860,472 V398 H640 V472" class="blue" marker-end="url(#a-blue)"/>
+  <text x="652" y="389" class="t cb halo">web app → MariaDB :3306</text>
+
+  <!-- Kali -> FW01:80 -> DNAT -> WEB01 -->
+  <path d="M935,210 V472" class="red" marker-end="url(#a-red)"/>
+  <text x="945" y="248" class="t cr">HTTP :80 qua DNAT → WEB01</text>
+  <text x="945" y="263" class="t cr">KS2 dò IOC · KS5 web shell</text>
+
+  <!-- VR-SRV -> Discord -->
+  <path d="M1230,472 V210" class="green" marker-end="url(#a-green)"/>
+  <text x="1240" y="248" class="t cg">cảnh báo → Discord</text>
+  <text x="1240" y="263" class="t cg">HTTPS :443 webhook</text>
+
+  <!-- Client Velociraptor -> VR-SRV:8000 -->
+  <path d="M130,572 V670 H1230 V572" class="green" marker-end="url(#a-green)"/>
+  <path d="M285,572 V670" class="green"/>
+  <path d="M480,572 V670" class="green"/>
+  <path d="M635,572 V670" class="green"/>
+  <path d="M905,572 V670" class="green"/>
+  <circle cx="285" cy="670" r="4" class="cg"/>
+  <circle cx="480" cy="670" r="4" class="cg"/>
+  <circle cx="635" cy="670" r="4" class="cg"/>
+  <circle cx="905" cy="670" r="4" class="cg"/>
+  <text x="140" y="692" class="t cg">Client Velociraptor trên 5 máy → VR-SRV :8000/tcp qua FW01, giữ kết nối thường trực</text>
+  <text x="140" y="709" class="t cg">Server giao việc ngược lại trên chính kết nối này: hunt (KS2, KS3), thu pháp chứng (KS4), cô lập máy (KS1)</text>
+
+  <!-- ===== Chú thích ===== -->
+  <rect x="40" y="740" width="1320" height="170" rx="8" fill="#fafafa" stroke="#d1d5db"/>
+  <text x="60" y="766" font-size="14" font-weight="700" fill="#111827">Chú thích</text>
+  <path d="M60,788 H118" class="green" marker-end="url(#a-green)"/>
+  <text x="132" y="792" class="t">Velociraptor: client gửi dữ liệu, server cảnh báo và phản ứng</text>
+  <path d="M60,812 H118" class="blue" marker-end="url(#a-blue)"/>
+  <text x="132" y="816" class="t">luồng nghiệp vụ bình thường</text>
+  <path d="M60,836 H118" class="red" marker-end="url(#a-red)"/>
+  <text x="132" y="840" class="t">đường tấn công trong kịch bản (KS1, KS2, KS5)</text>
+  <path d="M60,860 H118" class="gray" marker-end="url(#a-gray)"/>
+  <text x="132" y="864" class="t">quản trị của nhóm</text>
+  <line x1="60" y1="884" x2="118" y2="884" class="stub"/>
+  <text x="132" y="888" class="t">card của FW01 nối vào vùng (gateway .1)</text>
+
+  <text x="640" y="766" font-size="14" font-weight="700" fill="#111827">Ghi chú</text>
+  <text x="640" y="792" class="t">• Mọi đường giữa hai vùng đều đi qua FW01 (vẽ trong dải ngay dưới FW01); luồng không có trên hình thì bị drop.</text>
+  <text x="640" y="812" class="t">• WIN-01 và WIN-02 cùng vùng USER nên nói thẳng với nhau, FW01 không lọc luồng này.</text>
+  <text x="640" y="832" class="t">• WIN-02 không bị tấn công: hunt nào cũng phải ra “WIN-01 có, WIN-02 không” (máy chuẩn của KS3).</text>
+  <text x="640" y="852" class="t">• FW01 và Kali không cài client Velociraptor; KS4 thu dữ liệu FW01 bằng offline collector.</text>
+  <text x="640" y="872" class="t">• Buổi A (KS1, KS3, KS4): FW01, VR-SRV, DC01, WIN-01, WIN-02.</text>
+  <text x="640" y="892" class="t">• Buổi B (KS2, KS5): FW01, VR-SRV, WEB01, DB01, Kali; tắt 3 máy Windows.</text>
+</svg>

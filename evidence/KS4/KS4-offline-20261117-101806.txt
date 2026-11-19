@@ -1,0 +1,13 @@
+# chạy offline collector KS4 trên FW01:
+[INFO] 2026-11-17T03:18:21Z Collected 4 rows for Linux.Network.NetstatEnriched 
+[INFO] 2026-11-17T03:18:21Z Collected 26 rows for Linux.Sys.Users 
+[INFO] 2026-11-17T03:18:21Z Collected 32 rows for Linux.Sys.Services 
+[INFO] 2026-11-17T03:18:22Z Collected 191 rows for Linux.Sys.Pslist 
+[INFO] 2026-11-17T03:18:22Z Container hash eb4d80359cde86aa32bbcc0385cc577e612bd2c56aa2eea6f6f21ce0efbb250a 
+  "Container": "/tmp/Collection-fw01-2026-11-17T03_18_21Z.zip",
+][INFO] 2026-11-17T03:18:22Z Collection completed in 1.065511148s Seconds 
+# Import: {"ClientId":"C.a6bd4d56_80d5_92d5_33ff_5937e9fb944e","FlowId":"F.DBTSEVAF4J6OU","TotalRows":253,"UploadedFiles":0,"UploadedBytes":0,"Artifacts":["Linux.Network.NetstatEnriched","Linux.Sys.Users","Linux.Sys.Services","Linux.Sys.Pslist"],"_Source":"Server.Utils.ImportCollection"}
+{"PslistRows":191}
+{"UserRows":26}
+{"SvcRows":32}
+{"NetRows":4}

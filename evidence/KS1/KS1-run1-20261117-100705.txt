@@ -1,0 +1,136 @@
+# KS1 Lượt 1 (phát hiện & cô lập trước tác động) - start=1794884830 (2026-11-17T10:07:06+07:00)
+# --- 445 từ WIN-01 -> DC01 trước tấn công ---
+
+
+ComputerName     : 10.10.20.10
+RemotePort       : 445
+TcpTestSucceeded : True
+
+
+
+T0=1794884841.429
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+
+Executing test: 
+T1087.002-1 Enumerate all accounts (Domain)
+
+The request will be processed at a domain controller for domain velolab.local.
+User accounts for \\DC01.velolab.local
+-------------------------------------------------------------------------------
+Administrator            Guest                    krbtgt                   
+velo                     
+The command completed successfully.
+The request will be processed at a domain controller for domain velolab.local.
+Group Accounts for \\DC01.velolab.local
+-------------------------------------------------------------------------------
+*Cloneable Domain Controllers
+*DnsUpdateProxy
+*Domain Admins
+*Domain Computers
+*Domain Controllers
+*Domain Guests
+*Domain Users
+*Enterprise Admins
+*Enterprise Key Admins
+*Enterprise Read-only Domain Controllers
+*Group Policy Creator Owners
+*Key Admins
+*Protected Users
+*Read-only Domain Controllers
+*Schema Admins
+The command completed successfully.
+Exit code: 0
+Done executing test: 
+T1087.002-1 Enumerate all accounts (Domain)
+
+T0_lateral_srv=1794884844.8773894
+T0=1794884847.574
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+
+Executing test: 
+T1047-6 WMI Execute Remote Process
+
+Executing (Win32_Process)->Create()
+Method execution successful.
+Out Parameters:
+instance of __PARAMETERS
+{
+	ProcessId = 1044;
+	ReturnValue = 0;
+};
+Exit code: 0
+Done executing test: 
+T1047-6 WMI Execute Remote Process
+
+T0_inhibit_srv=1794884849.929334
+T0=1794884853.179
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+
+Executing test: 
+T1047-6 WMI Execute Remote Process
+
+Executing (Win32_Process)->Create()
+Method execution successful.
+Out Parameters:
+instance of __PARAMETERS
+{
+	ProcessId = 1720;
+	ReturnValue = 0;
+};
+Exit code: 0
+Done executing test: 
+T1047-6 WMI Execute Remote Process
+
+# Cảnh báo RecoveryInhibit nhận được: 2
+Src,Level,What,T1,Tc,T2,T3,HttpStatus,ClientId
+RecoveryInhibit,critical,C:\Windows\System32\cmd.exe | cmd.exe /c vssadmin.exe delete shadows /all /quiet (user VELOLAB\Administrator),1794884855.474,1794884856.4767382,1794884864.8170276,1794884868.051,200,C.ab49c6d41ffde63d
+RecoveryInhibit,critical,C:\Windows\System32\vssadmin.exe | vssadmin.exe  delete shadows /all /quiet (user VELOLAB\Administrator),1794884855.507,1794884857.5166726,1794884864.8180087,1794884872.104,200,C.ab49c6d41ffde63d
+# --- Cô lập DC01 (C.ab49c6d41ffde63d) ---
+# Windows.Remediation.Quarantine trên C.ab49c6d41ffde63d, flow F.DBTSA29T08MTO, FINISHED
+{"Time":"2026-11-17T03:07:54Z","Result":"VelociraptorQuarantine IPsec policy removed."}
+{"Time":"2026-11-17T03:07:54Z","Result":"VelociraptorQuarantine IPsec policy created."}
+{"Time":"2026-11-17T03:07:54Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine PermitFilterList srcaddr=me srcport=0 dstaddr=10.10.99.10 dstport=8000 protocol=tcp mirrored=yes description=VelociraptorFrontEnd"}
+{"Time":"2026-11-17T03:07:54Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine PermitFilterList srcaddr=me srcport=0 dstaddr=any dstport=53 protocol=udp mirrored=yes description=DNS"}
+{"Time":"2026-11-17T03:07:54Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine PermitFilterList srcaddr=me srcport=0 dstaddr=any dstport=53 protocol=tcp mirrored=yes description=DNS TCP"}
+{"Time":"2026-11-17T03:07:54Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine PermitFilterList srcaddr=me srcport=68 dstaddr=any dstport=67 protocol=udp mirrored=yes description=DHCP"}
+{"Time":"2026-11-17T03:07:54Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine BlockFilterList srcaddr=any dstaddr=any mirrored=yes description=All other traffic"}
+{"Time":"2026-11-17T03:07:54Z","Result":"FilterAction added: netsh ipsec static add filteraction name=VelociraptorQuarantine PermitAction action=Permit"}
+{"Time":"2026-11-17T03:07:54Z","Result":"FilterAction added: netsh ipsec static add filteraction name=VelociraptorQuarantine BlockAction action=Block"}
+{"Time":"2026-11-17T03:07:54Z","Result":"Rule added: netsh ipsec static add rule name=VelociraptorQuarantine PermitRule policy=VelociraptorQuarantine filterlist=VelociraptorQuarantine PermitFilterList filteraction=VelociraptorQuarantine PermitAction"}
+{"Time":"2026-11-17T03:07:54Z","Result":"Rule added: netsh ipsec static add rule name=VelociraptorQuarantine BlockRule policy=VelociraptorQuarantine filterlist=VelociraptorQuarantine BlockFilterList filteraction=VelociraptorQuarantine BlockAction"}
+{"Time":"2026-11-17T03:07:55Z","Result":"VelociraptorQuarantine IPsec policy applied."}
+{"Time":"2026-11-17T03:07:55Z","Result":"VelociraptorQuarantine connection test successful."}
+# --- Cô lập WIN-01 (C.a972c721368ade36) ---
+# Windows.Remediation.Quarantine trên C.a972c721368ade36, flow F.DBTSA42CJR0O0, FINISHED
+{"Time":"2026-11-17T03:08:00Z","Result":"VelociraptorQuarantine IPsec policy removed."}
+{"Time":"2026-11-17T03:08:00Z","Result":"VelociraptorQuarantine IPsec policy created."}
+{"Time":"2026-11-17T03:08:00Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine PermitFilterList srcaddr=me srcport=0 dstaddr=10.10.99.10 dstport=8000 protocol=tcp mirrored=yes description=VelociraptorFrontEnd"}
+{"Time":"2026-11-17T03:08:00Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine PermitFilterList srcaddr=me srcport=0 dstaddr=any dstport=53 protocol=udp mirrored=yes description=DNS"}
+{"Time":"2026-11-17T03:08:00Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine PermitFilterList srcaddr=me srcport=0 dstaddr=any dstport=53 protocol=tcp mirrored=yes description=DNS TCP"}
+{"Time":"2026-11-17T03:08:00Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine PermitFilterList srcaddr=me srcport=68 dstaddr=any dstport=67 protocol=udp mirrored=yes description=DHCP"}
+{"Time":"2026-11-17T03:08:01Z","Result":"Entry added: netsh ipsec static add filter filterlist=VelociraptorQuarantine BlockFilterList srcaddr=any dstaddr=any mirrored=yes description=All other traffic"}
+{"Time":"2026-11-17T03:08:01Z","Result":"FilterAction added: netsh ipsec static add filteraction name=VelociraptorQuarantine PermitAction action=Permit"}
+{"Time":"2026-11-17T03:08:01Z","Result":"FilterAction added: netsh ipsec static add filteraction name=VelociraptorQuarantine BlockAction action=Block"}
+{"Time":"2026-11-17T03:08:01Z","Result":"Rule added: netsh ipsec static add rule name=VelociraptorQuarantine PermitRule policy=VelociraptorQuarantine filterlist=VelociraptorQuarantine PermitFilterList filteraction=VelociraptorQuarantine PermitAction"}
+{"Time":"2026-11-17T03:08:01Z","Result":"Rule added: netsh ipsec static add rule name=VelociraptorQuarantine BlockRule policy=VelociraptorQuarantine filterlist=VelociraptorQuarantine BlockFilterList filteraction=VelociraptorQuarantine BlockAction"}
+{"Time":"2026-11-17T03:08:01Z","Result":"VelociraptorQuarantine IPsec policy applied."}
+{"Time":"2026-11-17T03:08:01Z","Result":"VelociraptorQuarantine connection test successful."}
+T_contained_srv=1794884886.1871061
+Thoi_gian_tu_lateral_toi_co_lap_s=41.31
+Thoi_gian_tu_inhibit_toi_co_lap_s=36.26
+# --- Kiểm 445 từ WIN-01 -> DC01 TRONG khi cô lập (mong đợi False) ---
+
+
+ComputerName     : 10.10.20.10
+RemotePort       : 445
+TcpTestSucceeded : False
+
+
+
+# --- Kiểm DC01 và WIN-01 vẫn online với VR-SRV ---
+{"Host":"WIN-01","Ago":-0.581610918045044}
+{"Host":"DC01","Ago":-0.5817420482635498}
+# --- Kiểm thư mục mồi C:\Velolab\share trên DC01 sau khi cô lập (mong đợi txt=200 locked=0) ---
+dir=C:\Velolab\share txt=200 locked=0
+# Lưu mốc t_start cho bước scope:
+KS1_START=1794884830

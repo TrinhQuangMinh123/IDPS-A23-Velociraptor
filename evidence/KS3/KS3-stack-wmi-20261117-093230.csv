@@ -1,0 +1,6 @@
+Fqdn,Namespace,FilterName,FilterQuery,ConsumerName,CommandLine
+WIN-01.velolab.local,root/subscription,,,,
+WIN-01.velolab.local,root/subscription,,,,
+WIN-02.velolab.local,root/subscription,,,,
+DC01.velolab.local,root/subscription,,,,
+DC01.velolab.local,root/subscription,,,,

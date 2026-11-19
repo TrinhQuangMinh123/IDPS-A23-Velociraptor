@@ -1,0 +1,19 @@
+Name,DisplayName,AbsoluteExePath,SHA256,Trusted,Hosts,HostCount
+VelolabSvc,Velolab Telemetry Helper,C:\ProgramData\VelolabSvc\svc.exe,f1a7f641698ff04bdf4412bdf8828593415c15cb8caf22e926bce87edb348798,untrusted,WIN-01.velolab.local,1
+ADWS,Active Directory Web Services,C:\Windows\ADWS\Microsoft.ActiveDirectory.WebServices.exe,65d3e97706440fb2a9149cac6705d492ab3598fbcd00a5543ce008e8aba0106a,trusted,DC01.velolab.local,1
+Dfs,DFS Namespace,C:\Windows\system32\dfssvc.exe,c4c669fc2e4600376c5d2e12920321a9d0bb5b42bdd147bcce9af2c40ec47396,trusted,DC01.velolab.local,1
+DFSR,DFS Replication,C:\Windows\system32\DFSRs.exe,c6d3cb412c3b2bb9f0fec6ed9279fcdd3dd75d12e91f5b7e1b6f54d2ed72a15f,trusted,DC01.velolab.local,1
+DNS,DNS Server,C:\Windows\system32\dns.exe,6992744987470c27097bdf597a019fa2de924e123e8928b9f488361fafc35809,trusted,DC01.velolab.local,1
+DsRoleSvc,DS Role Server,C:\Windows\System32\lsass.exe,3a5c6719ef2e4df699cd27f8dff09b51dbeae395701b18c2b7f990f829e6ca6a,trusted,DC01.velolab.local,1
+EapHost,Extensible Authentication Protocol,C:\Windows\System32\svchost.exe,31780ff2aaf7bc71f755ba0e4fef1d61b060d1d2741eafb33cbab44d889595a0,trusted,DC01.velolab.local,1
+IsmServ,Intersite Messaging,C:\Windows\System32\ismserv.exe,602235341ec144b6bf2bded5e99c2acb24be6b2e6ade2abc1d4694eaadb1a098,trusted,DC01.velolab.local,1
+Kdc,Kerberos Key Distribution Center,C:\Windows\System32\lsass.exe,3a5c6719ef2e4df699cd27f8dff09b51dbeae395701b18c2b7f990f829e6ca6a,trusted,DC01.velolab.local,1
+KdsSvc,Microsoft Key Distribution Service,C:\Windows\system32\lsass.exe,3a5c6719ef2e4df699cd27f8dff09b51dbeae395701b18c2b7f990f829e6ca6a,trusted,DC01.velolab.local,1
+KPSSVC,KDC Proxy Server service (KPS),C:\Windows\system32\svchost.exe,31780ff2aaf7bc71f755ba0e4fef1d61b060d1d2741eafb33cbab44d889595a0,trusted,DC01.velolab.local,1
+NTDS,Active Directory Domain Services,C:\Windows\System32\lsass.exe,3a5c6719ef2e4df699cd27f8dff09b51dbeae395701b18c2b7f990f829e6ca6a,trusted,DC01.velolab.local,1
+NtFrs,File Replication,C:\Windows\system32\ntfrs.exe,ba1d4876f32e45970158c273566012bac2cea85ddc52f9b9d06abf9a6b0af5e6,trusted,DC01.velolab.local,1
+RSoPProv,Resultant Set of Policy Provider,C:\Windows\system32\RSoPProv.exe,cc55f0acd0197938bff0ab2ee03eb34307b1c5ecf0024f9821ebad7bd6697047,trusted,DC01.velolab.local,1
+sacsvr,Special Administration Console Helper,C:\Windows\System32\svchost.exe,31780ff2aaf7bc71f755ba0e4fef1d61b060d1d2741eafb33cbab44d889595a0,trusted,DC01.velolab.local,1
+UALSVC,User Access Logging Service,C:\Windows\system32\svchost.exe,31780ff2aaf7bc71f755ba0e4fef1d61b060d1d2741eafb33cbab44d889595a0,trusted,DC01.velolab.local,1
+WLMS,Windows Licensing Monitoring Service,C:\Windows\system32\wlms\wlms.exe,7e3b1ea8aacff1ba44acd99110e66364152ca91510be86ed5825fc8e98087594,trusted,DC01.velolab.local,1
+VelolabSvc,Velolab Telemetry Helper,C:\ProgramData\VelolabSvc\svc.exe,dc06a3d43be6e582ff244ea3ee28ca72b732c2811c1bdf79fe73e4df9c2b15f3,untrusted,DC01.velolab.local,1

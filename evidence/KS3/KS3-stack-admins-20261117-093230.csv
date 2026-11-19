@@ -1,0 +1,10 @@
+Name,PrincipalSource,Hosts,HostCount
+WIN-01\Administrator,Local,"[
+ ""WIN-01.velolab.local""
+]",1
+WIN-01\svc_backup,Local,"[
+ ""WIN-01.velolab.local""
+]",1
+WIN-01\velo,Local,"[
+ ""WIN-01.velolab.local""
+]",1

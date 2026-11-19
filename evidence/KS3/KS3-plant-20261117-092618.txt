@@ -1,0 +1,38 @@
+# === WIN-01 ===
+New-CimInstance : Type mismatch for property "Consumer"
+At C:\Velolab\run\ks3_plant.ps1:87 char:9
++         New-CimInstance -Namespace root\subscription -ClassName __Fil ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidType: (__FilterToConsumerBinding:CimInstance) [New-CimInstance], CimException
+    + FullyQualifiedErrorId : HRESULT 0x80041005,Microsoft.Management.Infrastructure.CimCmdlets.NewCimInstanceCommand
+ 
+=== Host: WIN-01 ===
+1. Task [VelolabUpdater]: CO
+2. Service [VelolabSvc]: CO
+3. WMI [VelolabFilter]: filter=True consumer=True binding=False
+4. Admin user [svc_backup]: user=True in_Administrators=True
+5. PubExe & Prefetch: exe=True pf_count=1
+SvcExe: True
+# === DC01 ===
+New-CimInstance : Type mismatch for property "Consumer"
+At C:\Velolab\run\ks3_plant.ps1:87 char:9
++         New-CimInstance -Namespace root\subscription -ClassName __Fil ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidType: (__FilterToConsumerBinding:CimInstance) [New-CimInstance], CimException
+    + FullyQualifiedErrorId : HRESULT 0x80041005,Microsoft.Management.Infrastructure.CimCmdlets.NewCimInstanceCommand
+ 
+=== Host: DC01 ===
+1. Task [VelolabUpdater]: CO
+2. Service [VelolabSvc]: CO
+3. WMI [VelolabFilter]: filter=True consumer=True binding=False
+4. Admin user [svc_backup]: user=True in_Administrators=True
+5. PubExe & Prefetch: exe=True pf_count=0
+SvcExe: True
+# === WIN-02 (đối chứng sạch) ===
+=== Host: WIN-02 ===
+1. Task [VelolabUpdater]: KHONG
+2. Service [VelolabSvc]: KHONG
+3. WMI [VelolabFilter]: filter=False consumer=False binding=False
+4. Admin user [svc_backup]: user=False in_Administrators=False
+5. PubExe & Prefetch: exe=False pf_count=0
+SvcExe: False

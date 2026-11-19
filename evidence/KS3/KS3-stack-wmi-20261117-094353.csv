@@ -1,0 +1,2 @@
+FilterName,FilterQuery,ConsumerName,CommandLine,Hosts,HostCount
+VelolabFilter,SELECT * FROM Win32_VolumeChangeEvent WHERE EventType = 2,VelolabConsumer,C:\ProgramData\VelolabSvc\svc.exe,WIN-01.velolab.local; DC01.velolab.local,2

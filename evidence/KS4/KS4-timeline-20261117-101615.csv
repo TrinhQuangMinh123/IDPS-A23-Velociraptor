@@ -1,0 +1,35 @@
+Time,Host,Source,Detail
+2026-11-17T03:07:10Z,DC01,Security-4624,user=WIN-01$ src=10.10.10.11 svc=Null img=Null cmd=Null file=Null
+2026-11-17T03:07:12Z,WIN-01,Sysmon-1,"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe | ""C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"" ""-NoProfile"" ""-ExecutionPolicy"" ""Bypass"" ""-File"" ""C:\Velolab\run\_run_net_test.ps1"" "
+2026-11-17T03:07:22Z,WIN-01,Sysmon-1,"C:\Windows\System32\cmd.exe | ""cmd.exe"" /c net user /domain & net group /domain"
+2026-11-17T03:07:22Z,WIN-01,Sysmon-1,C:\Windows\System32\net.exe | net  user /domain 
+2026-11-17T03:07:22Z,WIN-01,Sysmon-1,C:\Windows\System32\net1.exe | C:\Windows\system32\net1  user /domain 
+2026-11-17T03:07:22Z,WIN-01,Sysmon-1,C:\Windows\System32\net.exe | net  group /domain
+2026-11-17T03:07:22Z,WIN-01,Sysmon-1,C:\Windows\System32\net1.exe | C:\Windows\system32\net1  group /domain
+2026-11-17T03:07:22Z,DC01,Security-4624,user=Administrator src=10.10.10.11 svc=Null img=Null cmd=Null file=Null
+2026-11-17T03:07:28Z,WIN-01,Sysmon-1,"C:\Windows\System32\cmd.exe | ""cmd.exe"" /c wmic /user:VELOLAB\Administrator /password:***REDACTED*** /node:""10.10.20.10"" process call create ""cmd.exe /c hostname > C:\Velolab\wmi_lat.txt"""
+2026-11-17T03:07:28Z,DC01,Security-4624,user=Administrator src=10.10.10.11 svc=Null img=Null cmd=Null file=Null
+2026-11-17T03:07:28Z,DC01,Security-4624,user=Administrator src=10.10.10.11 svc=Null img=Null cmd=Null file=Null
+2026-11-17T03:07:28Z,DC01,Security-4624,user=Administrator src=10.10.10.11 svc=Null img=Null cmd=Null file=Null
+2026-11-17T03:07:28Z,DC01,Security-4624,user=Administrator src=10.10.10.11 svc=Null img=Null cmd=Null file=Null
+2026-11-17T03:07:35Z,WIN-01,Sysmon-1,"C:\Windows\System32\wbem\WMIC.exe | wmic  /user:VELOLAB\Administrator /password:***REDACTED*** /node:""10.10.20.10"" process call create ""cmd.exe /c vssadmin.exe delete shadows /all /quiet"""
+2026-11-17T03:07:35Z,DC01,Microsoft-Windows-Sysmon/Operational-1,user=Null src=Null svc=Null img=C:\Windows\System32\cmd.exe cmd=cmd.exe /c vssadmin.exe delete shadows /all /quiet file=Null
+2026-11-17T03:07:35Z,DC01,Security-4624,user=Administrator src=10.10.10.11 svc=Null img=Null cmd=Null file=Null
+2026-11-17T03:07:35Z,DC01,Security-4624,user=Administrator src=10.10.10.11 svc=Null img=Null cmd=Null file=Null
+2026-11-17T03:07:35Z,DC01,Security-4624,user=Administrator src=10.10.10.11 svc=Null img=Null cmd=Null file=Null
+2026-11-17T03:07:35Z,DC01,Security-4624,user=Administrator src=10.10.10.11 svc=Null img=Null cmd=Null file=Null
+2026-11-17T03:07:35Z,WIN-01,Sysmon-1,"C:\Windows\System32\cmd.exe | ""cmd.exe"" /c wmic /user:VELOLAB\Administrator /password:***REDACTED*** /node:""10.10.20.10"" process call create ""cmd.exe /c vssadmin.exe delete shadows /all /quiet"""
+2026-11-17T03:07:35Z,DC01,Microsoft-Windows-Sysmon/Operational-1,user=Null src=Null svc=Null img=C:\Windows\System32\vssadmin.exe cmd=vssadmin.exe  delete shadows /all /quiet file=Null
+2026-11-17T03:08:00Z,WIN-01,Sysmon-1,"C:\Windows\System32\netsh.exe | netsh ipsec static add filter ""filterlist=VelociraptorQuarantine PermitFilterList"" srcaddr=me srcport=0 dstaddr=any dstport=53 protocol=tcp mirrored=yes ""description=DNS TCP"""
+2026-11-17T03:08:00Z,WIN-01,Sysmon-1,"C:\Windows\System32\netsh.exe | netsh ipsec static add filter ""filterlist=VelociraptorQuarantine PermitFilterList"" srcaddr=me srcport=68 dstaddr=any dstport=67 protocol=udp mirrored=yes description=DHCP"
+2026-11-17T03:08:00Z,WIN-01,Sysmon-1,"C:\Windows\System32\netsh.exe | netsh ipsec static add filter ""filterlist=VelociraptorQuarantine PermitFilterList"" srcaddr=me srcport=0 dstaddr=any dstport=53 protocol=udp mirrored=yes description=DNS"
+2026-11-17T03:08:00Z,WIN-01,Sysmon-1,"C:\Windows\System32\netsh.exe | netsh ipsec static add filter ""filterlist=VelociraptorQuarantine PermitFilterList"" srcaddr=me srcport=0 dstaddr=10.10.99.10 dstport=8000 protocol=tcp mirrored=yes description=VelociraptorFrontEnd"
+2026-11-17T03:08:00Z,WIN-01,Sysmon-1,C:\Windows\System32\netsh.exe | netsh ipsec static add policy name=VelociraptorQuarantine
+2026-11-17T03:08:00Z,WIN-01,Sysmon-1,C:\Windows\System32\netsh.exe | netsh ipsec static delete policy name=VelociraptorQuarantine
+2026-11-17T03:08:00Z,WIN-01,Sysmon-1,"C:\Windows\System32\netsh.exe | netsh ipsec static add filter ""filterlist=VelociraptorQuarantine BlockFilterList"" srcaddr=any dstaddr=any mirrored=yes ""description=All other traffic"""
+2026-11-17T03:08:01Z,WIN-01,Sysmon-1,C:\Windows\System32\netsh.exe | netsh ipsec static set policy name=VelociraptorQuarantine assign=y
+2026-11-17T03:08:01Z,WIN-01,Sysmon-1,"C:\Windows\System32\netsh.exe | netsh ipsec static add rule ""name=VelociraptorQuarantine BlockRule"" policy=VelociraptorQuarantine ""filterlist=VelociraptorQuarantine BlockFilterList"" ""filteraction=VelociraptorQuarantine BlockAction"""
+2026-11-17T03:08:01Z,WIN-01,Sysmon-1,"C:\Windows\System32\netsh.exe | netsh ipsec static add rule ""name=VelociraptorQuarantine PermitRule"" policy=VelociraptorQuarantine ""filterlist=VelociraptorQuarantine PermitFilterList"" ""filteraction=VelociraptorQuarantine PermitAction"""
+2026-11-17T03:08:01Z,WIN-01,Sysmon-1,"C:\Windows\System32\netsh.exe | netsh ipsec static add filteraction ""name=VelociraptorQuarantine BlockAction"" action=Block"
+2026-11-17T03:08:01Z,WIN-01,Sysmon-1,"C:\Windows\System32\netsh.exe | netsh ipsec static add filteraction ""name=VelociraptorQuarantine PermitAction"" action=Permit"
+2026-11-17T03:08:23Z,WIN-01,Sysmon-1,"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe | ""C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"" ""-NoProfile"" ""-ExecutionPolicy"" ""Bypass"" ""-File"" ""C:\Velolab\run\_run_net_test.ps1"" "

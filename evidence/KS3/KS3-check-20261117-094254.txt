@@ -1,0 +1,14 @@
+# === KS3 Check (H.DBTRNIT9ANPHE) ===
+[OK] 1. Task VelolabUpdater
+\VelolabUpdater,c:\programdata\velolabsvc\svc.exe,S-1-5-18,untrusted,WIN-01.velolab.local; DC01.velolab.local,2
+[OK] 2. Service VelolabSvc
+VelolabSvc,Velolab Telemetry Helper,C:\ProgramData\VelolabSvc\svc.exe,f1a7f641698ff04bdf4412bdf8828593415c15cb8caf22e926bce87edb348798,untrusted,WIN-01.velolab.local,1
+VelolabSvc,Velolab Telemetry Helper,C:\ProgramData\VelolabSvc\svc.exe,dc06a3d43be6e582ff244ea3ee28ca72b732c2811c1bdf79fe73e4df9c2b15f3,untrusted,DC01.velolab.local,1
+[OK] 3. WMI VelolabFilter
+VelolabFilter,SELECT * FROM Win32_VolumeChangeEvent WHERE EventType = 2,VelolabConsumer,C:\ProgramData\VelolabSvc\svc.exe,WIN-01.velolab.local; DC01.velolab.local,2
+[OK] 4. Admin/User svc_backup
+/home/m321/02_school/IDPS/lth_IDS_IPS/project/evidence/KS3/KS3-stack-users-20261117-094247.csv:svc_backup,,WIN-01.velolab.local; DC01.velolab.local,2
+[OK] 5. Prefetch VELOLAB_RUN.EXE
+VELOLAB_RUN.EXE,C:\USERS\PUBLIC\VELOLAB_RUN.EXE,WIN-01.velolab.local,1
+Tong_muc_tim_duoc=5/5
+# Kiểm WIN-02 sạch (không có dòng nào mang Velolab/svc_backup trên WIN-02):

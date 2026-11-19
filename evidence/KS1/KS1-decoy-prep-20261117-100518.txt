@@ -1,0 +1,1 @@
+dir=C:\Velolab\share txt=200 locked=0

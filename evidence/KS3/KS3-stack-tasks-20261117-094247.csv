@@ -1,0 +1,10 @@
+TaskName,Command,UserId,Trusted,Hosts,HostCount
+\OneDrive Reporting Task-S-1-5-21-814591433-1171636775-4079032327-1000,c:\windows\system32\config\systemprofile\appdata\local\microsoft\onedrive\onedrivestandaloneupdater.exe,S-1-5-21-814591433-1171636775-4079032327-1000,,WIN-01.velolab.local,1
+\Microsoft\Windows\UpdateOrchestrator\UUS Failover Task,c:\windows\system32\failover.exe,S-1-5-18,,DC01.velolab.local,1
+\Microsoft\Windows\EnterpriseMgmt\MDMMaintenenceTask,c:\windows\system32\mdmagent.exe,S-1-5-18,trusted,DC01.velolab.local,1
+\Microsoft\Windows\Server Manager\CleanupOldPerfLogs,c:\windows\system32\cscript.exe,S-1-5-18,trusted,DC01.velolab.local,1
+\Microsoft\Windows\Software Inventory Logging\Collection,c:\windows\system32\cmd.exe,S-1-5-18,trusted,DC01.velolab.local,1
+\Microsoft\Windows\Software Inventory Logging\Configuration,c:\windows\system32\cmd.exe,S-1-5-18,trusted,DC01.velolab.local,1
+\Microsoft\Windows\Network Controller\SDN Diagnostics Task,c:\windows\system32\sdndiagnosticstask.exe,S-1-5-18,trusted,DC01.velolab.local,1
+\Microsoft\Windows\PLA\Server Manager Performance Monitor,c:\windows\system32\rundll32.exe,S-1-5-18,trusted,DC01.velolab.local,1
+\VelolabUpdater,c:\programdata\velolabsvc\svc.exe,S-1-5-18,untrusted,WIN-01.velolab.local; DC01.velolab.local,2

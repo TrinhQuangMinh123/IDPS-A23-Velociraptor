@@ -1,0 +1,110 @@
+# === chronyc tracking ===
+Reference ID    : 00000000 ()
+Stratum         : 0
+Ref time (UTC)  : Thu Jan 01 00:00:00 1970
+System time     : 0.000000000 seconds fast of NTP time
+Last offset     : +0.000000000 seconds
+RMS offset      : 0.000000000 seconds
+Frequency       : 9.727 ppm fast
+Residual freq   : +0.000 ppm
+Skew            : 0.000 ppm
+Root delay      : 1.000000000 seconds
+Root dispersion : 1.000000000 seconds
+Update interval : 0.0 seconds
+Leap status     : Not synchronised
+# === Relevant artifact names ===
+{"name":"Admin.Client.Remove","type":"server"}
+{"name":"Admin.Client.Uninstall","type":"client"}
+{"name":"Admin.Client.UpdateClientConfig","type":"client"}
+{"name":"Generic.Forensic.Timeline","type":"client"}
+{"name":"Linux.Sigma.Triage","type":"client"}
+{"name":"Linux.Sys.Groups","type":"client"}
+{"name":"Linux.Sys.LastUserLogin","type":"client"}
+{"name":"Linux.Sys.LogHunter","type":"client"}
+{"name":"Linux.Sys.Services","type":"client"}
+{"name":"Linux.Sys.Users","type":"client"}
+{"name":"Linux.Triage.ProcessMemory","type":"client"}
+{"name":"Linux.Users.InteractiveUsers","type":"client"}
+{"name":"Linux.Users.RootUsers","type":"client"}
+{"name":"Notebooks.Timelines","type":"notebook"}
+{"name":"Server.Information.Users","type":"server"}
+{"name":"Server.Internal.ClientTasks","type":"internal"}
+{"name":"Server.Internal.TimelineAdd","type":"server_event"}
+{"name":"Server.Internal.UserManager","type":"internal"}
+{"name":"Server.Utils.AddTimeline","type":"server"}
+{"name":"Server.Utils.AddUser","type":"server"}
+{"name":"Server.Utils.ListUsers","type":"server"}
+{"name":"Server.Utils.RemoveTimeline","type":"server"}
+{"name":"Triage.Collection.Upload","type":"client"}
+{"name":"Triage.Collection.UploadTable","type":"client"}
+{"name":"Windows.Attack.Prefetch","type":"client"}
+{"name":"Windows.Detection.Amcache","type":"client"}
+{"name":"Windows.Detection.PsexecService","type":"client_event"}
+{"name":"Windows.Detection.PsexecService.Kill","type":"client_event"}
+{"name":"Windows.Detection.Service.Upload","type":"client_event"}
+{"name":"Windows.Detection.WMIProcessCreation","type":"client_event"}
+{"name":"Windows.ETW.WMIProcessCreate","type":"client_event"}
+{"name":"Windows.EventLogs.Evtx","type":"client"}
+{"name":"Windows.EventLogs.EvtxHunter","type":"client"}
+{"name":"Windows.EventLogs.ScheduledTasks","type":"client"}
+{"name":"Windows.EventLogs.ServiceCreationComspec","type":"client"}
+{"name":"Windows.Events.ServiceCreation","type":"client_event"}
+{"name":"Windows.Forensics.Amcache","type":"client"}
+{"name":"Windows.Forensics.Prefetch","type":"client"}
+{"name":"Windows.Forensics.Timeline","type":"client"}
+{"name":"Windows.Forensics.UserAccessLogs","type":"client"}
+{"name":"Windows.KapeFiles.Extract","type":"server"}
+{"name":"Windows.KapeFiles.Remapping","type":"client"}
+{"name":"Windows.Memory.ProcessDump","type":"client"}
+{"name":"Windows.NTFS.MFT","type":"client"}
+{"name":"Windows.Persistence.PermanentWMIEvents","type":"client"}
+{"name":"Windows.Registry.NTUser","type":"client"}
+{"name":"Windows.Registry.NTUser.Upload","type":"client"}
+{"name":"Windows.Registry.UserAssist","type":"client"}
+{"name":"Windows.Remediation.ScheduledTasks","type":"client"}
+{"name":"Windows.Sigma.Triage","type":"client"}
+{"name":"Windows.Sys.AllUsers","type":"client"}
+{"name":"Windows.Sys.StartupItems","type":"client"}
+{"name":"Windows.Sys.Users","type":"client"}
+{"name":"Windows.System.CriticalServices","type":"client"}
+{"name":"Windows.System.LocalAdmins","type":"client"}
+{"name":"Windows.System.Services","type":"client"}
+{"name":"Windows.System.TaskScheduler","type":"client"}
+{"name":"Windows.System.WMIQuery","type":"client"}
+{"name":"Windows.Timeline.MFT","type":"client"}
+{"name":"Windows.Timeline.Prefetch","type":"client"}
+{"name":"Windows.Timeline.Registry.RunMRU","type":"client"}
+{"name":"Windows.Triage.SDS","type":"client"}
+# === Parameters of key artifacts ===
+--- Windows.System.TaskScheduler ---
+{"name":"Windows.System.TaskScheduler","parameters":[{"name":"TasksPath","default":"C:/Windows/System32/Tasks/**","description":"","type":"","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"AlsoUpload","default":"","description":"If set we also upload the task XML files.\n","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"UploadCommands","default":"","description":"If set we attempt to upload the commands that are\nmentioned in the scheduled tasks\n","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"Username","default":".*","description":"","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false}]}
+--- Windows.System.Services ---
+{"name":"Windows.System.Services","parameters":[{"name":"servicesKeyGlob","default":"HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\","description":"","type":"","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"Calculate_hashes","default":"N","description":"","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"CertificateInfo","default":"N","description":"","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"NameRegex","default":".","description":"","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"DisplayNameRegex","default":".","description":"","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"PathNameRegex","default":".","description":"","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"ServiceDllRegex","default":".","description":"","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"FailureCommandRegex","default":".","description":"","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"DISABLE_DANGEROUS_API_CALLS","default":"","description":"Enable this to disable potentially flakey APIs which may cause\ncrashes.\n","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false}]}
+--- Windows.Persistence.PermanentWMIEvents ---
+{"name":"Windows.Persistence.PermanentWMIEvents","parameters":[{"name":"AllRootNamespaces","default":"","description":"Select to scan all ROOT namespaces. This setting over rides specific namespaces configured below.","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"Namespaces","default":"namespace\nroot/subscription\nroot/default\n","description":"Add a list of target namespaces.","type":"csv","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false}]}
+--- Windows.Forensics.Prefetch ---
+{"name":"Windows.Forensics.Prefetch","parameters":[{"name":"prefetchGlobs","default":"C:\\Windows\\Prefetch\\*.pf","description":"","type":"","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"dateAfter","default":"","description":"search for events after this date. YYYY-MM-DDTmm:hh:ssZ","type":"timestamp","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"dateBefore","default":"","description":"search for events before this date. YYYY-MM-DDTmm:hh:ssZ","type":"timestamp","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"binaryRegex","default":"","description":"Regex of executable name.","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"hashRegex","default":"","description":"Regex of prefetch hash.","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"IncludeFilesAccessed","default":"","description":"Include all accessed files","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false}]}
+--- Windows.Forensics.Amcache ---
+{"name":"Windows.Forensics.Amcache","parameters":[{"name":"amCacheGlob","default":"%SYSTEMROOT%/appcompat/Programs/Amcache.hve","description":"","type":"","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"NTFS_CACHE_SIZE","default":"1000","description":"","type":"int","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"File","default":"Y","description":"Version `From Windows 8/2012 to Windows 10 1709`. This key is constituted of several subkeys where each representing a volume GUID that contains subkeys looking like `Root\\File\\\u003cGUID\u003e\\\u003cMFTId\u003e`","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"Programs","default":"Y","description":"Version `From Windows 8/2012 to Windows 10 1709`, This key contains installed programs only in subkeys like `Root\\Programs\\\u003cAppID\u003e` which contains information about the PE in subkeys.","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"Generic","default":"Y","description":"Version `From Windows 8 to Windows 10 1507`, The Generic key contains one subkey named 0, which in turn contains one subkey per driver installed on the system. Each of these subkeys is actually named as the SHA-1 of the driver it represents, preceded by ’0000’ like `\\Root\\Generic\\0\\0000\u003cSHA1\u003e`","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"InventoryDriverBinary","default":"N","description":"Version `From Windows 10 1607`, n this key, each entry is named after the SHA-1 of the driver, preceded by ’0000’, and the subkey representing the drivers.","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"InventoryApplication","default":"Y","description":"Version `From Windows 10 1607`, This key contains the installation of a program and also programs installed via an AppXPackage.","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"InventoryDeviceContainer","default":"N","description":"Version `From Windows 10 1607`, records OS devices such as Bluetooth, printers, etc. Has links to DevicePnps","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"InventoryDriverPackage","default":"N","description":"Version `From Windows 10 1607`, records Package information that links to both DeviceContainers and DevicePnPs","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"InventoryApplicationFile","default":"Y","description":"Version `From Windows 10 1607`, records EXE files that are part of a program.","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"InventoryDevicePnp","default":"N","description":"Version `From Windows 10 1607`, records Plug and Play (PnP) devices such as Bluetooth, USB, etc. More verbose details than those contained in DeviceContainers","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"InventoryApplicationShortcut","default":"Y","description":"Version `From Windows 10 1709`, contains information about LNK files found on the computer in the Start Menu directory","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false}]}
+--- Windows.KapeFiles.Targets ---
+--- Windows.EventLogs.EvtxHunter ---
+{"name":"Windows.EventLogs.EvtxHunter","parameters":[{"name":"EvtxGlob","default":"%SystemRoot%\\System32\\Winevt\\Logs\\*.evtx","description":"","type":"","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"IocRegex","default":"","description":"IOC regex","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"WhitelistRegex","default":"","description":"Regex of string to whitelist","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"PathRegex","default":".","description":"Event log regex to enable filtering on path","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"ChannelRegex","default":".","description":"Channel regex to enable filtering on path","type":"","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"ProviderRegex","default":".","description":"Provider regex to enable filtering on provider","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"IdRegex","default":".","description":"","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"VSSAnalysisAge","default":"0","description":"If larger than zero we analyze VSS within this many days\nago. (e.g 7 will analyze all VSS within the last week).  Note\nthat when using VSS analysis we have to use the ntfs accessor\nfor everything which will be much slower.\n","type":"int","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"DateAfter","default":"","description":"search for events after this date. YYYY-MM-DDTmm:hh:ssZ","type":"timestamp","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"DateBefore","default":"","description":"search for events before this date. YYYY-MM-DDTmm:hh:ssZ","type":"timestamp","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"MessageDB","default":"","description":"Add message DB path if desired for offline parsing","type":"hidden","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false}]}
+--- Windows.Memory.ProcessDump ---
+{"name":"Windows.Memory.ProcessDump","parameters":[{"name":"ProcessRegex","default":"notepad","description":"","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"PidRegex","default":".","description":"","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"VelociraptorCompatible","default":"","description":"If specified we upload a Velociraptor Compatible sparse file\nupload instead of a crash dump. This makes it easier to run\npost-processing using Velociraptor\n","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false}]}
+--- Windows.Sys.Users ---
+{"name":"Windows.Sys.Users","parameters":[{"name":"remoteRegKey","default":"HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList\\*","description":"","type":"","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false}]}
+--- Windows.Sys.StartupItems ---
+{"name":"Windows.Sys.StartupItems","parameters":[{"name":"AlsoUpload","default":"","description":"If set we also upload the files in the startup folders","type":"bool","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"runKeyGlobs","default":"KeyGlobs\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run*\\*\nHKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Run*\\*\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\Run*\\*\nHKEY_USERS\\*\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run*\\*\nHKEY_USERS\\*\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Run*\\*\nHKEY_USERS\\*\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\Run*\\*\n","description":"","type":"csv","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"startupApprovedGlobs","default":"KeyGlobs\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\**\nHKEY_USERS\\*\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\**\n","description":"","type":"csv","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"startupFolderDirectories","default":"FileGlobs\nC:/ProgramData/Microsoft/Windows/Start Menu/Programs/Startup/**\nC:/Users/*/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/**\n","description":"","type":"csv","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false}]}
+--- Linux.Sys.LogHunter ---
+{"name":"Linux.Sys.LogHunter","parameters":[{"name":"TargetFiles","default":"/var/log/**","description":"","type":"","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"SearchRegex","default":" POST ","description":"Regex pattern to match in log lines.","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"FilterRegex","default":"","description":"Regex pattern to exclude matched lines from output.","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"ExcludeDirectoryRegex","default":"^/(shared|proc|snap)","description":"Do not descend into directories that match this regex pattern.","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"ExcludePathRegex","default":"\\.journal$","description":"Regex pattern describing paths to exclude from scanning.","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false}]}
+--- Generic.Forensic.Timeline ---
+{"name":"Generic.Forensic.Timeline","parameters":[{"name":"timelineGlob","default":"C:\\Users\\**","description":"","type":"","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"timelineAccessor","default":"file","description":"","type":"","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false}]}
+--- Windows.Forensics.Timeline ---
+{"name":"Windows.Forensics.Timeline","parameters":[{"name":"UserFilter","default":"","description":"If specified we filter by this user ID.","type":"regex","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"ExecutionTimeAfter","default":"","description":"If specified only show executions after this time.","type":"timestamp","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false},{"name":"Win10TimelineGlob","default":"C:\\Users\\*\\AppData\\Local\\ConnectedDevicesPlatform\\*\\ActivitiesCache.db","description":"","type":"","choices":[],"friendly_name":"","validating_regex":"","artifact_type":"","sources":false}]}
+# === Server monitoring ===
+{"Artifacts":["Server.Monitor.Health","Server.Monitoring.RSSFeeds","Custom.Velolab.Alert.Discord"]}
+# === Client monitoring labels ===
+{"Label":"Quarantine","Artifacts":["Windows.Remediation.QuarantineMonitor"]}
+{"Label":"Windows-User","Artifacts":["Custom.Velolab.Windows.ProbeEvents","Windows.Hayabusa.Monitoring","Custom.Velolab.Windows.OutboundToC2","Windows.Events.ProcessCreation"]}
+{"Label":"Linux-Web","Artifacts":["Custom.Velolab.Linux.ApacheEvents","Custom.Velolab.Linux.WebShellExec","Linux.Events.SSHBruteforce"]}
+{"Label":"Linux-DB","Artifacts":["Custom.Velolab.Linux.MariaDBEvents"]}

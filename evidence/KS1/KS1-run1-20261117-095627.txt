@@ -1,0 +1,70 @@
+# KS1 Lượt 1 (phát hiện & cô lập trước tác động) - start=1794884194 (2026-11-17T09:56:31+07:00)
+# --- 445 từ WIN-01 -> DC01 trước tấn công ---
+
+
+ComputerName     : 10.10.20.10
+RemotePort       : 445
+TcpTestSucceeded : True
+
+
+
+T0=1794884219.359
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+
+Executing test: 
+T1087.002-1 Enumerate all accounts (Domain)
+
+The request will be processed at a domain controller for domain velolab.local.
+User accounts for \\DC01.velolab.local
+-------------------------------------------------------------------------------
+Administrator            Guest                    krbtgt                   
+velo                     
+The command completed successfully.
+The request will be processed at a domain controller for domain velolab.local.
+Group Accounts for \\DC01.velolab.local
+-------------------------------------------------------------------------------
+*Cloneable Domain Controllers
+*DnsUpdateProxy
+*Domain Admins
+*Domain Computers
+*Domain Controllers
+*Domain Guests
+*Domain Users
+*Enterprise Admins
+*Enterprise Key Admins
+*Enterprise Read-only Domain Controllers
+*Group Policy Creator Owners
+*Key Admins
+*Protected Users
+*Read-only Domain Controllers
+*Schema Admins
+The command completed successfully.
+Exit code: 0
+Done executing test: 
+T1087.002-1 Enumerate all accounts (Domain)
+
+T0_lateral_srv=1794884223.7667532
+T0=1794884226.572
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+
+Executing test: 
+T1569.002-2 Use PsExec to execute a command on a remote host
+
+The filename, directory name, or volume label syntax is incorrect.
+Exit code: 1
+Done executing test: 
+T1569.002-2 Use PsExec to execute a command on a remote host
+
+T0_inhibit_srv=1794884228.904248
+T0=1794884232.309
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+
+Executing test: 
+T1047-6 WMI Execute Remote Process
+
+Invalid Verb Switch.
+Exit code: 44506
+Done executing test: 
+T1047-6 WMI Execute Remote Process
+
+# Cảnh báo RecoveryInhibit nhận được: 0

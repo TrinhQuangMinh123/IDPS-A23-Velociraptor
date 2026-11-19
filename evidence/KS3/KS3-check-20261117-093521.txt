@@ -1,0 +1,10 @@
+# === KS3 Check (H.DBTRNIT9ANPHE) ===
+[MISS] 1. Task VelolabUpdater
+[MISS] 2. Service VelolabSvc
+[OK] 3. WMI VelolabFilter
+VelolabFilter,SELECT * FROM Win32_VolumeChangeEvent WHERE EventType = 2,VelolabConsumer,C:\ProgramData\VelolabSvc\svc.exe,"[
+[OK] 4. Admin/User svc_backup
+/home/m321/02_school/IDPS/lth_IDS_IPS/project/evidence/KS3/KS3-stack-users-20261117-093517.csv:svc_backup,,"[
+[MISS] 5. Prefetch VELOLAB_RUN.EXE
+Tong_muc_tim_duoc=2/5
+# Kiểm WIN-02 sạch (không có dòng nào mang Velolab/svc_backup trên WIN-02):

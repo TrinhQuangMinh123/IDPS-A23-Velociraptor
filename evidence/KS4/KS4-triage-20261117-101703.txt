@@ -1,0 +1,15 @@
+# === KS4 Triage Collection (iso_after=2026-11-17T03:05:10Z) ===
+# 1. Windows.Collectors.File WIN-01 flow=F.DBTSED7DR7HAI (FINISHED)
+{"Seconds":1.239292,"state":"FINISHED","Rows":400}
+# Uploads + Size + SHA256 (chuỗi bằng chứng, mẫu file EVTX & SAM):
+{"SourceFile":"\\\\.\\C:\\Windows\\System32\\config\\SAM","FileSize":65536,"SourceFileSha256":"73ac3ca6d7617fed8633bc73dff3b9e5e19a070ca2043f1337232cad61d30266"}
+{"SourceFile":"\\\\.\\C:\\Windows\\System32\\winevt\\Logs\\System.evtx","FileSize":1118208,"SourceFileSha256":"879f101936be6f94715e5fcbb8865d20d93fa298fef19ba803478664806e3f57"}
+{"SourceFile":"\\\\.\\C:\\Windows\\System32\\winevt\\Logs\\Security.evtx","FileSize":20975616,"SourceFileSha256":"685a5332ba350927add6771cd7327bfc896e72b7483b431d8dde95e131685b60"}
+{"SourceFile":"\\\\.\\C:\\Windows\\System32\\winevt\\Logs\\Microsoft-Windows-Sysmon%4Operational.evtx","FileSize":32575488,"SourceFileSha256":"75a8d61b206c15566056d204a41e31aac0c2890d518c5242853a3d3332def922"}
+{"FileCount":203,"TotalBytes":88629757,"TotalMB":"84.52 MB"}
+# 2. Windows.Timeline.MFT DC01 flow=F.DBTSEDARQFNFO (FINISHED)
+{"Seconds":8.297769,"state":"FINISHED","Rows":840}
+# 3. Windows.EventLogs.Evtx WIN-01 flow=F.DBTSED9QU1KDK (FINISHED)
+{"Seconds":1.748179,"state":"FINISHED","Rows":35}
+# 4. Windows.EventLogs.Evtx DC01 flow=F.DBTSEDDSEFT8Q (FINISHED)
+{"Seconds":1.917275,"state":"FINISHED","Rows":231}

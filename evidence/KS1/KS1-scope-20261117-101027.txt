@@ -1,0 +1,29 @@
+# === KS1 Scope Hunts (h_sec=H.DBTSBA1O2PBT4, h_svc=H.DBTSBA31R0TUO, h_sys=H.DBTSBAEPTRHJ2) ===
+# 1. Security 4624 nhắc tới IP WIN-01 (10.10.10.11):
+{"Fqdn":"DC01.velolab.local","TimeCreated":null,"EventID":4624,"User":"WIN-01$","LogonType":3,"SrcIP":"10.10.10.11"}
+{"Fqdn":"DC01.velolab.local","TimeCreated":null,"EventID":4624,"User":"Administrator","LogonType":3,"SrcIP":"10.10.10.11"}
+{"Fqdn":"DC01.velolab.local","TimeCreated":null,"EventID":4624,"User":"Administrator","LogonType":3,"SrcIP":"10.10.10.11"}
+{"Fqdn":"DC01.velolab.local","TimeCreated":null,"EventID":4624,"User":"Administrator","LogonType":3,"SrcIP":"10.10.10.11"}
+{"Fqdn":"DC01.velolab.local","TimeCreated":null,"EventID":4624,"User":"Administrator","LogonType":3,"SrcIP":"10.10.10.11"}
+{"Fqdn":"DC01.velolab.local","TimeCreated":null,"EventID":4624,"User":"Administrator","LogonType":3,"SrcIP":"10.10.10.11"}
+{"Fqdn":"DC01.velolab.local","TimeCreated":null,"EventID":4624,"User":"Administrator","LogonType":3,"SrcIP":"10.10.10.11"}
+{"Fqdn":"DC01.velolab.local","TimeCreated":null,"EventID":4624,"User":"Administrator","LogonType":3,"SrcIP":"10.10.10.11"}
+{"Fqdn":"DC01.velolab.local","TimeCreated":null,"EventID":4624,"User":"Administrator","LogonType":3,"SrcIP":"10.10.10.11"}
+{"Fqdn":"DC01.velolab.local","TimeCreated":null,"EventID":4624,"User":"Administrator","LogonType":3,"SrcIP":"10.10.10.11"}
+# 2. System 7045 dịch vụ mới:
+# 3. Sysmon EID 1 theo từng máy (đếm & liệt kê mẫu):
+{"Fqdn":"DC01.velolab.local","Hits":2}
+{"Fqdn":"WIN-01.velolab.local","Hits":7}
+{"Fqdn":"DC01.velolab.local","TimeCreated":null,"Image":"C:\\Windows\\System32\\cmd.exe","Cmd":"cmd.exe /c vssadmin.exe delete shadows /all /quiet"}
+{"Fqdn":"DC01.velolab.local","TimeCreated":null,"Image":"C:\\Windows\\System32\\vssadmin.exe","Cmd":"vssadmin.exe  delete shadows /all /quiet"}
+{"Fqdn":"WIN-01.velolab.local","TimeCreated":null,"Image":"C:\\Windows\\System32\\net.exe","Cmd":"net  user /domain "}
+{"Fqdn":"WIN-01.velolab.local","TimeCreated":null,"Image":"C:\\Windows\\System32\\net1.exe","Cmd":"C:\\Windows\\system32\\net1  user /domain "}
+{"Fqdn":"WIN-01.velolab.local","TimeCreated":null,"Image":"C:\\Windows\\System32\\net.exe","Cmd":"net  group /domain"}
+{"Fqdn":"WIN-01.velolab.local","TimeCreated":null,"Image":"C:\\Windows\\System32\\net1.exe","Cmd":"C:\\Windows\\system32\\net1  group /domain"}
+{"Fqdn":"WIN-01.velolab.local","TimeCreated":null,"Image":"C:\\Windows\\System32\\cmd.exe","Cmd":"\"cmd.exe\" /c wmic /user:VELOLAB\\Administrator /password:***REDACTED*** /node:\"10.10.20.10\" process call create \"cmd.exe /c hostname \u003e C:\\Velolab\\wmi_lat.txt\""}
+{"Fqdn":"WIN-01.velolab.local","TimeCreated":null,"Image":"C:\\Windows\\System32\\cmd.exe","Cmd":"\"cmd.exe\" /c wmic /user:VELOLAB\\Administrator /password:***REDACTED*** /node:\"10.10.20.10\" process call create \"cmd.exe /c vssadmin.exe delete shadows /all /quiet\""}
+{"Fqdn":"WIN-01.velolab.local","TimeCreated":null,"Image":"C:\\Windows\\System32\\wbem\\WMIC.exe","Cmd":"wmic  /user:VELOLAB\\Administrator /password:***REDACTED*** /node:\"10.10.20.10\" process call create \"cmd.exe /c vssadmin.exe delete shadows /all /quiet\""}
+# 4. Chờ Hayabusa trên Alert.Discord (từ 1794884830):
+Src,ClientId,Level,What,T1,T2,T3,HttpStatus
+RecoveryInhibit,C.ab49c6d41ffde63d,critical,C:\Windows\System32\cmd.exe | cmd.exe /c vssadmin.exe delete shadows /all /quiet (user VELOLAB\Administrator),1794884855.474,1794884864.8170276,1794884868.051,200
+RecoveryInhibit,C.ab49c6d41ffde63d,critical,C:\Windows\System32\vssadmin.exe | vssadmin.exe  delete shadows /all /quiet (user VELOLAB\Administrator),1794884855.507,1794884864.8180087,1794884872.104,200

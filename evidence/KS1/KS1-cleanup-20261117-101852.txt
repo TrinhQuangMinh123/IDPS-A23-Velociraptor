@@ -1,0 +1,10 @@
+PathToAtomicsFolder = C:\AtomicRedTeam\atomics
+
+Executing cleanup for test: 
+T1087.002-1 Enumerate all accounts (Domain)
+
+Done executing cleanup for test: 
+T1087.002-1 Enumerate all accounts (Domain)
+
+dir=C:\Velolab\share ton_tai=False
+dir=C:\Velolab\wmi_lat.txt ton_tai=False

@@ -1,0 +1,13 @@
+# === KS2 3-Hunt Response (Linux=2, Windows=0, C2=10.81.11.50) ===
+# 1. YARA tìm thư viện giả (h_yara=H.DBTSOEDO4K7QE):
+{"Fqdn":"web01","OSPath":"/var/www/html/dvwa/vendor/velolab-logging-2.14.0/velolab-logging.jar","Size":71}
+# 2. LogHunter tìm dấu khai thác VELOLAB-KS2-PROBE (h_log=H.DBTSOE9540ON2):
+{"Fqdn":"web01","OSPath":"/var/log/apache2/access.log","LineNumber":null,"Line":"10.81.11.50 - - [17/Nov/2026:10:34:56 +0700] \"GET /dvwa/login.php HTTP/1.1\" 200 1760 \"-\" \"Mozilla/5.0 VELOLAB-KS2-PROBE/1.0\""}
+{"Fqdn":"web01","OSPath":"/var/log/apache2/access.log","LineNumber":null,"Line":"10.81.11.50 - - [17/Nov/2026:10:34:57 +0700] \"GET /dvwa/login.php HTTP/1.1\" 200 1760 \"-\" \"Mozilla/5.0 VELOLAB-KS2-PROBE/1.0\""}
+{"Fqdn":"web01","OSPath":"/var/log/apache2/access.log","LineNumber":null,"Line":"10.81.11.50 - - [17/Nov/2026:10:34:58 +0700] \"GET /dvwa/login.php HTTP/1.1\" 200 1760 \"-\" \"Mozilla/5.0 VELOLAB-KS2-PROBE/1.0\""}
+{"Fqdn":"web01","OSPath":"/var/log/apache2/access.log","LineNumber":null,"Line":"10.81.11.50 - - [17/Nov/2026:10:35:42 +0700] \"GET /dvwa/login.php HTTP/1.1\" 200 1760 \"-\" \"Mozilla/5.0 VELOLAB-KS2-PROBE/1.0\""}
+# 3. Netstat kết nối tới C2 10.81.11.50 (h_net_lin=H.DBTSOEKUV3EM6):
+# Thời gian từng hunt (create_time -> Flow.active_time cuối cùng):
+{"HuntId":"H.DBTSOEDO4K7QE","Flows":2,"Seconds":0.118847}
+{"HuntId":"H.DBTSOE9540ON2","Flows":2,"Seconds":0.679643}
+{"HuntId":"H.DBTSOEKUV3EM6","Flows":2,"Seconds":1.430894}

@@ -1,0 +1,2 @@
+-rw-r--r-- 1 www-data www-data 71 Nov 17 10:34 /var/www/html/dvwa/vendor/velolab-logging-2.14.0/velolab-logging.jar
+82411e5ef052db60a40fd7f0870863040fa233b10df382060563d6b29f8b5581  /var/www/html/dvwa/vendor/velolab-logging-2.14.0/velolab-logging.jar

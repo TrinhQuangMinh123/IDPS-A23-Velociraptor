@@ -1,0 +1,28 @@
+Remove-CimInstance : Not found 
+At C:\Velolab\run\ks3_plant.ps1:113 char:90
++ ... match $WmiName -or $_.Consumer -match $WmiCons } | Remove-CimInstance
++                                                        ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (__FilterToConsu..., Filter = ...):CimInstance) [Remove-CimInstance], Ci    mException
+    + FullyQualifiedErrorId : HRESULT 0x80041002,Microsoft.Management.Infrastructure.CimCmdlets.RemoveCimInstanceComma    nd
+ 
+=== Host: WIN-01 ===
+1. Task [VelolabUpdater]: KHONG
+2. Service [VelolabSvc]: KHONG
+3. WMI [VelolabFilter]: filter=False consumer=False binding=True
+4. Admin user [svc_backup]: user=False in_Administrators=False
+5. PubExe & Prefetch: exe=False pf_count=0
+SvcExe: False
+Remove-CimInstance : Not found 
+At C:\Velolab\run\ks3_plant.ps1:113 char:90
++ ... match $WmiName -or $_.Consumer -match $WmiCons } | Remove-CimInstance
++                                                        ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (__FilterToConsu..., Filter = ...):CimInstance) [Remove-CimInstance], Ci    mException
+    + FullyQualifiedErrorId : HRESULT 0x80041002,Microsoft.Management.Infrastructure.CimCmdlets.RemoveCimInstanceComma    nd
+ 
+=== Host: DC01 ===
+1. Task [VelolabUpdater]: KHONG
+2. Service [VelolabSvc]: KHONG
+3. WMI [VelolabFilter]: filter=False consumer=False binding=True
+4. Admin user [svc_backup]: user=False in_Administrators=False
+5. PubExe & Prefetch: exe=False pf_count=0
+SvcExe: False

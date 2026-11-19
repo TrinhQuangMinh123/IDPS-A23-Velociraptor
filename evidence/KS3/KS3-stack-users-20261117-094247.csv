@@ -1,0 +1,5 @@
+Name,Description,Hosts,HostCount
+svc_backup,,WIN-01.velolab.local; DC01.velolab.local,2
+krbtgt,Key Distribution Center Service Account,DC01.velolab.local,1
+WIN-01$,,DC01.velolab.local,1
+WIN-02$,,DC01.velolab.local,1

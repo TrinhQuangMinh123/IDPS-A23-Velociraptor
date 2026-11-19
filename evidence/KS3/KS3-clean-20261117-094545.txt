@@ -1,0 +1,14 @@
+=== Host: WIN-01 ===
+1. Task [VelolabUpdater]: KHONG
+2. Service [VelolabSvc]: KHONG
+3. WMI [VelolabFilter]: filter=False consumer=False binding=False
+4. Admin user [svc_backup]: user=False in_Administrators=False
+5. PubExe & Prefetch: exe=False pf_count=0
+SvcExe: False
+=== Host: DC01 ===
+1. Task [VelolabUpdater]: KHONG
+2. Service [VelolabSvc]: KHONG
+3. WMI [VelolabFilter]: filter=False consumer=False binding=False
+4. Admin user [svc_backup]: user=False in_Administrators=False
+5. PubExe & Prefetch: exe=False pf_count=0
+SvcExe: False

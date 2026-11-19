@@ -26,6 +26,12 @@ sources:
                  NULL AS T0, timestamp(string=UtcTime).Unix AS T1, Tc, now(ns=TRUE) / 1000000000 AS T2
           FROM watch_monitoring(artifact='Custom.Velolab.Windows.OutboundToC2')
         },
+        recovery={
+          SELECT 'RecoveryInhibit' AS Src, ClientId, 'critical' AS Level,
+                 format(format='%v | %v (user %v)', args=[Image, CommandLine, User]) AS What,
+                 NULL AS T0, timestamp(string=UtcTime).UnixNano / 1000000000 AS T1, Tc, now(ns=TRUE) / 1000000000 AS T2
+          FROM watch_monitoring(artifact='Custom.Velolab.Windows.RecoveryInhibit')
+        },
         web={
           SELECT 'Apache' AS Src, ClientId, Tag AS Level,
                  format(format='%v %v %v -> %v', args=[SrcIP, Method, Request, Status]) AS What,

@@ -1,0 +1,6 @@
+# === KS1 Check ===
+[OK] 1. Cảnh báo critical RecoveryInhibit về Discord (200)
+[OK] 2. Chuỗi 445 True -> False -> True
+[OK] 3. Thư mục mồi nguyên vẹn (txt=200 locked=0) lúc cô lập
+[OK] 4. Scope hunt thấy DC01, WIN-02 sạch
+[OK] 5. Lượt 2 phát hiện 200 file .locked

@@ -1,0 +1,17 @@
+# === Thống kê lọc nhiễu KS3 (hunt H.DBTRNIT9ANPHE) ===
+{"Artifact":"Windows.System.TaskScheduler/Analysis","RawRows":492}
+{"Artifact":"Windows.System.Services","RawRows":623}
+{"Artifact":"Windows.Persistence.PermanentWMIEvents","RawRows":5}
+{"Artifact":"Windows.System.LocalAdmins","RawRows":7}
+{"Artifact":"Windows.Sys.AllUsers","RawRows":29}
+{"Artifact":"Windows.Forensics.Prefetch","RawRows":361}
+# --- Tầng 2 (vắng trên WIN-02) & Tầng 3 (lọc chữ ký / đường dẫn user-writable) ---
+Tasks_sau_stack=-1
+Tasks_unsigned_hoac_ProgramData=0
+Services_sau_stack=-1
+Services_unsigned=0
+WMI_sau_stack=4
+LocalAdmins_sau_stack=-1
+AllUsers_sau_stack=13
+Prefetch_sau_stack=-1
+Prefetch_Public_or_ProgramData=0

@@ -1,0 +1,8 @@
+# Bản tin cảnh báo CVE/IOC giả lập (KS2 - 2026-11-17T10:34:55+07:00)
+Advisory_ID: VELOLAB-ADV-2026-001
+Mo_ta: Thu vien gia lap velolab-logging 2.14.0 co lo hong cho phep thu khai thac qua User-Agent
+IOC_File_Path: /var/www/html/dvwa/vendor/velolab-logging-2.14.0/velolab-logging.jar
+IOC_File_SHA256: 82411e5ef052db60a40fd7f0870863040fa233b10df382060563d6b29f8b5581
+IOC_File_Signature: VELOLAB-KS2-VULNLIB
+IOC_Log_Regex: VELOLAB-KS2-PROBE
+IOC_C2_IP: 10.81.11.50

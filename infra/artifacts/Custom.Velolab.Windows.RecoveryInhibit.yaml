@@ -1,0 +1,24 @@
+name: Custom.Velolab.Windows.RecoveryInhibit
+description: |
+  Bắt hành vi phá cơ chế khôi phục trước khi mã hoá (T1490: xoá shadow copy bằng vssadmin/wmic/
+  powershell, xoá catalog sao lưu bằng wbadmin, tắt khôi phục khởi động bằng bcdedit). Đọc trực tiếp
+  từ Sysmon ETW (EID 1 - Process Create) để giảm độ trễ xuống vài giây.
+type: CLIENT_EVENT
+precondition: SELECT OS FROM info() WHERE OS = 'windows'
+parameters:
+  - name: CommandRegex
+    type: regex
+    default: (?i)(vssadmin(\.exe)?\s+delete\s+shadows|wbadmin(\.exe)?\s+delete\s+(catalog|systemstatebackup|backup)|bcdedit(\.exe)?\s+/set\s+.*(recoveryenabled\s+no|bootstatuspolicy\s+ignoreallfailures)|wmic(\.exe)?\s+shadowcopy\s+delete|Win32_ShadowCopy.*Delete)
+sources:
+  - query: |
+      SELECT EventData.UtcTime AS UtcTime,
+             EventData.Image AS Image,
+             EventData.CommandLine AS CommandLine,
+             EventData.ParentImage AS ParentImage,
+             EventData.User AS User,
+             EventData.ProcessId AS Pid,
+             now(ns=TRUE) / 1000000000 AS Tc
+      FROM watch_etw(guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}')
+      WHERE System.ID = 1
+        AND EventData.CommandLine =~ CommandRegex
+        AND NOT EventData.CommandLine =~ '(?i)(/password:|process\s+call\s+create)'

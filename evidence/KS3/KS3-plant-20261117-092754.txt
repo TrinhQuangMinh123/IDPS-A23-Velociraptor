@@ -1,0 +1,24 @@
+# === WIN-01 ===
+=== Host: WIN-01 ===
+1. Task [VelolabUpdater]: CO
+2. Service [VelolabSvc]: CO
+3. WMI [VelolabFilter]: filter=True consumer=True binding=True
+4. Admin user [svc_backup]: user=True in_Administrators=True
+5. PubExe & Prefetch: exe=True pf_count=1
+SvcExe: True
+# === DC01 ===
+=== Host: DC01 ===
+1. Task [VelolabUpdater]: CO
+2. Service [VelolabSvc]: CO
+3. WMI [VelolabFilter]: filter=True consumer=True binding=True
+4. Admin user [svc_backup]: user=True in_Administrators=True
+5. PubExe & Prefetch: exe=True pf_count=0
+SvcExe: True
+# === WIN-02 (đối chứng sạch) ===
+=== Host: WIN-02 ===
+1. Task [VelolabUpdater]: KHONG
+2. Service [VelolabSvc]: KHONG
+3. WMI [VelolabFilter]: filter=False consumer=False binding=False
+4. Admin user [svc_backup]: user=False in_Administrators=False
+5. PubExe & Prefetch: exe=False pf_count=0
+SvcExe: False

@@ -1,0 +1,11 @@
+# === KS4 Triage Collection (iso_after=2026-11-17T03:05:10Z) ===
+# 1. Windows.Collectors.File WIN-01 flow=F.DBTSDT1LCLVIM (FINISHED)
+{"Seconds":1.155008,"state":"FINISHED","Rows":400}
+# Uploads + Size + SHA256 (chuỗi bằng chứng, mẫu file EVTX & SAM):
+{"FileCount":203,"TotalBytes":88627709,"TotalMB":"84.52 MB"}
+# 2. Windows.Timeline.MFT DC01 flow=F.DBTSDT993BF7A (FINISHED)
+{"Seconds":8.385176,"state":"FINISHED","Rows":840}
+# 3. Windows.EventLogs.Evtx WIN-01 flow=F.DBTSDTB9LVUC4 (FINISHED)
+{"Seconds":1.745942,"state":"FINISHED","Rows":35}
+# 4. Windows.EventLogs.Evtx DC01 flow=F.DBTSDTFNHNHVC (FINISHED)
+{"Seconds":1.924762,"state":"FINISHED","Rows":230}

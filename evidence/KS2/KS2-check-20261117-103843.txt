@@ -1,0 +1,6 @@
+# === KS2 Check ===
+[OK] 1. YARA tìm thấy thư viện giả trên WEB01
+[OK] 2. DB01 sạch (không có thư viện giả hay log Apache)
+[INFO] Số dòng LogHunter khớp VELOLAB-KS2-PROBE: 5
+[OK] 3. LogHunter trả >= 3 request từ IP Kali
+[OK] 4. Watch liên tục nhận cảnh báo KS2_IOC (HttpStatus 200)

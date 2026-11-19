@@ -1,0 +1,7 @@
+# start=1794885046 (2026-11-17T10:10:43+07:00)
+T0=1794885049.686
+T_end=1794885050.565
+dir=C:\Velolab\share txt=0 locked=200
+# Hunt FileFinder H.DBTSBIPUQGQRA:
+# Đếm Sysmon EID 11 (FileCreate) cho *.locked trên DC01:
+# Flow F.DBTSBLJNAU1UK (FINISHED)

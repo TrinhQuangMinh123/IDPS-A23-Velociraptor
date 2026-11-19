@@ -1,0 +1,15 @@
+# Windows.Remediation.Quarantine trên C.ab49c6d41ffde63d, flow F.DBTSF0A93L0A0, FINISHED
+{"Time":"2026-11-17T03:18:25Z","Result":"VelociraptorQuarantine IPsec policy removed."}
+# Windows.Remediation.Quarantine trên C.a972c721368ade36, flow F.DBTSF1OH1O5A2, FINISHED
+{"Time":"2026-11-17T03:18:31Z","Result":"VelociraptorQuarantine IPsec policy removed."}
+{"label(client_id='C.ab49c6d41ffde63d', labels=['Quarantine'], op='remove')":{"ClientId":"C.ab49c6d41ffde63d","Labels":["Quarantine"],"Op":"remove"}}
+{"label(client_id='C.a972c721368ade36', labels=['Quarantine'], op='remove')":{"ClientId":"C.a972c721368ade36","Labels":["Quarantine"],"Op":"remove"}}
+# --- 445 từ WIN-01 -> DC01 sau khi gỡ cách ly (mong đợi True) ---
+
+
+ComputerName     : 10.10.20.10
+RemotePort       : 445
+TcpTestSucceeded : True
+
+
+

@@ -1,0 +1,9 @@
+# start=1794885141 (2026-11-17T10:12:17+07:00)
+dir=C:\Velolab\share txt=200 locked=0
+T0=1794885147.962
+T_end=1794885148.434
+dir=C:\Velolab\share txt=0 locked=200
+# Hunt FileFinder H.DBTSC8MULMFEI:
+{"Fqdn":"DC01.velolab.local","LockedFiles":200}
+# Đếm MFT *.locked trên DC01 (flow F.DBTSCB8JDCK4A, FINISHED):
+{"MFT_Locked":800}
